@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * Record homepage videos (load + continuous scroll) for each demo.
+ * Record homepage videos (load + chunked section scroll) for each demo.
  *
  * Usage:
  *   node scripts/capture-project-videos.mjs
  *   node scripts/capture-project-videos.mjs --only=veltra --device=desktop
  *
  * - 60fps capture (Chromium)
- * - Wait for branded intro / hero ready (do NOT strip loaders early)
- * - Keep scroll reveals + pin ScrollTriggers; Lenis kept (instant scroll)
+ * - Wait for branded intro / hero ready
+ * - Chunked scroll (short real movement + pause), no full-page continuous glide
+ * - Desktop + mobile variants for mockups
  */
 import { chromium } from "playwright";
 import {
@@ -30,8 +31,7 @@ const exportDir = join(root, "screenshots-for-mockups", "videos");
 const desktopExport = join(
   process.env.HOME || "",
   "Desktop",
-  "screenshots-proiecte",
-  "videos",
+  "portfolio-site-videos",
 );
 
 const args = process.argv.slice(2);
@@ -39,6 +39,7 @@ const onlySlug = args.find((a) => a.startsWith("--only="))?.slice(7) || null;
 const onlyDevice =
   args.find((a) => a.startsWith("--device="))?.slice(9) || null;
 const portOverride = args.find((a) => a.startsWith("--port="))?.slice(7);
+const forceHeadless = args.includes("--headless");
 
 const targets = [
   { slug: "bella-notte", port: 3001 },
@@ -116,59 +117,49 @@ async function waitForIntroReady(page, { maxMs = 4500 } = {}) {
   }
 }
 
-async function prepareForCapture(page) {
-  await page.addStyleTag({
-    content: `
-      html, body { scroll-behavior: auto !important; }
-      img { image-rendering: auto; }
-    `,
-  }).catch(() => {});
+/** Wait until hero actually renders visible content (not just DOM presence). */
+async function waitForHeroVisible(page, { maxMs = 7000 } = {}) {
+  const start = Date.now();
+  while (Date.now() - start < maxMs) {
+    const ok = await page.evaluate(() => {
+      const hero = document.querySelector("section[aria-labelledby='hero-heading']");
+      if (!hero) return false;
 
-  await page.evaluate(async () => {
-    document.documentElement.style.scrollBehavior = "auto";
-    document.body.style.scrollBehavior = "auto";
-
-    // Keep Lenis alive (Veltra pin + ST bridge). Make it instant for capture.
-    const lenis = window.__lenis || window.lenis || null;
-    try {
-      if (lenis) {
-        if (typeof lenis.options === "object") {
-          lenis.options.lerp = 1;
-          lenis.options.duration = 0;
-          lenis.options.smoothWheel = false;
+      const isVisibleChain = (el) => {
+        let n = el;
+        while (n && n !== document.body) {
+          const cs = getComputedStyle(n);
+          if (cs.display === "none" || cs.visibility === "hidden") return false;
+          if (parseFloat(cs.opacity || "1") < 0.75) return false;
+          n = n.parentElement;
         }
-        lenis.start?.();
-      }
-    } catch {
-      /* ignore */
-    }
+        return true;
+      };
 
-    // Kill ONLY non-pin scrub parallax (gallery rails). KEEP pin ScrollTriggers
-    // (Veltra floor explorer scroll-lock needs them).
-    try {
-      const ST = window.ScrollTrigger || globalThis.ScrollTrigger;
-      if (ST?.getAll) {
-        ST.getAll().forEach((t) => {
-          try {
-            if (t.pin) return;
-            const el = t.trigger;
-            if (el?.closest?.(".floor-explorer-pin-host, .floor-explorer-section")) return;
-            // Only kill scrub parallax without pin
-            if (t.vars?.scrub || t.animation) {
-              const isPinHost = el?.classList?.contains?.("floor-explorer-pin-host");
-              if (!isPinHost && !t.pin) t.kill(false);
-            }
-          } catch {
-            /* ignore */
-          }
-        });
-      }
-      ST?.refresh?.();
-    } catch {
-      /* ignore */
-    }
+      const h1 = hero.querySelector("h1");
+      const p = hero.querySelector("p");
+      const cta = hero.querySelector("a,button");
+      if (!h1 || !p || !cta) return false;
 
-    // Eager-load lazy images so they don't pop in mid-scroll blank
+      const h1r = h1.getBoundingClientRect();
+      const pr = p.getBoundingClientRect();
+      const ctar = cta.getBoundingClientRect();
+      if (h1r.width < 120 || h1r.height < 30) return false;
+      if (pr.width < 120 || pr.height < 20) return false;
+      if (ctar.width < 80 || ctar.height < 24) return false;
+      if (h1r.top > innerHeight * 0.92 || pr.top > innerHeight * 0.95) return false;
+
+      return isVisibleChain(h1) && isVisibleChain(p) && isVisibleChain(cta);
+    });
+    if (ok) return true;
+    await sleep(120);
+  }
+  return false;
+}
+
+async function prepareForCapture(page) {
+  // Keep capture non-intrusive: no override on component animations.
+  await page.evaluate(async () => {
     document.querySelectorAll("img[loading='lazy']").forEach((img) => {
       img.loading = "eager";
       const src = img.currentSrc || img.src;
@@ -187,9 +178,11 @@ async function prepareForCapture(page) {
       ),
     );
 
-    document.documentElement.classList.add("capture-scroll");
-    document.body.style.overflow = "";
-    document.documentElement.style.overflow = "";
+    try {
+      (window.ScrollTrigger || globalThis.ScrollTrigger)?.refresh?.();
+    } catch {
+      /* ignore */
+    }
   });
 }
 
@@ -207,20 +200,23 @@ async function getScrollMax(page) {
 
 async function setScrollY(page, y) {
   await page.evaluate((target) => {
-    const y = Math.max(0, Math.round(target));
+    const targetY = Math.max(0, Math.round(target));
     const lenis = window.__lenis || window.lenis || null;
     try {
-      if (lenis?.scrollTo) {
-        lenis.scrollTo(y, { immediate: true, force: true });
-      } else {
-        document.documentElement.scrollTop = y;
-        document.body.scrollTop = y;
-        window.scrollTo(0, y);
+      // Prefer native scroll first (matches real user navigation in capture).
+      document.documentElement.scrollTop = targetY;
+      document.body.scrollTop = targetY;
+      window.scrollTo(0, targetY);
+
+      const now = Math.round(window.scrollY || document.documentElement.scrollTop || 0);
+      // Some sites install virtual scroll managers; fallback if native didn't move.
+      if (Math.abs(now - targetY) > 2 && lenis?.scrollTo) {
+        lenis.scrollTo(targetY, { immediate: true, force: true });
       }
     } catch {
-      document.documentElement.scrollTop = y;
-      document.body.scrollTop = y;
-      window.scrollTo(0, y);
+      document.documentElement.scrollTop = targetY;
+      document.body.scrollTop = targetY;
+      window.scrollTo(0, targetY);
     }
     // Ensure observers / GSAP see the scroll
     try {
@@ -233,77 +229,18 @@ async function setScrollY(page, y) {
 }
 
 /**
- * Safety for reveals that miss IntersectionObserver during programmatic scroll.
- * Curtain image reveals (clip-path inset 100%) stay invisible at opacity 1 — must unclip.
+ * Non-intrusive nudge for observer-based reveals.
+ * No forced styles / no custom animation playback.
  */
-async function nudgeReveals(page) {
+async function softTriggerReveals(page, opts = {}) {
   await page.evaluate(() => {
-    const vh = window.innerHeight || 800;
-
-    const inView = (r, pad = 0.08) =>
-      r.bottom > vh * pad && r.top < vh * (1 - pad) && r.width > 8 && r.height > 8;
-
-    document.querySelectorAll(".scroll-reveal:not(.scroll-reveal-visible)").forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (inView(r, 0.02)) el.classList.add("scroll-reveal-visible");
-    });
-
-    const forceShow = (el) => {
-      el.style.setProperty("opacity", "1", "important");
-      el.style.setProperty("transform", "none", "important");
-      el.style.setProperty("filter", "none", "important");
-      el.style.setProperty("clip-path", "none", "important");
-      el.classList?.add?.("scroll-reveal-visible");
-    };
-
-    const clipClosed = (clip) => {
-      if (!clip || clip === "none") return false;
-      // Motion curtain: inset(0 100% 0 0) / inset(0 0 0 100%) / large inset masks
-      if (/inset\(\s*0(?:px|%)?\s+100%/.test(clip)) return true;
-      if (/inset\(\s*0(?:px|%)?\s+0(?:px|%)?\s+0(?:px|%)?\s+100%/.test(clip)) return true;
-      if (/inset\(\s*\d{2,}%/.test(clip)) return true;
-      if (clip.includes("110%") || clip.includes("100% 0 0")) return true;
-      return false;
-    };
-
-    // Motion curtain / mask nodes (Veltra RevealImage etc.)
-    for (const el of document.querySelectorAll("[data-motion-reveal]")) {
-      if (!(el instanceof HTMLElement)) continue;
-      const r = el.getBoundingClientRect();
-      if (!inView(r, 0.05)) continue;
-      const cs = getComputedStyle(el);
-      const op = parseFloat(cs.opacity);
-      const hasMedia = Boolean(el.querySelector("img, video, picture, canvas"));
-      if (clipClosed(cs.clipPath) || op < 0.12 || (hasMedia && clipClosed(cs.clipPath))) {
-        forceShow(el);
-      }
-    }
-
-    // Any in-view media whose ancestors still hide it
-    for (const img of document.querySelectorAll("main img, main video, main canvas")) {
-      if (!(img instanceof HTMLElement)) continue;
-      const r = img.getBoundingClientRect();
-      if (!inView(r, 0.04)) continue;
-      if (img instanceof HTMLImageElement && (!img.complete || img.naturalWidth === 0)) {
-        const src = img.currentSrc || img.src;
-        if (src) img.src = src;
-      }
-      let n = img;
-      while (n && n !== document.body) {
-        if (!(n instanceof HTMLElement)) break;
-        const cs = getComputedStyle(n);
-        if (parseFloat(cs.opacity) < 0.12 || clipClosed(cs.clipPath)) forceShow(n);
-        n = n.parentElement;
-      }
-    }
-
-    // Generic opacity-0 leftovers in the central band
-    for (const el of document.querySelectorAll("main *, footer *")) {
-      if (!(el instanceof HTMLElement)) continue;
-      const r = el.getBoundingClientRect();
-      if (r.height < 12 || r.width < 12) continue;
-      if (r.top < vh * 0.1 || r.bottom > vh * 0.9) continue;
-      if (parseFloat(getComputedStyle(el).opacity) < 0.08) forceShow(el);
+    try {
+      window.dispatchEvent(new Event("scroll"));
+      window.dispatchEvent(new Event("resize"));
+      (window.ScrollTrigger || globalThis.ScrollTrigger)?.update?.();
+      (window.ScrollTrigger || globalThis.ScrollTrigger)?.refresh?.();
+    } catch {
+      /* ignore */
     }
   });
 }
@@ -342,74 +279,184 @@ async function maybeWaitForMap(page) {
   }
 }
 
-/**
- * Continuous scroll driven from Node (~60 updates/sec).
- * Lenis.scrollTo(immediate) + ScrollTrigger.update keep Veltra pin scrubbing.
- * Scroll reveals / whileInView stay intact (no force-visible at start).
- */
-async function continuousScroll(page, {
-  pxPerSec = 380,
-  upPxPerSec = 1800,
-  pauseTopMs = 2200,
-} = {}) {
-  await sleep(Math.min(pauseTopMs, 800));
-  await waitForIntroReady(page, { maxMs: Math.max(pauseTopMs, 2800) });
-  await prepareForCapture(page);
-  // Let hero eager animations play before scrolling
-  await sleep(900);
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
 
-  const frameMs = 16;
+/** Animate scroll from → to with easing. */
+async function smoothScrollTo(page, fromY, toY, durationMs = 1100) {
+  const start = Date.now();
+  const dist = toY - fromY;
+  if (Math.abs(dist) < 2) {
+    await setScrollY(page, toY);
+    return;
+  }
+  while (true) {
+    const t = Math.min(1, (Date.now() - start) / durationMs);
+    const y = fromY + dist * easeInOutCubic(t);
+    await setScrollY(page, Math.round(y));
+    if (t >= 1) break;
+    await sleep(16);
+  }
+  await setScrollY(page, Math.round(toY));
+}
+
+/** Real user-like wheel scrolling to trigger in-view observers naturally. */
+async function wheelScrollTo(page, targetY, {
+  stepPx = 78,
+  tickMs = 16,
+  settleMs = 140,
+  maxMs = 7000,
+} = {}) {
+  const start = Date.now();
+  while (Date.now() - start < maxMs) {
+    const current = await page.evaluate(
+      () => window.scrollY || document.documentElement.scrollTop || 0,
+    );
+    const delta = targetY - current;
+    if (Math.abs(delta) <= 2) break;
+
+    const dir = delta > 0 ? 1 : -1;
+    const amt = Math.min(Math.abs(delta), stepPx) * dir;
+    await page.mouse.wheel(0, amt);
+    await sleep(tickMs);
+  }
+  await setScrollY(page, targetY);
+  await sleep(settleMs);
+}
+
+/**
+ * Build stops from real section positions, so each pause lands on actual content
+ * (not in-between dark gaps).
+ */
+async function getSectionStops(page) {
+  return page.evaluate(() => {
+    const vh = window.innerHeight || 900;
+    const maxY = Math.max(
+      0,
+      Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - vh,
+    );
+    const main = document.querySelector("main");
+    if (!main) return [0, maxY];
+
+    const raw = [];
+    const pushY = (y) => {
+      const clamped = Math.max(0, Math.min(maxY, Math.round(y)));
+      raw.push(clamped);
+    };
+
+    // Prefer top-level sections first, but aim each stop at real content inside section.
+    const topSections = [...main.querySelectorAll(":scope > section")];
+    if (topSections.length > 0) {
+      for (const sec of topSections) {
+        const focus =
+          sec.querySelector("h1,h2,h3,[data-animate],article,li,img,video,p,blockquote") || sec;
+        const r = focus.getBoundingClientRect();
+        const y = window.scrollY + r.top - vh * 0.22;
+        pushY(y);
+      }
+    } else {
+      // Fallback to semantic anchors/headings.
+      const anchors = [
+        ...main.querySelectorAll("section[id], h2[id], h2, h3, [data-section], [aria-labelledby]"),
+      ];
+      for (const el of anchors) {
+        const r = el.getBoundingClientRect();
+        if (r.height < 18) continue;
+        const y = window.scrollY + r.top - vh * 0.2;
+        pushY(y);
+      }
+    }
+
+    raw.push(0, maxY);
+    raw.sort((a, b) => a - b);
+
+    // Deduplicate nearby stops.
+    const minGap = Math.max(180, Math.round(vh * 0.34));
+    const stops = [];
+    for (const y of raw) {
+      if (stops.length === 0 || y - stops[stops.length - 1] >= minGap) {
+        stops.push(y);
+      }
+    }
+
+    // Keep a practical count so each segment has time to breathe.
+    if (stops.length > 9) {
+      const stride = Math.ceil(stops.length / 9);
+      const sampled = stops.filter((_, i) => i % stride === 0);
+      if (sampled[0] !== 0) sampled.unshift(0);
+      if (sampled[sampled.length - 1] !== maxY) sampled.push(maxY);
+      return sampled;
+    }
+
+    return stops;
+  });
+}
+
+/**
+ * Scroll pe bucăți: mișcare scurtă de scroll la următorul stop → pauză.
+ * Nu e continuous pe toată pagina, dar nici salt instant.
+ */
+async function chunkedScrollTour(page, {
+  pauseTopMs = 3800,
+  pauseChunkMs = 1500,
+  stepViewport = 0.88,
+} = {}) {
+  await sleep(200);
+  // A dev reload can briefly destroy execution context; retry pre-capture checks once.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      await waitForIntroReady(page, { maxMs: Math.max(2600, pauseTopMs) });
+      await prepareForCapture(page);
+      // Give hydration/Framer time, then require hero to be visibly painted.
+      await sleep(900);
+      await waitForHeroVisible(page, { maxMs: 7000 });
+      break;
+    } catch (error) {
+      const msg = String(error?.message || "");
+      if (attempt === 1 || !msg.includes("Execution context was destroyed")) throw error;
+      await page.waitForLoadState("domcontentloaded").catch(() => {});
+      await page.waitForLoadState("networkidle").catch(() => {});
+      await sleep(500);
+    }
+  }
+  await sleep(Math.max(1900, pauseTopMs - 900));
+  await softTriggerReveals(page);
+
   let maxY = await getScrollMax(page);
-  const t0 = Date.now();
-  let y = 0;
-  let lastY = -1;
+  const stops = await getSectionStops(page);
 
   try {
-    while (y < maxY - 0.5) {
-      y = Math.min(maxY, ((Date.now() - t0) / 1000) * pxPerSec);
-      const rounded = Math.round(y);
-      if (rounded !== lastY) {
-        await setScrollY(page, rounded);
-        lastY = rounded;
-        if (rounded % 240 < 20) {
-          await nudgeReveals(page);
-          await maybeWaitForMap(page);
-        }
-      }
-      if (rounded % 900 < 20) {
-        maxY = Math.max(maxY, await getScrollMax(page));
-      }
-      await sleep(frameMs);
+    // Skip stop[0] (=top), we're already there.
+    for (const target of stops.slice(1)) {
+      maxY = Math.max(maxY, await getScrollMax(page));
+      const y = Math.min(target, maxY);
+      // Scroll scurt "natural" pe fiecare bucată (nu teleport, nu continuous global).
+      const fromY = await page.evaluate(
+        () => window.scrollY || document.documentElement.scrollTop || 0,
+      );
+      const dist = Math.abs(y - fromY);
+      const stepPx = dist > 900 ? 96 : dist > 500 ? 84 : 70;
+      await wheelScrollTo(page, y, {
+        stepPx,
+        tickMs: 16,
+        settleMs: 180,
+        maxMs: 9000,
+      });
+      await softTriggerReveals(page);
+      // Small user-like micro-scroll to cross in-view thresholds inside the section.
+      await page.mouse.wheel(0, 130);
+      await sleep(120);
+      await page.mouse.wheel(0, -70);
+      await sleep(120);
+      await maybeWaitForMap(page);
+      await sleep(pauseChunkMs);
     }
-    await setScrollY(page, maxY);
-    await nudgeReveals(page);
+    await sleep(800);
   } catch {
     /* navigation mid-scroll — keep recorded frames */
   }
-
   await sleep(500);
-
-  let startY = maxY;
-  try {
-    startY = await page.evaluate(
-      () => window.scrollY || document.documentElement.scrollTop || 0,
-    );
-  } catch {
-    return;
-  }
-  const tUp = Date.now();
-  let uy = startY;
-  try {
-    while (uy > 0.5) {
-      uy = Math.max(0, startY - ((Date.now() - tUp) / 1000) * upPxPerSec);
-      await setScrollY(page, Math.round(uy));
-      await sleep(frameMs);
-    }
-    await setScrollY(page, 0);
-  } catch {
-    /* ignore */
-  }
-  await sleep(400);
 }
 
 function runFfmpeg(ffmpegArgs) {
@@ -499,7 +546,7 @@ async function capture() {
   }
 
   const browser = await chromium.launch({
-    headless: true,
+    headless: forceHeadless,
     args: [
       "--disable-background-timer-throttling",
       "--disable-backgrounding-occluded-windows",
@@ -509,7 +556,7 @@ async function capture() {
   const manifest = [];
 
   for (const target of targets) {
-    const url = `http://127.0.0.1:${target.port}/`;
+    const url = `http://localhost:${target.port}/`;
 
     for (const device of devices) {
       const context = await browser.newContext({
@@ -529,13 +576,20 @@ async function capture() {
       const page = await context.newPage();
       await blockDevHmr(page);
 
-      await page.addInitScript(() => {
+      await page.addInitScript((slug) => {
         try {
-          sessionStorage.clear();
+          // Skip full-screen loaders where needed, while keeping per-site behavior natural.
+          if (slug !== "bella-notte") {
+            sessionStorage.setItem("bn-loader-shown", "1");
+          }
+          sessionStorage.setItem("veltra-loader-seen", "1");
+          sessionStorage.setItem("elan-loader-seen", "1");
+          sessionStorage.setItem("vanta-intro-seen", "1");
+          localStorage.setItem("elan-cookie", "da");
         } catch {
           /* ignore */
         }
-      });
+      }, target.slug);
 
       const label = `${target.slug}__${device.name}`;
       try {
@@ -549,12 +603,10 @@ async function capture() {
             : target.slug === "veltra" || target.slug === "aurelia-estates"
               ? 2200
               : 1800;
-        // Slightly slower so reveal/whileInView animations are readable
-        const speed = device.isMobile ? 320 : 360;
-        await continuousScroll(page, {
-          pxPerSec: speed,
-          upPxPerSec: device.isMobile ? 1500 : 1800,
-          pauseTopMs,
+        await chunkedScrollTour(page, {
+          pauseTopMs: Math.max(pauseTopMs + 1200, 3800),
+          pauseChunkMs: device.isMobile ? 1600 : 1900,
+          stepViewport: device.isMobile ? 0.85 : 0.9,
         });
 
         const video = page.video();
@@ -632,9 +684,10 @@ async function capture() {
     writeFileSync(
       join(exportDir, "README.txt"),
       [
-        "Video-uri homepage: load + scroll CONTINUU @ 60fps.",
+        "Video-uri homepage: load + scroll pe bucăți (salt + pauză) @ 60fps.",
         "Desktop: 1480×900  |  Mobil: 900×1940.",
-        "Animații păstrate; pin ScrollTriggers (Veltra) active.",
+        "Pentru mockups laptop + telefon — bagă-le tu în device frames.",
+        "Copiate și pe Desktop/portfolio-site-videos/",
         "",
         ...manifest.map((m) => `- ${m.file}`),
         "",
@@ -643,7 +696,7 @@ async function capture() {
   }
 
   await browser.close();
-  console.log(`\nGata. Video-urile sunt în:\n  ${exportDir}\n`);
+  console.log(`\nGata. Video-urile sunt în:\n  ${exportDir}\n  ${desktopExport}\n`);
 }
 
 capture().catch((error) => {

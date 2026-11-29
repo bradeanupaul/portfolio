@@ -484,7 +484,9 @@ export default function ExperiencePage() {
                     src={image}
                     alt=""
                     fill
-                    className="object-cover object-[center_22%]"
+                    className={`object-cover ${
+                      project.id === "finance-advisor" ? "object-left" : "object-right"
+                    }`}
                     sizes="(max-width: 1024px) 90vw, 50vw"
                     unoptimized
                   />

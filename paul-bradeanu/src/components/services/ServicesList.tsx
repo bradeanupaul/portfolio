@@ -45,27 +45,27 @@ export function ServicesList() {
       {services.map((service, index) => {
         const textOnRight = index % 2 === 1;
         const gradient = textOnRight
-          ? "linear-gradient(270deg, #000 0%, #000 38%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0) 78%)"
-          : "linear-gradient(90deg, #000 0%, #000 38%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0) 78%)";
+          ? "linear-gradient(270deg, rgba(4,10,18,0.96) 0%, rgba(4,10,18,0.88) 38%, rgba(4,10,18,0.55) 58%, rgba(4,10,18,0.12) 78%)"
+          : "linear-gradient(90deg, rgba(4,10,18,0.96) 0%, rgba(4,10,18,0.88) 38%, rgba(4,10,18,0.55) 58%, rgba(4,10,18,0.12) 78%)";
         const mobileGradient =
-          "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.75) 42%, #000 72%, #000 100%)";
+          "linear-gradient(180deg, rgba(4,10,18,0.25) 0%, rgba(4,10,18,0.65) 42%, rgba(4,10,18,0.92) 72%, rgba(4,10,18,0.97) 100%)";
 
         return (
           <article
             key={service.id}
             id={service.id}
-            className="group relative min-h-[520px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-black md:min-h-[500px] md:rounded-[28px] lg:min-h-[480px]"
+            className="group relative min-h-[520px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-[var(--bg-ink)] md:min-h-[500px] md:rounded-[28px] lg:min-h-[480px]"
           >
-            <div
-              className={`pointer-events-none absolute inset-y-[8%] w-[62%] ${
-                textOnRight ? "left-[4%]" : "right-[4%]"
-              }`}
-            >
+            <div className="pointer-events-none absolute inset-0">
               <Image
                 src={service.image}
                 alt=""
                 fill
-                className="object-contain object-center transition duration-700 group-hover:scale-[1.02]"
+                className={`object-cover transition duration-700 group-hover:scale-[1.02] ${
+                  textOnRight
+                    ? "object-[30%_30%] lg:object-left"
+                    : "object-[70%_30%] lg:object-right"
+                }`}
                 sizes="(max-width: 1024px) 92vw, 55vw"
                 unoptimized
               />

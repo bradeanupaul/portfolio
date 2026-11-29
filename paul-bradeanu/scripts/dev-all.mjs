@@ -25,6 +25,7 @@ const apps = [
   { name: "vantaink", cwd: join(parentRoot, "vantaink"), port: 3003, npmScript: "dev" },
   { name: "aureliaestates", cwd: join(parentRoot, "aureliaestates"), port: 3004, npmScript: "dev" },
   { name: "elanskin", cwd: join(parentRoot, "elanskin"), port: 3005, npmScript: "dev" },
+  { name: "kern", cwd: join(parentRoot, "kern-automotive-studio"), port: 3006, npmScript: "dev" },
 ];
 
 const children = [];
@@ -80,6 +81,6 @@ process.on("SIGINT", shutdown);
 process.on("SIGTERM", shutdown);
 
 console.log("Paul portfolio + sibling demos (development only)");
-console.log("Ports: Paul 3000 · Bella 3001 · VELTRA 3002 · VANTA 3003 · Aurelia 3004 · ÉLAN 3005\n");
+console.log("Ports: Paul 3000 · Bella 3001 · VELTRA 3002 · VANTA 3003 · Aurelia 3004 · ÉLAN 3005 · KERN 3006\n");
 
 for (const app of apps) startApp(app);

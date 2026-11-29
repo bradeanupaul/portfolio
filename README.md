@@ -7,6 +7,7 @@ Un singur repo + **un singur proiect Vercel** (portofoliul). Demo-urile sunt exp
 - `paulbradeanu.com/vanta-ink`
 - `paulbradeanu.com/aurelia-estates`
 - `paulbradeanu.com/elan-skin`
+- `paulbradeanu.com/kern-automotive`
 
 ## Structură
 
@@ -37,7 +38,7 @@ npm run dev:site     # doar portofoliul
 ```bash
 cd paul-bradeanu
 npm run build:demos
-git add public/bella-notte public/veltra public/vanta-ink public/aurelia-estates public/elan-skin
+git add public/bella-notte public/veltra public/vanta-ink public/aurelia-estates public/elan-skin public/kern-automotive
 ```
 
 ## Note

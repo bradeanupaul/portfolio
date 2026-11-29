@@ -66,7 +66,9 @@ export function SoftwareProjects() {
                   src={image}
                   alt=""
                   fill
-                  className="object-cover object-[center_20%] transition duration-700 group-hover:scale-[1.03]"
+                  className={`object-cover transition duration-700 group-hover:scale-[1.03] ${
+                    textOnRight ? "object-left" : "object-right"
+                  }`}
                   sizes="(max-width: 1024px) 90vw, 1100px"
                   unoptimized
                 />

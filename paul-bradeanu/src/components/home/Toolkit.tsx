@@ -197,22 +197,20 @@ export function Toolkit() {
                   </Stagger>
                 </div>
 
-                <div className="relative min-h-[200px] md:min-h-full">
-                  <div className="absolute inset-y-[10%] right-[4%] w-[58%]">
-                    <Image
-                      src={current.image}
-                      alt=""
-                      fill
-                      className="object-contain object-center"
-                      sizes="30vw"
-                      unoptimized
-                    />
-                  </div>
+                <div className="relative min-h-[220px] overflow-hidden md:min-h-full">
+                  <Image
+                    src={current.image}
+                    alt=""
+                    fill
+                    className="object-cover object-center"
+                    sizes="40vw"
+                    unoptimized
+                  />
                   <div
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(90deg, #000 0%, #000 28%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 78%)",
+                        "linear-gradient(90deg, #000 0%, rgba(0,0,0,0.72) 22%, rgba(0,0,0,0.2) 52%, rgba(0,0,0,0) 72%)",
                     }}
                     aria-hidden
                   />

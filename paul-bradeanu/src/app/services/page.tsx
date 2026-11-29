@@ -72,14 +72,14 @@ export default function ServicesPage() {
 
         <article
           id="custom"
-          className="group relative mt-8 min-h-[420px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-black md:mt-10 md:min-h-[400px] md:rounded-[28px]"
+          className="group relative mt-8 min-h-[420px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-[var(--bg-ink)] md:mt-10 md:min-h-[400px] md:rounded-[28px]"
         >
-          <div className="pointer-events-none absolute inset-y-[8%] right-[4%] w-[62%]">
+          <div className="pointer-events-none absolute inset-0">
             <Image
               src="/images/services/custom-soft.jpg"
               alt=""
               fill
-              className="object-contain object-center transition duration-700 group-hover:scale-[1.02]"
+              className="object-cover object-right transition duration-700 group-hover:scale-[1.02]"
               sizes="(max-width: 1024px) 100vw, 55vw"
               unoptimized
             />
@@ -88,7 +88,7 @@ export default function ServicesPage() {
             className="absolute inset-0 lg:hidden"
             style={{
               background:
-                "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.75) 42%, #000 72%, #000 100%)",
+                "linear-gradient(180deg, rgba(4,10,18,0.25) 0%, rgba(4,10,18,0.65) 42%, rgba(4,10,18,0.92) 72%, rgba(4,10,18,0.97) 100%)",
             }}
             aria-hidden
           />
@@ -96,7 +96,7 @@ export default function ServicesPage() {
             className="absolute inset-0 hidden lg:block"
             style={{
               background:
-                "linear-gradient(90deg, #000 0%, #000 38%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0) 78%)",
+                "linear-gradient(90deg, rgba(4,10,18,0.96) 0%, rgba(4,10,18,0.88) 38%, rgba(4,10,18,0.55) 58%, rgba(4,10,18,0.12) 78%)",
             }}
             aria-hidden
           />
@@ -111,15 +111,7 @@ export default function ServicesPage() {
             >
               Ai altceva în minte?
             </RevealItem>
-            <RevealItem
-              as="p"
-              variant="fadeLeft"
-              delay={0.16}
-              className="mt-1 font-hand hand-accent text-[var(--accent-hover)]"
-            >
-              Hai să discutăm
-            </RevealItem>
-            <RevealItem as="p" delay={0.22} className="mt-4 max-w-xl text-white/75">
+            <RevealItem as="p" delay={0.16} className="mt-4 max-w-xl text-white/75">
               Putem crea orice tip de produs digital: de la un tool intern la o
               experiență web complet personalizată, pe măsura ideii tale.
             </RevealItem>
@@ -180,12 +172,12 @@ export default function ServicesPage() {
                 key={step.step}
                 className="group relative flex min-h-[360px] h-full flex-col overflow-visible rounded-[20px] border border-white/12 md:min-h-[400px]"
               >
-                <div className="absolute inset-0 overflow-hidden rounded-[20px] bg-black">
+                <div className="absolute inset-0 overflow-hidden rounded-[20px] bg-[var(--bg-ink)]">
                   <Image
                     src={step.image}
                     alt=""
                     fill
-                    className="object-contain object-[center_40%] p-6 transition duration-700 group-hover:scale-[1.02] sm:p-8"
+                    className="object-cover object-[center_30%] transition duration-700 group-hover:scale-[1.02]"
                     sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
                     unoptimized
                   />
@@ -193,7 +185,7 @@ export default function ServicesPage() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.45) 42%, rgba(0,0,0,0.92) 78%, #000 100%)",
+                        "linear-gradient(180deg, rgba(4,10,18,0.18) 0%, rgba(4,10,18,0.4) 42%, rgba(4,10,18,0.88) 78%, rgba(4,10,18,0.96) 100%)",
                     }}
                     aria-hidden
                   />

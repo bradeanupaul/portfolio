@@ -248,19 +248,19 @@ function buildCss() {
   .fig figcaption{font-size:6.2pt;color:var(--muted);margin-top:1.2mm;letter-spacing:.04em}
 
   /* —— Cover —— */
-  .cover-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:5mm;margin-top:3mm;flex:1;min-height:0}
-  .cover-copy .body p{font-size:8.5pt}
-  .points{display:grid;gap:0;margin-top:3.5mm}
-  .point{display:grid;grid-template-columns:5mm 1fr;gap:2.2mm;padding:2.4mm 0;border-top:1px solid var(--line)}
+  .cover-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:5mm;margin-top:2.5mm;align-items:start}
+  .cover-copy .body p{font-size:8.4pt}
+  .points{display:grid;gap:0;margin-top:3mm}
+  .point{display:grid;grid-template-columns:5mm 1fr;gap:2.2mm;padding:2.2mm 0;border-top:1px solid var(--line)}
   .point:first-child{border-top:2px solid var(--copper)}
   .point strong{display:block;font-size:8.6pt;color:var(--pine);margin-bottom:.5mm;font-family:var(--display)}
   .point span{font-size:7.4pt;color:var(--muted);line-height:1.3}
   .cover-visual{display:flex;flex-direction:column;gap:2.5mm;min-height:0}
-  .cover-visual .desk img{max-height:92mm}
-  .cover-phones{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;margin-top:auto}
-  .cover-phones .phone img{max-height:78mm}
-  .cover-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5mm;margin-top:3.5mm}
-  .cover-strip .desk img{max-height:42mm}
+  .cover-visual .desk img{max-height:88mm}
+  .cover-phones{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm}
+  .cover-phones .phone img{max-height:72mm}
+  .cover-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5mm;margin-top:auto;padding-top:3mm}
+  .cover-strip .desk img{max-height:48mm}
 
   /* —— Journey —— */
   .journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm 5mm;margin-top:2mm;flex:1}
@@ -273,22 +273,21 @@ function buildCss() {
 
   /* —— Deep page: text + photos —— */
   .deep-head{display:grid;grid-template-columns:7mm 1fr;gap:3mm;align-items:start;margin-bottom:2.5mm;flex-shrink:0}
-  .deep-layout{display:grid;grid-template-columns:0.95fr 1.05fr;gap:5mm;flex:1;min-height:0;align-items:stretch}
-  .deep-layout.flip{grid-template-columns:1.05fr 0.95fr}
+  .deep-layout{display:grid;grid-template-columns:0.92fr 1.08fr;gap:4.5mm;flex:1;min-height:0;align-items:start}
+  .deep-layout.flip{grid-template-columns:1.08fr 0.92fr}
   .deep-layout.flip .deep-copy{order:2}
   .deep-layout.flip .deep-media{order:1}
-  .deep-copy{display:flex;flex-direction:column;min-height:0;overflow:hidden}
-  .sec{margin-bottom:3mm}
-  .sec:last-of-type{margin-bottom:0}
+  .deep-copy{display:flex;flex-direction:column;min-height:0}
+  .sec{margin-bottom:2.8mm;padding-bottom:2.5mm;border-bottom:1px solid var(--line)}
+  .sec:last-of-type{margin-bottom:0;padding-bottom:0;border-bottom:0}
   .sec-body p{font-size:8.1pt}
   .bullets{list-style:none;display:grid;gap:1.3mm;margin-top:1.8mm}
   .bullets li{display:grid;grid-template-columns:3.8mm 1fr;gap:1.8mm;align-items:start;font-size:7.6pt;color:var(--muted);line-height:1.3}
-  .deep-media{display:flex;flex-direction:column;gap:2.5mm;min-height:0}
-  .deep-media .desk{flex:0 0 auto}
-  .deep-media .desk img{max-height:78mm}
-  .deep-media .pair{display:grid;grid-template-columns:1fr 0.42fr;gap:2.2mm;align-items:end;margin-top:auto}
-  .deep-media .pair .desk img{max-height:58mm}
-  .deep-media .pair .phone img{max-height:58mm}
+  .deep-media{display:flex;flex-direction:column;gap:2.5mm;min-height:0;height:100%}
+  .deep-media .desk img{max-height:92mm}
+  .deep-media .pair{display:grid;grid-template-columns:1fr 0.4fr;gap:2.2mm;align-items:end;margin-top:auto}
+  .deep-media .pair .desk img{max-height:68mm}
+  .deep-media .pair .phone img{max-height:68mm}
 
   /* full-width variant for floor / rezervari */
   .deep-wide .deep-layout{grid-template-columns:1fr;gap:3mm}

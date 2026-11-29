@@ -5,125 +5,153 @@
 <title>VELTRA Alpine Hideaway &amp; Spa · Paul Brădeanu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-  :root{
-    --paper:#faf7f0; --paper-alt:#f3ebe1; --surface:#ffffff;
-    --ink:#1b2a25; --muted:#5a6a62; --accent:#9a6445; --line:rgba(0,0,0,0.10);
+  :root {
+    --paper:#F3EBE1; --paper-alt:#FAF7F0; --mist:#EFE6DA;
+    --pine:#243D36; --forest:#1B2A25; --ink:#252B28;
+    --muted:#5A6A62; --copper:#9A6445; --clay:#B77758;
+    --stone:#D9D0C1; --line:rgba(36,61,54,0.14);
     --display:"Cormorant Garamond", Georgia, serif; --sans:"Manrope", system-ui, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:#111;color:var(--ink);font-family:var(--sans);font-size:10pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#111;color:var(--ink);font-family:var(--sans);font-size:9.6pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   @page{size:A4;margin:0}
   .page{width:210mm;height:297mm;page-break-after:always;break-after:page;position:relative;overflow:hidden;background:var(--paper)}
   .page:last-child{page-break-after:auto}
-  .page-inner{padding:9mm 11mm 14mm;height:100%;display:flex;flex-direction:column}
-  .page-inner.tight{padding-bottom:13mm}
-  .page-foot{position:absolute;left:11mm;right:11mm;bottom:5.5mm;display:flex;justify-content:space-between;font-size:7pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2mm}
+  .page-inner{padding:9mm 12mm 14mm;height:100%;display:flex;flex-direction:column}
+  .page-foot{position:absolute;left:12mm;right:12mm;bottom:5.5mm;display:flex;justify-content:space-between;font-size:6.8pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2mm}
 
-  .brandbar{display:flex;justify-content:space-between;align-items:center;gap:3mm;margin-bottom:4mm;padding-bottom:2.5mm;border-bottom:1px solid var(--line);flex-shrink:0}
+  .brandbar{display:flex;justify-content:space-between;align-items:center;gap:3mm;margin-bottom:4.5mm;padding-bottom:2.5mm;border-bottom:1px solid var(--line);flex-shrink:0}
   .brand-left{display:flex;align-items:center;gap:2.5mm}
   .logo{height:8.5mm;width:8.5mm;object-fit:contain}
   .brand-text{display:flex;flex-direction:column;gap:.2mm}
-  .brand-text strong{font-family:var(--display);font-size:9pt;font-weight:600}
-  .brand-text span{font-size:6.5pt;color:var(--muted)}
-  .brand-right{display:flex;align-items:center;gap:1.8mm;font-size:6.8pt;color:var(--muted)}
-  .sep{width:2px;height:2px;border-radius:50%;background:var(--accent);opacity:.7}
-  .ico{width:3.8mm;height:3.8mm;color:var(--accent);display:inline-flex;flex-shrink:0}
+  .brand-text strong{font-family:var(--display);font-size:9.2pt;font-weight:600;color:var(--pine)}
+  .brand-text span{font-size:6.4pt;color:var(--muted)}
+  .brand-right{display:flex;align-items:center;gap:1.8mm;font-size:6.6pt;color:var(--muted)}
+  .dot{width:2px;height:2px;border-radius:50%;background:var(--copper)}
+  .ico{width:3.6mm;height:3.6mm;color:var(--copper);display:inline-flex;flex-shrink:0}
   .ico svg{width:100%;height:100%}
-  .ico.lg{width:6.5mm;height:6.5mm}
-  .ico.xl{width:9mm;height:9mm}
+  .ico.lg{width:6mm;height:6mm}
+  .brandbar.on-dark{border-color:rgba(243,235,225,.18)}
+  .brandbar.on-dark .brand-text strong,.brandbar.on-dark .brand-right{color:#F3EBE1}
+  .brandbar.on-dark .brand-text span{color:rgba(243,235,225,.65)}
+  .brandbar.on-dark .ico{color:#E7BF92}
 
-  .eyebrow{font-size:7pt;letter-spacing:.14em;text-transform:uppercase;font-weight:650;color:var(--accent);margin-bottom:1.5mm}
-  h1,h2,h3{font-family:var(--display);font-weight:650;letter-spacing:-.02em}
-  h1{font-size:24pt;line-height:1.05;max-width:180mm}
-  h1.upper,h2.upper{text-transform:uppercase;letter-spacing:.03em}
-  h2{font-size:15pt;margin-bottom:2mm}
-  h3{font-size:12pt;margin:1.5mm 0 1mm}
-  .tagline{margin-top:2mm;font-size:10pt;color:var(--muted);max-width:175mm}
-  .sub{font-size:9pt;color:var(--muted);max-width:170mm;line-height:1.4}
+  .eyebrow{font-size:6.8pt;letter-spacing:.16em;text-transform:uppercase;font-weight:650;color:var(--copper);margin-bottom:1.6mm}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:650;letter-spacing:-.02em;color:var(--pine)}
+  h1{font-size:26pt;line-height:1.05;max-width:178mm}
+  h2{font-size:17pt;line-height:1.1;margin-bottom:2mm}
+  h3{font-size:12pt;margin-bottom:1.5mm}
+  h4{font-size:9pt;letter-spacing:.04em;text-transform:uppercase;color:var(--copper);margin:0 0 1.5mm;font-family:var(--sans);font-weight:700}
+  .tagline{margin-top:2mm;font-size:10.5pt;color:var(--muted);max-width:175mm;line-height:1.4}
+  .lede{font-size:9.5pt;color:var(--muted);line-height:1.45;margin:2mm 0 3mm;max-width:178mm}
+  .lede.strong{color:var(--ink);font-size:9.8pt}
+  p{font-size:8.6pt;color:var(--muted);line-height:1.42;margin-bottom:1.8mm}
+  .why{margin-top:auto;padding-top:3mm;border-top:1px solid var(--line);display:grid;grid-template-columns:5mm 1fr;gap:2.5mm;align-items:start}
+  .why p{margin:0;font-size:8.4pt;color:var(--ink)}
 
-  /* Cover */
-  .cover-main{display:grid;grid-template-columns:1.45fr 0.55fr;gap:3.5mm;align-items:start;margin-top:3mm;flex:1;min-height:0}
-  .cover-main > .desk img{aspect-ratio:1480/900;width:100%;height:auto;max-height:118mm;object-fit:cover;object-position:top;display:block}
-  .cover-side{display:flex;flex-direction:column;gap:2.5mm;min-height:0}
-  .cover-side .phone img{aspect-ratio:900/1940;width:72%;margin-left:auto;max-height:78mm;object-fit:cover;object-position:top;display:block}
-  .chip-col{display:grid;gap:0;margin-top:1mm}
-  .chip{display:grid;grid-template-columns:4.2mm 1fr;gap:1.8mm;align-items:start;padding:2mm 0;border-top:1px solid var(--line)}
-  .chip:first-child{border-top:2px solid var(--accent)}
-  .chip strong{display:block;font-size:8pt;margin-bottom:.4mm}
-  .chip span:last-child{font-size:6.9pt;color:var(--muted);line-height:1.25}
-  .cover-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5mm;margin-top:3mm}
-  .cover-strip .desk img{aspect-ratio:1480/900;width:100%;object-fit:cover;object-position:top;display:block}
-
-  /* Feature — one module, photos of that screen fill the page */
-  .feat-head{display:grid;grid-template-columns:10mm 1fr;gap:3.5mm;align-items:start;margin-bottom:3mm;flex-shrink:0}
-  .feat-head h2{margin-bottom:1.2mm}
-  .feat-stage{display:grid;grid-template-columns:1.55fr 0.45fr;gap:3mm;align-items:end;flex:1;min-height:0}
-  .feat-stage .desk img{aspect-ratio:1480/900;width:100%;max-height:135mm;object-fit:cover;object-position:top;display:block}
-  .feat-stage .phone img{aspect-ratio:900/1940;width:100%;max-height:135mm;object-fit:cover;object-position:top;display:block}
-  .feat-strip{display:grid;grid-template-columns:1.4fr 0.4fr;gap:3mm;align-items:end;margin-top:3mm}
-  .feat-strip .desk img{aspect-ratio:1480/900;width:100%;object-fit:cover;object-position:top;display:block}
-  .feat-strip .phone img{aspect-ratio:900/1940;width:100%;max-height:70mm;object-fit:cover;object-position:top;display:block}
-  .feat.layout-1 .feat-stage{grid-template-columns:0.42fr 1.58fr}
-  .feat.layout-1 .feat-stage .phone{order:-1}
-  .feat.layout-2 .feat-strip{grid-template-columns:1fr}
-
-  /* Flows */
-  .flow-head{display:grid;grid-template-columns:6.5mm 1fr 0.85fr;gap:3mm;align-items:start;margin-bottom:2.5mm;flex-shrink:0}
-  .flow-head h2{margin-bottom:1mm}
-  .flow-head .sub{margin-top:0}
-  .flow-hero{margin-bottom:2.5mm}
-  .flow-hero .desk img{aspect-ratio:1480/900;width:100%;max-height:112mm;object-fit:cover;object-position:top;display:block}
-  .flow-row{display:grid;grid-template-columns:1.4fr 0.4fr 0.4fr;gap:2.5mm;align-items:end;margin-top:auto}
-  .flow-row .desk img{aspect-ratio:1480/900;width:100%;object-fit:cover;object-position:top;display:block}
-  .flow-row .phone img{aspect-ratio:900/1940;width:100%;max-height:88mm;object-fit:cover;object-position:top;display:block}
   .fig{margin:0}
-  .fig figcaption{font-size:6.5pt;color:var(--muted);margin-top:1.2mm;letter-spacing:.03em}
+  .fig img{display:block;width:100%;object-fit:cover;object-position:top center;background:transparent}
+  .fig.desk img{aspect-ratio:1480/900}
+  .fig.phone img{aspect-ratio:900/1940}
+  .fig figcaption{font-size:6.2pt;color:var(--muted);margin-top:1.2mm;letter-spacing:.04em}
 
-  .mini-list{list-style:none;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5mm}
-  .mini-list.vert{grid-template-columns:1fr;gap:1.8mm}
-  .mini-list li{display:grid;grid-template-columns:4mm 1fr;gap:1.8mm;align-items:start;font-size:7.4pt;color:var(--muted);line-height:1.25}
+  /* —— Cover —— */
+  .cover-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:5mm;margin-top:2.5mm;align-items:start}
+  .cover-copy .body p{font-size:8.4pt}
+  .points{display:grid;gap:0;margin-top:3mm}
+  .point{display:grid;grid-template-columns:5mm 1fr;gap:2.2mm;padding:2.2mm 0;border-top:1px solid var(--line)}
+  .point:first-child{border-top:2px solid var(--copper)}
+  .point strong{display:block;font-size:8.6pt;color:var(--pine);margin-bottom:.5mm;font-family:var(--display)}
+  .point span{font-size:7.4pt;color:var(--muted);line-height:1.3}
+  .cover-visual{display:flex;flex-direction:column;gap:2.5mm;min-height:0}
+  .cover-visual .desk img{max-height:88mm}
+  .cover-phones{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm}
+  .cover-phones .phone img{max-height:72mm}
+  .cover-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5mm;margin-top:auto;padding-top:3mm}
+  .cover-strip .desk img{max-height:48mm}
+
+  /* —— Journey —— */
+  .journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm 5mm;margin-top:2mm;flex:1}
+  .j-step{padding:3mm;background:var(--paper-alt);border-left:2.5px solid var(--copper)}
+  .j-step .num{font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-weight:700;margin-bottom:1mm}
+  .j-step h3{font-size:11pt;margin-bottom:1.2mm}
+  .j-step p{font-size:8pt;margin:0}
+  .journey-shots{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5mm;margin-top:3.5mm}
+  .journey-shots .desk img{max-height:48mm}
+
+  /* —— Deep page: text + photos —— */
+  .deep-head{display:grid;grid-template-columns:7mm 1fr;gap:3mm;align-items:start;margin-bottom:2.5mm;flex-shrink:0}
+  .deep-layout{display:grid;grid-template-columns:0.92fr 1.08fr;gap:4.5mm;flex:1;min-height:0;align-items:start}
+  .deep-layout.flip{grid-template-columns:1.08fr 0.92fr}
+  .deep-layout.flip .deep-copy{order:2}
+  .deep-layout.flip .deep-media{order:1}
+  .deep-copy{display:flex;flex-direction:column;min-height:0}
+  .sec{margin-bottom:2.8mm;padding-bottom:2.5mm;border-bottom:1px solid var(--line)}
+  .sec:last-of-type{margin-bottom:0;padding-bottom:0;border-bottom:0}
+  .sec-body p{font-size:8.1pt}
+  .bullets{list-style:none;display:grid;gap:1.3mm;margin-top:1.8mm}
+  .bullets li{display:grid;grid-template-columns:3.8mm 1fr;gap:1.8mm;align-items:start;font-size:7.6pt;color:var(--muted);line-height:1.3}
+  .deep-media{display:flex;flex-direction:column;gap:2.5mm;min-height:0;height:100%}
+  .deep-media .desk img{max-height:92mm}
+  .deep-media .pair{display:grid;grid-template-columns:1fr 0.4fr;gap:2.2mm;align-items:end;margin-top:auto}
+  .deep-media .pair .desk img{max-height:68mm}
+  .deep-media .pair .phone img{max-height:68mm}
+
+  /* full-width variant for floor / rezervari */
+  .deep-wide .deep-layout{grid-template-columns:1fr;gap:3mm}
+  .deep-wide .deep-media{display:grid;grid-template-columns:1.2fr 1.2fr 0.42fr;gap:2.5mm;align-items:end}
+  .deep-wide .deep-media .desk img{max-height:72mm}
+  .deep-wide .deep-media .phone img{max-height:72mm}
+  .deep-wide .secs-row{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+
+  /* Mobile page */
+  .mobile-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:5mm;flex:1;min-height:0}
+  .m-points{display:grid;gap:2.5mm}
+  .m-point{display:grid;grid-template-columns:5mm 1fr;gap:2mm;padding:2.5mm;background:var(--paper-alt)}
+  .m-point strong{display:block;font-size:8.8pt;color:var(--pine);margin-bottom:.6mm;font-family:var(--display)}
+  .m-point span{font-size:7.6pt;color:var(--muted);line-height:1.3}
+  .m-phones{display:grid;grid-template-columns:1fr 1fr;gap:3mm;align-items:end}
+  .m-phones .phone img{max-height:150mm}
 
   /* Stack */
-  .tech-list{list-style:none;display:flex;flex-wrap:wrap;gap:2.2mm;margin:3mm 0 5mm}
-  .tech{display:inline-flex;align-items:center;gap:2mm;padding:2mm 2.8mm;border:1px solid var(--line);border-radius:2mm;font-size:8pt;font-weight:600}
-  .tech img{width:4.2mm;height:4.2mm;object-fit:contain;}
-  .split-foot{display:grid;grid-template-columns:1.2fr 0.8fr;gap:5mm;margin-top:auto;align-items:end}
-  .split-foot .mini-list{grid-template-columns:1fr;gap:2.2mm}
-  .stack-phones{display:grid;grid-template-columns:1fr 1fr;gap:3mm;align-items:end}
-  .stack-phones .phone img{aspect-ratio:900/1940;width:100%;max-height:88mm;object-fit:cover;object-position:top;display:block}
+  .tech-list{list-style:none;display:flex;flex-wrap:wrap;gap:2.2mm;margin:3mm 0 4mm}
+  .tech{display:inline-flex;align-items:center;gap:2mm;padding:2mm 2.8mm;border:1px solid var(--line);border-radius:2mm;font-size:7.8pt;font-weight:600;color:var(--pine)}
+  .tech img{width:4mm;height:4mm;object-fit:contain}
+  .next-list{list-style:none;display:grid;gap:2mm;margin-top:2mm}
+  .next-list li{display:grid;grid-template-columns:4mm 1fr;gap:2mm;font-size:8pt;color:var(--muted)}
+  .stack-split{display:grid;grid-template-columns:1.15fr 0.85fr;gap:5mm;flex:1;align-items:start}
+  .stack-shots{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;align-items:end}
+  .stack-shots .phone img{max-height:100mm}
 
   /* SEO */
-  .seo-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm;margin:3mm 0 4mm}
-  .seo-card{padding:3mm;border-left:2.5px solid var(--accent);background:var(--paper-alt)}
-  .seo-card .ico{margin-bottom:1.5mm}
-  .seo-card strong{display:block;font-size:9.5pt;margin-bottom:1mm;font-family:var(--display)}
-  .seo-card p{font-size:7.8pt;color:var(--muted);line-height:1.35}
-  .seo-shots{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm;margin-top:auto}
-  .seo-shots .desk img{aspect-ratio:1480/900;width:100%;object-fit:cover;object-position:top;display:block}
+  .seo-grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:3mm 0}
+  .seo-card{padding:3mm;border-left:2.5px solid var(--copper);background:var(--paper-alt)}
+  .seo-card strong{display:block;font-size:9.5pt;color:var(--pine);margin:1mm 0;font-family:var(--display)}
+  .seo-card p{font-size:7.6pt;margin:0}
+  .seo-shots{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:auto}
+  .seo-shots .desk img{max-height:62mm}
 
   /* Contact */
-  .cta{background:#121826;color:#F4F7FB}
-  .cta .page-foot{color:rgba(244,247,251,.55);border-color:rgba(244,247,251,.15)}
-  .cta h2,.cta h3,.cta .brand-text strong{color:#fff}
-  .cta .sub,.cta .brand-text span,.cta .brand-right,.cta p{color:rgba(244,247,251,.72)}
-  .cta .ico{color:var(--accent)}
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:6mm}
-  .social{display:flex;align-items:center;gap:2.5mm;margin-top:2.8mm;font-size:9pt}
-  .social .ico{width:4.5mm;height:4.5mm}
-  .big{font-family:var(--display);font-size:13pt;margin-top:2mm;color:#fff}
+  .cta{background:var(--forest);color:#F3EBE1}
+  .cta h2,.cta h3{color:#F3EBE1}
+  .cta .lede,.cta p{color:rgba(243,235,225,.78)}
+  .cta .page-foot{color:rgba(243,235,225,.5);border-color:rgba(243,235,225,.15)}
+  .cta .ico{color:#E7BF92}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:5mm}
+  .social{display:flex;align-items:center;gap:2.5mm;margin-top:2.8mm;font-size:9pt;color:#F3EBE1}
+  .big{font-family:var(--display);font-size:14pt;margin-top:2mm;color:#fff}
   .cta-shots{margin-top:auto;display:grid;grid-template-columns:1.5fr .4fr;gap:4mm;align-items:end;padding-top:5mm}
-  .cta-shots .desk img{aspect-ratio:1480/900;width:100%;object-fit:cover;object-position:top;display:block;opacity:.92}
-  .cta-shots .phone img{aspect-ratio:900/1940;width:100%;max-height:70mm;object-fit:cover;object-position:top;display:block;opacity:.92}
-</style>
+  .cta-shots .desk img,.cta-shots .phone img{opacity:.95;max-height:70mm}
+  </style>
 </head>
 <body>
 
-  <section class="page cover">
+  <section class="page">
     <div class="page-inner">
       
-  <div class="brandbar">
+  <div class="brandbar ">
     <div class="brand-left">
       <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
       <div class="brand-text">
@@ -133,54 +161,54 @@
     </div>
     <div class="brand-right">
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
     </div>
   </div>
       <p class="eyebrow">Lodge · Spa · Retreat montan</p>
-      <h1 class="">VELTRA Alpine Hideaway &amp; Spa</h1>
-      <p class="tagline">Site de cazare: camere cu fișă, spa, restaurant și rezervare pe nopți.</p>
-      <div class="cover-main">
-        <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home__desktop.jpg" alt="" /></figure>
-        <div class="cover-side">
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home__mobile.jpg" alt="" /></figure>
-          <div class="chip-col">
-      <div class="chip">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3L5 14h6l-1 7 9-12h-6l1-6z"/></svg></span>
-        <div>
-          <strong>Carduri comparabile</strong>
-          <span>Pe listă: metri, persoane și preț pe noapte. Click-ul deschide fișa, nu un popup.</span>
-        </div>
+      <h1>VELTRA Alpine Hideaway &amp; Spa</h1>
+      <p class="tagline">Site de lodge: camere cu fișă, etaje la scroll, spa, meniu ARBOR și cerere de sejur fără plată.</p>
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <p class="lede strong">Site-ul VELTRA este vitrina unui lodge montan fictiv, în Valea Cerbului Alb, fără încasare. Oaspetele vede camerele, etajele, spa-ul și restaurantul ARBOR, apoi trimite o cerere de nopți care se salvează cu un cod. Pentru proprietar, oferta stă pe adrese separate, iar cererile apar în panou doar după login. Demo-ul rulează local, pe portul 3002, cu prețuri simulate.</p>
+          <div class="body"><p>Prima pagină leagă intrările: două butoane în hero, banda de facilități, caruselul de camere și widget-ul de date. Din ele se ajunge la listă, la fișă sau la wizard, cu nopțile deja puse în adresă.</p><p>Restul ofertei are rute proprii: /camere, /spa, /restaurant, /experiente și /galerie. /rezervari este wizard-ul. /admin nu stă în meniul public și se deschide doar după email și parolă. Contactul se salvează local.</p></div>
+          <div class="points">
+      <div class="point">
+        <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        <div><strong>Aceleași date pe card</strong><span>Metri, oaspeți și preț de la stau pe card. Click-ul schimbă pagina și deschide fișa, pe adresa camerei.</span></div>
       </div>
-      <div class="chip">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
-        <div>
-          <strong>Cinci pași de sejur</strong>
-          <span>Date, camere libere, date oaspete, confirmare, final. Înapoi păstrează intervalul ales.</span>
-        </div>
+      <div class="point">
+        <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <div><strong>Cerere fără card</strong><span>Cinci pași: date, camere libere, oaspete, sumar, cod. Înapoi păstrează intervalul. Nu există câmp pentru card.</span></div>
       </div>
-      <div class="chip">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
-        <div>
-          <strong>Panou cu cifre</strong>
-          <span>După login: rezervări active, mesaje noi și tipuri de camere. Fiecare card e un link.</span>
-        </div>
+      <div class="point">
+        <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6l8-3z"/></svg></span>
+        <div><strong>Panou doar după login</strong><span>După autentificare: rezervări active, mesaje noi și tipuri de camere. Tabelul arată referința și butonul de anulare.</span></div>
       </div></div>
+        </div>
+        <div class="cover-visual">
+          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home__desktop.jpg" alt="" /></figure>
+          <div class="cover-phones">
+            <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home__mobile.jpg" alt="" /></figure>
+            <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere__mobile.jpg" alt="" /></figure>
+          </div>
         </div>
       </div>
       <div class="cover-strip">
-        <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere__desktop.jpg" alt="" /></figure><figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camera__desktop.jpg" alt="" /></figure><figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa__desktop.jpg" alt="" /></figure>
+        <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home-s2__desktop.jpg" alt="" /></figure>
+        <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camera__desktop.jpg" alt="" /></figure>
+        <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari__desktop.jpg" alt="" /></figure>
       </div>
     </div>
     <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Prezentare · Paul Brădeanu</span></footer>
   </section>
 
-    <section class="page feat layout-0">
-      <div class="page-inner tight">
-        
-  <div class="brandbar">
+  <section class="page">
+    <div class="page-inner">
+      
+  <div class="brandbar ">
     <div class="brand-left">
       <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
       <div class="brand-text">
@@ -190,36 +218,54 @@
     </div>
     <div class="brand-right">
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
     </div>
   </div>
-        <div class="feat-head">
-          <span class="ico xl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
-          <div>
-            <p class="eyebrow">Modul 1/6 · VELTRA Alpine Hideaway &amp; Spa</p>
-            <h2 class="">Lista de camere</h2>
-            <p class="sub">Poză, suprafață, capacitate și preț de pornire. Butonul duce la ruta camerei.</p>
-          </div>
-        </div>
-        <div class="feat-stage">
-          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere__desktop.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere__mobile.jpg" alt="" /></figure>
-        </div>
-        <div class="feat-strip">
-          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere-s2__desktop.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere-s2__mobile.jpg" alt="" /></figure>
-        </div>
+      <p class="eyebrow">Parcursul pe site</p>
+      <h2>De la prima poză la cod</h2>
+      <p class="lede">De la primul ecran până la cod, vizitatorul rămâne pe site. Nu completează un formular găzduit în altă parte și nu introduce un card. Pașii de mai jos sunt butoane și ecrane din demo, în ordinea în care le întâlnește un oaspete.</p>
+      <div class="journey-grid">
+      <div class="j-step">
+        <div class="num">Pas 1</div>
+        <h3>Hero și meniu</h3>
+        <p>Sus stau logo-ul, linkurile de pagină și, pe ecran lat, Rezervă acum. În hero, același buton deschide /rezervari, iar Descoperă VELTRA deschide pagina Despre. Pe telefon, Rezervă acum e în meniul din iconiță.</p>
       </div>
-      <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Lista de camere</span></footer>
-    </section>
+      <div class="j-step">
+        <div class="num">Pas 2</div>
+        <h3>Scroll pe prima pagină</h3>
+        <p>Sub hero urmează facilitățile, caruselul de camere și etajele prinse la scroll. Mai jos stau experiențele, previzualizările, poveștile, anotimpurile și widget-ul cu Sosire, Plecare și Oaspeți.</p>
+      </div>
+      <div class="j-step">
+        <div class="num">Pas 3</div>
+        <h3>Listă, apoi fișă</h3>
+        <p>Din carusel sau din meniul Camere se deschide /camere. Cardul arată metri, capacitate și preț de la. Descoperă camera deschide /camere/slug, cu dotări, fotografii și butonul Rezervă această cameră.</p>
+      </div>
+      <div class="j-step">
+        <div class="num">Pas 4</div>
+        <h3>Wizard de nopți</h3>
+        <p>Pasul 1 cere check-in, check-out și numărul de oaspeți. Pasul 2 listează tipurile care încap și marchează ocupatele. Pașii 3 și 4 cer numele, emailul, telefonul și un sumar, fără date de card.</p>
+      </div>
+      <div class="j-step">
+        <div class="num">Pas 5</div>
+        <h3>Cod în panou</h3>
+        <p>După confirmare, ecranul arată un cod de forma VEL-dată-litere, numele camerei și totalul. Aceeași cerere intră în tabelul din /admin/rezervari, unde poate fi anulată. Plata nu se procesează.</p>
+      </div></div>
+      <div class="journey-shots">
+        <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home__desktop.jpg" alt="" /></figure>
+        <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere__desktop.jpg" alt="" /></figure>
+        <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari__desktop.jpg" alt="" /></figure>
+      </div>
+    </div>
+    <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Parcurs</span></footer>
+  </section>
 
-    <section class="page feat layout-1">
-      <div class="page-inner tight">
-        
-  <div class="brandbar">
+        <section class="page deep-wide">
+          <div class="page-inner">
+            
+  <div class="brandbar ">
     <div class="brand-left">
       <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
       <div class="brand-text">
@@ -229,36 +275,50 @@
     </div>
     <div class="brand-right">
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
     </div>
   </div>
-        <div class="feat-head">
-          <span class="ico xl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16l-6 7v5l-4 2v-7L4 5z"/></svg></span>
-          <div>
-            <p class="eyebrow">Modul 2/6 · VELTRA Alpine Hideaway &amp; Spa</p>
-            <h2 class="">Fișa unei camere</h2>
-            <p class="sub">Metri, oaspeți și lista de dotări. Butonul Rezervă această cameră deschide wizard-ul.</p>
+            <div class="deep-head">
+              <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1v-9z"/></svg></span>
+              <div>
+                <p class="eyebrow">Acasă</p>
+                <h2>Prima pagină</h2>
+                <p class="lede">Prima pagină este harta site-ului. Header-ul ține meniul și butonul Rezervă acum, vizibil pe ecran lat. În hero, Rezervă acum deschide wizard-ul de pe /rezervari, iar Descoperă VELTRA deschide /despre-noi. Mai jos: facilități, carusel, etaje la scroll, experiențe, previzualizări și widget de date.</p>
+              </div>
+            </div>
+            <div class="secs-row"><div>
+  <article class="sec">
+    <h4>Hero, meniu și patru scurtături</h4>
+    <div class="sec-body"><p>Pe ecran lat, header-ul rămâne fix. Linkurile sunt Camere, Facilități, Experiențe, Restaurant, Galerie, SPA, Despre și Contact. Butonul Rezervă acum, în cupru, duce la /rezervari.</p><p>În hero, sub titlu, stau Rezervă acum și Descoperă VELTRA. Sub ele, patru scurtături cu icon: Camere elegante, Piscină încălzită, Ciubăr în aer liber și Restaurant local. Fiecare e un link către pagina lui.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Rezervă acum din header și din hero deschid /rezervari.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Descoperă VELTRA deschide /despre-noi.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Pe telefon, linkurile stau în meniul din iconiță.</span></li></ul>
+  </article>
+  <article class="sec">
+    <h4>Carusel, facilități și widget</h4>
+    <div class="sec-body"><p>Banda de facilități se încheie cu Descoperă facilitățile, către /facilitati. Caruselul arată trei camere, cu săgeți și un contor. Butonul Vezi camerele deschide lista, nu fișa unei singure camere.</p><p>La final, widget-ul are Sosire, Plecare și Oaspeți, între 1 și 8. Verifică disponibilitatea deschide /rezervari cu checkIn, checkOut și guests în adresă, dacă plecarea e după sosire.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>O dată din trecut oprește widget-ul, cu mesaj.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Plecarea trebuie să fie după sosire.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Adresa păstrează cele trei valori alese.</span></li></ul>
+  </article></div><div>
+  <article class="sec">
+    <h4>Experiențe, galerie și anotimpuri</h4>
+    <div class="sec-body"><p>Acordeonul are patru rânduri: drumeții, bicicletă, ATV și foc. Un click sau trecerea mouse-ului schimbă fotografia, fără reload. Descoperă experiența deschide /experiente/slug. Vezi experiențele deschide lista.</p><p>Vezi galeria duce la /galerie, cu filtre și lightbox. Poveștile se schimbă din șase etichete, iar anotimpurile schimbă textul și poza. Explorează împrejurimile deschide /imprejurimi.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Descoperă restaurantul deschide /restaurant.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Explorează zona SPA deschide /spa.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Planifică un weekend, de la povești, deschide wizard-ul.</span></li></ul>
+  </article></div></div>
+            <div class="deep-media" style="margin-top:3mm">
+              <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home__desktop.jpg" alt="" /></figure>
+              <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home-s2__desktop.jpg" alt="" /></figure>
+              <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home__mobile.jpg" alt="" /></figure>
+            </div>
+            <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3L5 14h6l-1 7 9-12h-6l1-6z"/></svg></span><p>Oaspetele vede dintr-un ecran unde sunt camerele, spa-ul și masa, și pornește cererea din hero sau din widget. Header-ul rămâne vizibil pe toată derularea.</p></div>
           </div>
-        </div>
-        <div class="feat-stage">
-          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camera__desktop.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camera__mobile.jpg" alt="" /></figure>
-        </div>
-        <div class="feat-strip">
-          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camera-s2__desktop.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camera-s2__mobile.jpg" alt="" /></figure>
-        </div>
-      </div>
-      <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Fișa unei camere</span></footer>
-    </section>
+          <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Prima pagină</span></footer>
+        </section>
 
-    <section class="page feat layout-2">
-      <div class="page-inner tight">
-        
-  <div class="brandbar">
+        <section class="page deep-wide">
+          <div class="page-inner">
+            
+  <div class="brandbar ">
     <div class="brand-left">
       <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
       <div class="brand-text">
@@ -268,153 +328,50 @@
     </div>
     <div class="brand-right">
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
     </div>
   </div>
-        <div class="feat-head">
-          <span class="ico xl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M14 3v5h5"/></svg></span>
-          <div>
-            <p class="eyebrow">Modul 3/6 · VELTRA Alpine Hideaway &amp; Spa</p>
-            <h2 class="">Pagină de spa</h2>
-            <p class="sub">Rută proprie, legată din meniul secundar și din subsol. Secțiunile stau una sub alta.</p>
+            <div class="deep-head">
+              <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span>
+              <div>
+                <p class="eyebrow">Secțiune pe homepage</p>
+                <h2>Etajele, prinse la scroll</h2>
+                <p class="lede">Secțiunea stă pe homepage și rămâne prinsă pe ecran cât timp derulezi. Cadrele WebP arată o secțiune prin lodja terminată, de la acoperiș spre parter, nu un șantier. Șina sare la Mansardă, Etaj 2, Etaj 1 sau Parter. Lângă desen apar încăperile, câteva cifre și un buton către camere sau restaurant.</p>
+              </div>
+            </div>
+            <div class="secs-row"><div>
+  <article class="sec">
+    <h4>191 de cadre, prinse pe loc</h4>
+    <div class="sec-body"><p>Scroll-ul nu dă pagina mai departe cât timp secțiunea e activă. GSAP ScrollTrigger schimbă cadrul: 191 de fișiere WebP, legate de poziția în pagină. Oaspetele vede tăietura lodjei, nivel după nivel.</p><p>Ordinea desenului coboară: acoperiș, etaje, parter. Butonul din panou se schimbă odată cu nivelul. La mansardă și la etaje duce la /camere. La parter, Descoperă restaurantul duce la /restaurant.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Secțiunea rămâne fixă până se termină cadrele.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Parterul are buton către /restaurant.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Etajele au buton către /camere.</span></li></ul>
+  </article>
+  <article class="sec">
+    <h4>Șina și panoul de nivel</h4>
+    <div class="sec-body"><p>Șina din lateral listează Mansardă, Etaj 2, Etaj 1 și Parter. Un click duce scroll-ul la acel nivel, ca să nu fie nevoie să derulezi tot filmul de cadre. Panoul se actualizează odată cu cadrul.</p><p>Pe fiecare nivel apar încăperile, o notiță și câteva fapte: metri, oaspeți, baie sau dining. Mansarda e o suită, etajul 2 are patru camere cu baie, etajul 1 are balcon, parterul ține masă, lounge și primire.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Click pe șină sare la nivelul ales.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Panoul arată încăperi, nu un plan PDF.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Cifrele sunt orientative, pe nivel.</span></li></ul>
+  </article></div><div>
+  <article class="sec">
+    <h4>Când mișcarea e oprită</h4>
+    <div class="sec-body"><p>Dacă telefonul sau browserul cere mișcare redusă, cadrele nu mai curg. Rămâne posterul static și cele patru descrieri, una sub alta, plus butonul Vezi camerele către /camere.</p><p>Același ecran apare dacă cadrele nu se încarcă. Oaspetele tot poate citi nivelurile și poate pleca spre listă. Nu rămâne un bloc gol în mijlocul homepage-ului.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Mișcarea redusă lasă posterul static.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Cele patru niveluri rămân în text.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Vezi camerele duce la /camere.</span></li></ul>
+  </article></div></div>
+            <div class="deep-media" style="margin-top:3mm">
+              <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home-s2__desktop.jpg" alt="" /></figure>
+              <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home-s3__desktop.jpg" alt="" /></figure>
+              <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home-s2__mobile.jpg" alt="" /></figure>
+            </div>
+            <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3L5 14h6l-1 7 9-12h-6l1-6z"/></svg></span><p>Oaspetele înțelege cum e așezată lodja, de la suită până la masă, și pleacă din același bloc spre camere sau restaurant. Totul stă în scroll-ul de pe homepage.</p></div>
           </div>
-        </div>
-        <div class="feat-stage">
-          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa__desktop.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa__mobile.jpg" alt="" /></figure>
-        </div>
-        <div class="feat-strip">
-          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa-s2__desktop.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa-s2__mobile.jpg" alt="" /></figure>
-        </div>
-      </div>
-      <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Pagină de spa</span></footer>
-    </section>
-
-    <section class="page feat layout-0">
-      <div class="page-inner tight">
-        
-  <div class="brandbar">
-    <div class="brand-left">
-      <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
-      <div class="brand-text">
-        <strong>Paul Brădeanu</strong>
-        <span>Full-Stack Developer · Frontend &amp; AI</span>
-      </div>
-    </div>
-    <div class="brand-right">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
-      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
-    </div>
-  </div>
-        <div class="feat-head">
-          <span class="ico xl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-          <div>
-            <p class="eyebrow">Modul 4/6 · VELTRA Alpine Hideaway &amp; Spa</p>
-            <h2 class="">Pagină de restaurant</h2>
-            <p class="sub">Felurile au preț și alergeni în text, pe o rută diferită de camere și de spa.</p>
-          </div>
-        </div>
-        <div class="feat-stage">
-          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/restaurant__desktop.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/restaurant__mobile.jpg" alt="" /></figure>
-        </div>
-        <div class="feat-strip">
-          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/restaurant-s2__desktop.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/restaurant-s2__mobile.jpg" alt="" /></figure>
-        </div>
-      </div>
-      <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Pagină de restaurant</span></footer>
-    </section>
-
-    <section class="page feat layout-1">
-      <div class="page-inner tight">
-        
-  <div class="brandbar">
-    <div class="brand-left">
-      <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
-      <div class="brand-text">
-        <strong>Paul Brădeanu</strong>
-        <span>Full-Stack Developer · Frontend &amp; AI</span>
-      </div>
-    </div>
-    <div class="brand-right">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
-      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
-    </div>
-  </div>
-        <div class="feat-head">
-          <span class="ico xl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="M21 16l-5-4-4 3-3-2-4 3"/></svg></span>
-          <div>
-            <p class="eyebrow">Modul 5/6 · VELTRA Alpine Hideaway &amp; Spa</p>
-            <h2 class="">Wizard de nopți</h2>
-            <p class="sub">Check-in, check-out și număr de oaspeți, apoi doar camerele libere. Nu există pas de plată.</p>
-          </div>
-        </div>
-        <div class="feat-stage">
-          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari__desktop.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari__mobile.jpg" alt="" /></figure>
-        </div>
-        <div class="feat-strip">
-          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari-s2__desktop.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari-s2__mobile.jpg" alt="" /></figure>
-        </div>
-      </div>
-      <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Wizard de nopți</span></footer>
-    </section>
-
-    <section class="page feat layout-2">
-      <div class="page-inner tight">
-        
-  <div class="brandbar">
-    <div class="brand-left">
-      <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
-      <div class="brand-text">
-        <strong>Paul Brădeanu</strong>
-        <span>Full-Stack Developer · Frontend &amp; AI</span>
-      </div>
-    </div>
-    <div class="brand-right">
-      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
-      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
-      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
-    </div>
-  </div>
-        <div class="feat-head">
-          <span class="ico xl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-2.8 2.7-5 6-5s6 2.2 6 5"/><circle cx="17" cy="9" r="2.2"/><path d="M21 19c0-2-1.6-3.6-4-4"/></svg></span>
-          <div>
-            <p class="eyebrow">Modul 6/6 · VELTRA Alpine Hideaway &amp; Spa</p>
-            <h2 class="">Tablou de administrare</h2>
-            <p class="sub">Carduri cu numere pentru rezervări, mesaje și camere. Click-ul deschide lista corespunzătoare.</p>
-          </div>
-        </div>
-        <div class="feat-stage">
-          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/admin__desktop.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/admin__mobile.jpg" alt="" /></figure>
-        </div>
-        <div class="feat-strip">
-          <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/admin-s2__desktop.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/admin-s2__mobile.jpg" alt="" /></figure>
-        </div>
-      </div>
-      <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Tablou de administrare</span></footer>
-    </section>
+          <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Etajele, prinse la scroll</span></footer>
+        </section>
 
       <section class="page">
-        <div class="page-inner tight">
+        <div class="page-inner">
           
-  <div class="brandbar">
+  <div class="brandbar ">
     <div class="brand-left">
       <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
       <div class="brand-text">
@@ -424,36 +381,56 @@
     </div>
     <div class="brand-right">
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
     </div>
   </div>
-          <div class="flow-head">
-            <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1v-9z"/></svg></span>
-            <div class="flow-titles">
-              <p class="eyebrow">Flux · 1/4</p>
-              <h2 class="">Scroll pe homepage</h2>
-              <p class="sub">Cadrele se schimbă la scroll. Dacă telefonul cere mișcare redusă, rămâne posterul static.</p>
+          <div class="deep-head">
+            <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+            <div>
+              <p class="eyebrow">/camere</p>
+              <h2>Lista de camere</h2>
             </div>
-            <ul class="mini-list vert"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Meniu: Camere, Facilități, Contact.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="M21 16l-5-4-4 3-3-2-4 3"/></svg></span><span>Widget scurt: sosire, plecare, oaspeți.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-2.8 2.7-5 6-5s6 2.2 6 5"/><circle cx="17" cy="9" r="2.2"/><path d="M21 19c0-2-1.6-3.6-4-4"/></svg></span><span>Butonul de sejur sare la wizard.</span></li></ul>
           </div>
-          <div class="flow-hero">
-            <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home__desktop.jpg" alt="" /></figure>
-          </div>
-          <div class="flow-row">
-            <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home-s2__desktop.jpg" alt="" /></figure>
-            <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home__mobile.jpg" alt="" /></figure>
-            <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home-s2__mobile.jpg" alt="" /></figure>
+          <div class="deep-layout ">
+            <div class="deep-copy">
+              <p class="lede">Pagina /camere listează patru tipuri, fiecare cu poză, metri, capacitate și preț de la, pe noapte. Tipurile marcate alternează: poza stânga, textul dreapta, apoi invers. Pe card sunt Descoperă camera și Verifică disponibilitatea. Reședința signature stă într-un bloc separat, cu Vezi detalii.</p>
+              
+  <article class="sec">
+    <h4>Patru tipuri, aceleași câmpuri</h4>
+    <div class="sec-body"><p>Forest Room are 28 mp, 1–2 oaspeți, de la 890 RON pe noapte. Mountain View Suite are 42 mp, 2–3 oaspeți, de la 1.290 RON. Pe card mai stau tipul de vedere și un text scurt, ca să se poată compara fără să deschizi fișa.</p><p>Panorama Loft are 55 mp, 2–4 oaspeți, de la 1.690 RON. Signature Residence are 78 mp, 2–6 oaspeți, de la 2.390 RON. Sumele sunt prețuri de pornire, fictive. Totalul din wizard ține cont și de sezon și de weekend.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Metri, oaspeți și preț stau pe același rând.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Prețul e scris de la, pe noapte.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Catalogul are exact patru tipuri.</span></li></ul>
+  </article>
+  <article class="sec">
+    <h4>Două butoane, două destinații</h4>
+    <div class="sec-body"><p>Descoperă camera deschide fișa, la /camere/slug. Verifică disponibilitatea deschide /rezervari. Cine vrea să vadă patul intră în fișă. Cine are deja datele sare la wizard.</p><p>Pe ecran lat, poza și textul schimbă locul de la un card la altul. Pe telefon, poza stă deasupra textului, iar butoanele rămân unul lângă altul, sub cifre. Nu se deschide un popup peste listă.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Descoperă camera schimbă ruta, nu un popup.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Verifică disponibilitatea deschide wizard-ul.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Pe telefon, poza stă deasupra textului.</span></li></ul>
+  </article>
+  <article class="sec">
+    <h4>Ordinea pe pagină</h4>
+    <div class="sec-body"><p>Sus, pe fundal închis, stau titlul și o frază care spune că sunt patru tipuri și că prețurile sunt demonstrative. Apoi vin camerele marcate, în blocuri mari, cu poza pe mai bine de jumătate din rând.</p><p>Signature Residence, nemarcată în selecția de sus, stă într-un bloc pe fundal deschis, cu textul lung și butonul Vezi detalii. Butonul duce la aceeași formă de fișă ca Descoperă camera, pe slug-ul ei.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Camerele marcate apar primele, alternat.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Signature Residence are bloc separat.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Vezi detalii deschide fișa reședinței.</span></li></ul>
+  </article>
+              <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3L5 14h6l-1 7 9-12h-6l1-6z"/></svg></span><p>Recepția trimite un singur link de listă. Oaspetele compară metrii, locurile și prețul de la pe același ecran, înainte să deschidă o fișă sau patru taburi.</p></div>
+            </div>
+            <div class="deep-media">
+              <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere__desktop.jpg" alt="" /></figure>
+              <div class="pair">
+                <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere-s2__desktop.jpg" alt="" /></figure>
+                <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere__mobile.jpg" alt="" /></figure>
+              </div>
+            </div>
           </div>
         </div>
-        <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Scroll pe homepage</span></footer>
+        <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Lista de camere</span></footer>
       </section>
+
       <section class="page">
-        <div class="page-inner tight">
+        <div class="page-inner">
           
-  <div class="brandbar">
+  <div class="brandbar ">
     <div class="brand-left">
       <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
       <div class="brand-text">
@@ -463,36 +440,56 @@
     </div>
     <div class="brand-right">
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
     </div>
   </div>
-          <div class="flow-head">
-            <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17h4v3H4zM10 11h4v9h-4zM16 6h4v14h-4z"/></svg></span>
-            <div class="flow-titles">
-              <p class="eyebrow">Flux · 2/4</p>
-              <h2 class="">De la listă la fișă</h2>
-              <p class="sub">Pe desktop, poza și textul alternează stânga-dreapta. Pe telefon, poza stă deasupra textului.</p>
+          <div class="deep-head">
+            <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M14 3v5h5"/></svg></span>
+            <div>
+              <p class="eyebrow">/camere/slug</p>
+              <h2>Fișa unei camere</h2>
             </div>
-            <ul class="mini-list vert"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="M21 16l-5-4-4 3-3-2-4 3"/></svg></span><span>Mp, oaspeți și preț pe același card.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-2.8 2.7-5 6-5s6 2.2 6 5"/><circle cx="17" cy="9" r="2.2"/><path d="M21 19c0-2-1.6-3.6-4-4"/></svg></span><span>Camerele marcate apar primele în listă.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h2l2.2 11h11.3l2-8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></span><span>Butonul deschide ruta camerei.</span></li></ul>
           </div>
-          <div class="flow-hero">
-            <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere__desktop.jpg" alt="" /></figure>
-          </div>
-          <div class="flow-row">
-            <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere-s2__desktop.jpg" alt="" /></figure>
-            <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere__mobile.jpg" alt="" /></figure>
-            <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere-s2__mobile.jpg" alt="" /></figure>
+          <div class="deep-layout flip">
+            <div class="deep-copy">
+              <p class="lede">Fiecare tip are adresa lui, de forma /camere/slug, cu titlu și descriere proprii. Sus stau Înapoi la camere, poza mare, numele și patru date: suprafață, capacitate, tarif pe noapte și nota că prețul e fictiv. Jos sunt dotările și până la patru fotografii. Rezervă această cameră deschide wizard-ul.</p>
+              
+  <article class="sec">
+    <h4>Ce se citește înainte de dotări</h4>
+    <div class="sec-body"><p>Linkul Înapoi la camere stă deasupra pozei și duce la /camere, nu la pasul anterior din browser. Poza principală ocupă jumătatea lată. Lângă ea: tipul de vedere, numele și descrierea lungă, nu doar fraza de pe card.</p><p>Sub text, patru câmpuri: Suprafață în mp, Capacitate de la–până la, Tarif orientativ pe noapte și Demo, cu textul Preț fictiv, fără plată reală. Tariful e același punct de pornire ca pe listă, nu totalul sejurului.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Înapoi la camere duce la /camere.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Tariful de pe fișă e pe noapte.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Nota Demo stă lângă preț, în text.</span></li></ul>
+  </article>
+  <article class="sec">
+    <h4>Dotări și fotografii</h4>
+    <div class="sec-body"><p>Blocul Dotări listează amenajările una sub alta, cu un punct lângă fiecare rând. Lista vine din cameră, nu e un text comun copiat pe toate fișele. Oaspetele vede ce include tipul înainte să ceară nopțile.</p><p>Dacă există mai multe fotografii, apar până la patru, într-o grilă de pătrate, lângă dotări. Pe telefon, grila cade sub listă. Nu e un lightbox pe fișă: pozele se văd în pagină.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Fiecare dotare e un rând de text.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Grila arată cel mult patru poze.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Pozele nu se deschid într-un popup.</span></li></ul>
+  </article>
+  <article class="sec">
+    <h4>Butonul către wizard</h4>
+    <div class="sec-body"><p>Rezervă această cameră deschide /rezervari. În varianta de acum, adresa nu poartă slug-ul, deci pasul 2 nu vine cu tipul bifat. Oaspetele reia datele și alege camera din lista liberă.</p><p>Fișa rămâne o pagină de citit și de trimis. Linkul poate fi copiat: deschide tipul, nu toată lista. Titlul din tab și descrierea folosesc numele și textul camerei, ca share-ul să nu arate homepage-ul.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Butonul deschide /rezervari.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Tipul nu e preselectat din acest buton.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Linkul fișei se poate trimite direct.</span></li></ul>
+  </article>
+              <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3L5 14h6l-1 7 9-12h-6l1-6z"/></svg></span><p>Un link de fișă răspunde la metri, locuri și dotări, iar butonul duce la cerere pe același site. Linkul se poate copia și trimite. Dotările sunt deja scrise.</p></div>
+            </div>
+            <div class="deep-media">
+              <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camera__desktop.jpg" alt="" /></figure>
+              <div class="pair">
+                <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camera-s2__desktop.jpg" alt="" /></figure>
+                <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camera__mobile.jpg" alt="" /></figure>
+              </div>
+            </div>
           </div>
         </div>
-        <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>De la listă la fișă</span></footer>
+        <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Fișa unei camere</span></footer>
       </section>
+
       <section class="page">
-        <div class="page-inner tight">
+        <div class="page-inner">
           
-  <div class="brandbar">
+  <div class="brandbar ">
     <div class="brand-left">
       <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
       <div class="brand-text">
@@ -502,36 +499,51 @@
     </div>
     <div class="brand-right">
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
     </div>
   </div>
-          <div class="flow-head">
-            <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3L5 14h6l-1 7 9-12h-6l1-6z"/></svg></span>
-            <div class="flow-titles">
-              <p class="eyebrow">Flux · 3/4</p>
-              <h2 class="">Ruta de spa</h2>
-              <p class="sub">Intrarea e în meniul Mai mult și în subsol. Pagina nu are filtre și nu are coș.</p>
+          <div class="deep-head">
+            <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-2.8 2.7-5 6-5s6 2.2 6 5"/></svg></span>
+            <div>
+              <p class="eyebrow">/spa</p>
+              <h2>Pagina de spa</h2>
             </div>
-            <ul class="mini-list vert"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-2.8 2.7-5 6-5s6 2.2 6 5"/><circle cx="17" cy="9" r="2.2"/><path d="M21 19c0-2-1.6-3.6-4-4"/></svg></span><span>Linkul SPA e separat de Camere.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h2l2.2 11h11.3l2-8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></span><span>Secțiunile se citesc de sus în jos.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6"/><path d="M16.5 16.5L21 21"/></svg></span><span>Nu există buton de plată pe pagină.</span></li></ul>
           </div>
-          <div class="flow-hero">
-            <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa__desktop.jpg" alt="" /></figure>
-          </div>
-          <div class="flow-row">
-            <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa-s2__desktop.jpg" alt="" /></figure>
-            <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa__mobile.jpg" alt="" /></figure>
-            <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa-s2__mobile.jpg" alt="" /></figure>
+          <div class="deep-layout ">
+            <div class="deep-copy">
+              <p class="lede">Pagina /spa este o rută separată, legată din meniu și din subsol, nu un tab în interiorul camerelor. Hero-ul pune textul lângă poza de saună. Urmează patru pași numerotați: Saună, Răcire, Ciubăr sau odihnă, Ceai și tăcere. Nu există coș și nu există listă de tratamente cu plată. Întrebările stau într-un acordeon.</p>
+              
+  <article class="sec">
+    <h4>Hero și cei patru pași</h4>
+    <div class="sec-body"><p>Sus, eticheta Wellness, titlul și un paragraf scurt stau lângă fotografia de saună. Pe ecran lat, textul e în stânga și poza în dreapta. Pe telefon, textul urcă deasupra pozei, pe toată lățimea.</p><p>Pașii sunt 01 Saună, 02 Răcire, 03 Ciubăr sau odihnă, 04 Ceai și tăcere. Pe ecran lat stau pe un rând, despărțiți de o linie. Pe telefon se așază unul sub altul. Sunt un circuit de citit, nu un calendar de programări.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>SPA e în meniul de sus și în subsol.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Cei patru pași nu au buton de plată.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Pe telefon, pașii stau unul sub altul.</span></li></ul>
+  </article>
+  <article class="sec">
+    <h4>Ciubăr, întrebări, contact</h4>
+    <div class="sec-body"><p>Blocul următor pune poza de ciubăr lângă un text care spune că circuitul e demonstrativ: fără terapeuți și fără rezultate promise. Butonul de aici deschide /contact cu subiectul deja completat, Întrebare despre SPA.</p><p>Acordeonul răspunde la trei lucruri: tratamentele nu sunt reale, accesul e ilustrativ, iar sauna și ciubărul sunt gândite și iarna, cu orar tot ilustrativ. Click-ul deschide răspunsul pe loc.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Butonul deschide contactul cu subiectul pus.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Acordeonul are trei întrebări.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Pagina nu are coș și nu are tarife de tratament.</span></li></ul>
+  </article>
+              <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3L5 14h6l-1 7 9-12h-6l1-6z"/></svg></span><p>Spa-ul are pagină de trimis separat de camere, iar întrebările frecvente stau pe ea, ca recepția să nu le repete în fiecare mesaj. Se trimite ca link.</p></div>
+            </div>
+            <div class="deep-media">
+              <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa__desktop.jpg" alt="" /></figure>
+              <div class="pair">
+                <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa-s2__desktop.jpg" alt="" /></figure>
+                <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa__mobile.jpg" alt="" /></figure>
+              </div>
+            </div>
           </div>
         </div>
-        <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Ruta de spa</span></footer>
+        <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Pagina de spa</span></footer>
       </section>
+
       <section class="page">
-        <div class="page-inner tight">
+        <div class="page-inner">
           
-  <div class="brandbar">
+  <div class="brandbar ">
     <div class="brand-left">
       <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
       <div class="brand-text">
@@ -541,37 +553,168 @@
     </div>
     <div class="brand-right">
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
     </div>
   </div>
-          <div class="flow-head">
-            <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
-            <div class="flow-titles">
-              <p class="eyebrow">Flux · 4/4</p>
-              <h2 class="">Alegerea nopților</h2>
-              <p class="sub">Pasul 1 cere datele, pasul 2 listează doar camerele libere, iar ecranul final dă un cod.</p>
+          <div class="deep-head">
+            <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="M21 16l-5-4-4 3-3-2-4 3"/></svg></span>
+            <div>
+              <p class="eyebrow">/restaurant</p>
+              <h2>Restaurantul ARBOR</h2>
             </div>
-            <ul class="mini-list vert"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h2l2.2 11h11.3l2-8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></span><span>Check-in și check-out sunt câmpuri de dată.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6"/><path d="M16.5 16.5L21 21"/></svg></span><span>Camerele ocupate nu intră în listă.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4l6 2 5-2v14l-5 2-6-2-5 2V6l5-2z"/></svg></span><span>Confirmarea nu cere date de card.</span></li></ul>
           </div>
-          <div class="flow-hero">
-            <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari__desktop.jpg" alt="" /></figure>
-          </div>
-          <div class="flow-row">
-            <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari-s2__desktop.jpg" alt="" /></figure>
-            <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari__mobile.jpg" alt="" /></figure>
-            <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari-s2__mobile.jpg" alt="" /></figure>
+          <div class="deep-layout flip">
+            <div class="deep-copy">
+              <p class="lede">Restaurantul ARBOR are pagina /restaurant, separată de camere și de spa. Sus, Vezi meniul ilustrativ sare la lista de feluri, iar Scrie-ne deschide contactul cu subiectul despre restaurant. Meniul e pe taburi, cu preț în lei și cod de alergen lângă fel. Legenda se deschide din buton.</p>
+              
+  <article class="sec">
+    <h4>Intrare și momentele zilei</h4>
+    <div class="sec-body"><p>Hero-ul arată sala și un cadru de desert. Vezi meniul ilustrativ coboară la #meniu. Scrie-ne deschide /contact cu subiectul despre ARBOR. Sub butoane: Mic dejun, Cină, Terasa și Opțiuni vegetariene.</p><p>Blocul de momente are trei rânduri. Click-ul schimbă fotografia și deschide textul rândului ales: program ilustrativ, ce se servește, o notiță. Celelalte rânduri rămân doar cu titlul, ca să nu se citească tot deodată.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Vezi meniul ilustrativ sare la #meniu.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Scrie-ne deschide formularul de contact.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Click pe moment schimbă poza din stânga.</span></li></ul>
+  </article>
+  <article class="sec">
+    <h4>Farfurii și coduri de alergen</h4>
+    <div class="sec-body"><p>Patru farfurii de semnătură stau cu nume, text, poză și coduri: de exemplu F și L la păstrăv, adică pește și lapte. Codul e text lângă fel, nu doar desenat în fotografie. O etichetă spune că preparatul e exemplu.</p><p>Butonul Vezi legenda alergenilor deschide grila de coduri: G gluten, L lapte, N fructe cu coajă și restul, până la moluște. Butonul o închide la loc. Legenda nu ocupă ecranul până nu e cerută.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Codul de alergen stă lângă numele felului.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Legenda se deschide și se închide din buton.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Prețurile din meniu sunt fictive, în RON.</span></li></ul>
+  </article>
+  <article class="sec">
+    <h4>Taburile de meniu</h4>
+    <div class="sec-body"><p>Taburile sunt Mic dejun, Feluri principale, Deserturi și Băuturi fără alcool. Click-ul schimbă lista, fără reload. Rândul are nume, descriere, preț și coduri. Felurile vegetariene sunt marcate în date.</p><p>Sub meniu stă un acordeon de întrebări: opțiuni vegetariene, alergeni, ore, copii, terasă, rezervare. Rezervarea unei mese nu are wizard propriu. Întrebarea despre masă pleacă pe contact, separat de cererea de nopți.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Patru taburi schimbă lista de feluri.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Prețul e scris în rând, în RON.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Masa nu se rezervă din wizard-ul de camere.</span></li></ul>
+  </article>
+              <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3L5 14h6l-1 7 9-12h-6l1-6z"/></svg></span><p>Meniul și alergenii pot fi trimiși ca un singur link, în text, lângă fiecare fel. Întrebarea despre masă pleacă pe contact, separat de cererea de nopți din wizard.</p></div>
+            </div>
+            <div class="deep-media">
+              <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/restaurant__desktop.jpg" alt="" /></figure>
+              <div class="pair">
+                <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/restaurant-s2__desktop.jpg" alt="" /></figure>
+                <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/restaurant__mobile.jpg" alt="" /></figure>
+              </div>
+            </div>
           </div>
         </div>
-        <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Alegerea nopților</span></footer>
+        <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Restaurantul ARBOR</span></footer>
+      </section>
+
+        <section class="page deep-wide">
+          <div class="page-inner">
+            
+  <div class="brandbar ">
+    <div class="brand-left">
+      <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
+      <div class="brand-text">
+        <strong>Paul Brădeanu</strong>
+        <span>Full-Stack Developer · Frontend &amp; AI</span>
+      </div>
+    </div>
+    <div class="brand-right">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
+      <span class="dot"></span>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
+      <span class="dot"></span>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
+    </div>
+  </div>
+            <div class="deep-head">
+              <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+              <div>
+                <p class="eyebrow">/rezervari</p>
+                <h2>Wizard de rezervare</h2>
+                <p class="lede">Pe /rezervari, cererea are cinci pași: Date, Camere, Date oaspete, Confirmare, Final. Pasul activ e evidențiat. Înapoi revine la pasul anterior și păstrează datele alese. La final apare un cod. Nu există câmp de card, iar sumarul spune că nu se procesează o plată și nu se blochează o cameră reală.</p>
+              </div>
+            </div>
+            <div class="secs-row"><div>
+  <article class="sec">
+    <h4>Date, apoi camere libere</h4>
+    <div class="sec-body"><p>Pasul 1 are Check-in, Check-out și Număr oaspeți, de la 1 la 8. Vezi camerele disponibile întreabă serverul. Dacă datele sunt greșite, apare eroarea și pasul nu avansează.</p><p>Pasul 2 arată tipurile în care încap oaspeții: poză, nume, metri, locuri, nopți și total. Ocupatele sunt estompate, cu radio oprit și textul Indisponibilă. Continuă stă oprit până se alege o cameră liberă.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Tipurile prea mici pentru grup nu intră în listă.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Camera ocupată nu poate fi bifată.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Înapoi de la pasul 2 revine la date.</span></li></ul>
+  </article>
+  <article class="sec">
+    <h4>Cum se calculează totalul</h4>
+    <div class="sec-body"><p>Totalul nu e doar prețul de pe fișă înmulțit cu nopțile. Regulile demo adaugă 15% în decembrie, ianuarie și februarie și 8% pe nopțile de vineri, sâmbătă și duminică. Suma afișată e pentru intervalul ales.</p><p>Dacă în adresă există room cu slug-ul unui tip, iar tipul e în listă, radio-ul lui vine bifat. Butonul de pe fișă nu pune acest parametru. Îl poate pune un link construit separat. Fără el, oaspetele alege manual.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Iarna și weekendul schimbă totalul.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Suma e pentru toate nopțile alese.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Parametrul room poate prebifa un tip.</span></li></ul>
+  </article></div><div>
+  <article class="sec">
+    <h4>Oaspete, sumar, cod</h4>
+    <div class="sec-body"><p>Pasul 3 cere Prenume, Nume, Email și Telefon. Cerințe speciale e opțional. Revizuiește nu trece dacă un câmp obligatoriu e gol. Înapoi duce la camere, cu intervalul păstrat.</p><p>Pasul 4 repetă camera, oaspetele, datele, persoanele și totalul, plus fraza că cererea e demonstrativă. Confirmarea o salvează. Pasul 5 arată codul VEL-dată-litere, camera, suma și linkul spre acasă.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Fără nume, email sau telefon, pasul nu avansează.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Confirmarea nu cere număr de card.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Codul are forma VEL-dată-litere.</span></li></ul>
+  </article></div></div>
+            <div class="deep-media" style="margin-top:3mm">
+              <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari__desktop.jpg" alt="" /></figure>
+              <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari-s2__desktop.jpg" alt="" /></figure>
+              <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari__mobile.jpg" alt="" /></figure>
+            </div>
+            <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3L5 14h6l-1 7 9-12h-6l1-6z"/></svg></span><p>Recepția primește o cerere cu nopți, tip, nume și telefon, iar oaspetele pleacă cu un cod, știind că nu a plătit și că locul nu e ținut în realitate.</p></div>
+          </div>
+          <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Wizard de rezervare</span></footer>
+        </section>
+
+      <section class="page">
+        <div class="page-inner">
+          
+  <div class="brandbar ">
+    <div class="brand-left">
+      <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
+      <div class="brand-text">
+        <strong>Paul Brădeanu</strong>
+        <span>Full-Stack Developer · Frontend &amp; AI</span>
+      </div>
+    </div>
+    <div class="brand-right">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
+      <span class="dot"></span>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
+      <span class="dot"></span>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
+    </div>
+  </div>
+          <div class="deep-head">
+            <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6l8-3z"/></svg></span>
+            <div>
+              <p class="eyebrow">/admin</p>
+              <h2>Panoul de administrare</h2>
+            </div>
+          </div>
+          <div class="deep-layout flip">
+            <div class="deep-copy">
+              <p class="lede">Intrarea publică în panou este /admin/login: email, parolă și un mesaj dacă datele nu trec. După autentificare, prezentarea generală arată cinci carduri cu cifre, fiecare un link. Rezervările stau într-un tabel cu referință, cameră, perioadă, oaspete, total, stare și anulare. Panoul nu e în meniul site-ului.</p>
+              
+  <article class="sec">
+    <h4>Ecranul de login</h4>
+    <div class="sec-body"><p>Formularul are Email, Parolă și butonul de intrare. Câmpurile goale sau prea scurte sunt oprite înainte de cerere. Dacă serverul refuză perechea, mesajul rămâne pe același ecran. După reușită, browserul intră pe /admin.</p><p>Pagina de login și restul panoului sunt marcate să nu fie indexate. robots.txt închide /admin și /api/. Un vizitator care ghicește adresa vede formularul, nu tabelul, până nu se autentifică.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Fără email și parolă valide, tabelul nu se deschide.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Eroarea rămâne pe ecranul de login.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>/admin e scos din index și din robots.</span></li></ul>
+  </article>
+  <article class="sec">
+    <h4>Cinci carduri cu cifre</h4>
+    <div class="sec-body"><p>Prezentarea generală numără rezervările active, mesajele noi, cererile de experiențe, tipurile de camere și valoarea demo, adică suma totalurilor simulate. Sub cifră stă o notiță, nu o încasare.</p><p>Fiecare card e un link. Rezervările și valoarea duc la /admin/rezervari. Mesajele și experiențele duc la /admin/mesaje. Camerele duc la /admin/camere. În stânga: aceleași intrări și Deconectare.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Cifra de rezervări numără doar cele deschise.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Valoarea demo nu e o încasare.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Deconectare revine la /admin/login.</span></li></ul>
+  </article>
+  <article class="sec">
+    <h4>Tabelul de rezervări</h4>
+    <div class="sec-body"><p>Tabelul listează până la 100 de cereri, cele mai noi sus: Referință, Cameră, Perioadă, Oaspete, Total, Stare, Acțiuni. Stările sunt Confirmată demo, În așteptare și Anulată. Lista goală spune că nu există rezervări.</p><p>Butonul de anulare e activ pentru Confirmată demo și În așteptare. După anulare, camera redevine liberă pe acel interval la o căutare nouă. Rândul rămâne în tabel, cu starea Anulată, ca să se vadă că cererea a existat.</p></div>
+    <ul class="bullets"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Referința din tabel e codul văzut de oaspete.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Anularea eliberează nopțile simulate.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg></span><span>Rândul anulat rămâne vizibil în listă.</span></li></ul>
+  </article>
+              <div class="why"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3L5 14h6l-1 7 9-12h-6l1-6z"/></svg></span><p>După login, recepția vede câte cereri sunt deschise, le deschide în tabel și poate elibera un interval. Codul din tabel e cel văzut de oaspete, fără cont separat.</p></div>
+            </div>
+            <div class="deep-media">
+              <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/admin__desktop.jpg" alt="" /></figure>
+              <div class="pair">
+                <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/admin-s2__desktop.jpg" alt="" /></figure>
+                <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/admin__mobile.jpg" alt="" /></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Panoul de administrare</span></footer>
       </section>
 
   <section class="page">
     <div class="page-inner">
       
-  <div class="brandbar">
+  <div class="brandbar ">
     <div class="brand-left">
       <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
       <div class="brand-text">
@@ -581,24 +724,70 @@
     </div>
     <div class="brand-right">
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
+    </div>
+  </div>
+      <p class="eyebrow">Telefon</p>
+      <h2>Aceleași pagini pe telefon</h2>
+      <p class="lede">Pe telefon, paginile se așază una sub alta. Rezervă acum lipsește din bara de sus și revine în meniul deschis din iconiță, lângă Acasă, Împrejurimi și Întrebări frecvente. Hero-ul acoperă ecranul cu poză, text deschis și cele două butoane. La camere, poza stă deasupra textului.</p>
+      <div class="mobile-grid">
+        <div class="m-points">
+      <div class="m-point">
+        <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1v-9z"/></svg></span>
+        <div><strong>Meniu pe tot ecranul</strong><span>Iconița deschide lista pe fundal hârtie. Un link închide meniul. Derularea din spate e oprită cât e deschis, iar Rezervă acum stă la baza listei.</span></div>
+      </div>
+      <div class="m-point">
+        <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        <div><strong>Hero pe înălțimea ecranului</strong><span>Poza umple ecranul, textul e deschis, iar Rezervă acum și Descoperă VELTRA stau sub titlu. Cele patru scurtături cad pe două coloane.</span></div>
+      </div>
+      <div class="m-point">
+        <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <div><strong>Wizard pe o coloană</strong><span>Pașii Date, Camere, Date oaspete, Confirmare și Final se împart pe rânduri. Check-in, check-out și oaspeții stau unul sub altul. Cardul de cameră pune poza deasupra textului.</span></div>
+      </div>
+      <div class="m-point">
+        <span class="ico lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M14 3v5h5"/></svg></span>
+        <div><strong>Fișa, poză apoi cifre</strong><span>Pe /camere/slug, poza mare stă deasupra numelui și a celor patru date. Dotările urcă înaintea grilei de fotografii. Butonul Rezervă această cameră rămâne sub cifre.</span></div>
+      </div></div>
+        <div class="m-phones"><figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home__mobile.jpg" alt="" /></figure><figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere__mobile.jpg" alt="" /></figure><figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari__mobile.jpg" alt="" /></figure><figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camera__mobile.jpg" alt="" /></figure></div>
+      </div>
+    </div>
+    <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>Mobil</span></footer>
+  </section>
+
+  <section class="page">
+    <div class="page-inner">
+      
+  <div class="brandbar ">
+    <div class="brand-left">
+      <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
+      <div class="brand-text">
+        <strong>Paul Brădeanu</strong>
+        <span>Full-Stack Developer · Frontend &amp; AI</span>
+      </div>
+    </div>
+    <div class="brand-right">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
+      <span class="dot"></span>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
     </div>
   </div>
       <p class="eyebrow">Tehnologie</p>
-      <h2 class="">Stack · VELTRA Alpine Hideaway &amp; Spa</h2>
-      <p class="sub">Homepage-ul leagă cadrele de scroll cu GSAP. Suprapunerea nopților și tariful sunt verificate în cod, cu teste Vitest.</p>
-      <ul class="tech-list"><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/nextjs.svg" alt="" /><span>Next.js</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/react.svg" alt="" /><span>React</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/typescript.svg" alt="" /><span>TypeScript</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/tailwindcss.svg" alt="" /><span>Tailwind CSS</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/framermotion.svg" alt="" /><span>Framer Motion</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/workflow.svg" alt="" /><span>GSAP</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/prisma.svg" alt="" /><span>Prisma</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/sqlite.svg" alt="" /><span>SQLite</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/zod.svg" alt="" /><span>Zod</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/vitest.svg" alt="" /><span>Vitest</span></li></ul>
-      <div class="split-foot">
+      <h2>Cu ce e construit VELTRA</h2>
+      <div class="stack-split">
         <div>
-          <p class="eyebrow">După demo</p>
-          <ul class="mini-list"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 13a5 5 0 007.1 0l2-2a5 5 0 00-7.1-7.1l-1.2 1.1"/><path d="M14 11a5 5 0 00-7.1 0l-2 2a5 5 0 007.1 7.1l1.2-1.1"/></svg></span><span>Avans după confirmare, pe același cod de sejur.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3L5 14h6l-1 7 9-12h-6l1-6z"/></svg></span><span>Email către oaspete și către recepție.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Calendar extern pe aceleași intervale de cameră.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6l8-3z"/></svg></span><span>Tarife de sezon schimbate din panou.</span></li></ul>
+          <p class="lede">Etajele sunt prinse la scroll cu GSAP ScrollTrigger: 191 de cadre WebP, de la mansardă la parter. Caruselul și lightbox-ul folosesc Framer Motion. Camerele, nopțile și mesajele stau în SQLite, prin Prisma. Vitest verifică intervalele care se suprapun și tariful de sezon. Titlurile sunt Cormorant Garamond, butoanele Manrope.</p>
+          <ul class="tech-list"><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/nextjs.svg" alt="" /><span>Next.js</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/react.svg" alt="" /><span>React</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/typescript.svg" alt="" /><span>TypeScript</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/tailwindcss.svg" alt="" /><span>Tailwind CSS</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/framermotion.svg" alt="" /><span>Framer Motion</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/workflow.svg" alt="" /><span>GSAP</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/prisma.svg" alt="" /><span>Prisma</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/sqlite.svg" alt="" /><span>SQLite</span></li><li class="tech"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/tech/vitest.svg" alt="" /><span>Vitest</span></li></ul>
+          <h4>Ce se poate lega după demo</h4>
+          <ul class="next-list"><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 13a5 5 0 007.1 0l2-2a5 5 0 00-7.1-7.1l-1.2 1.1"/><path d="M14 11a5 5 0 00-7.1 0l-2 2a5 5 0 007.1 7.1l1.2-1.1"/></svg></span><span>Email către oaspete și recepție, cu același cod de referință.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 3L5 14h6l-1 7 9-12h-6l1-6z"/></svg></span><span>Avans după confirmare, legat de codul de sejur, fără coș separat.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Tarife de sezon și de weekend schimbate din panou.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6l8-3z"/></svg></span><span>Butonul de pe fișă să deschidă wizard-ul cu tipul deja ales.</span></li><li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-2.8 2.7-5 6-5s6 2.2 6 5"/></svg></span><span>Calendar extern pe aceleași intervale, ca nopțile să nu se suprapună.</span></li></ul>
         </div>
-        <div class="stack-phones">
+        <div class="stack-shots">
           <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/home__mobile.jpg" alt="" /></figure>
-          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere__mobile.jpg" alt="" /></figure>
+          <figure class="fig phone"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/rezervari__mobile.jpg" alt="" /></figure>
         </div>
       </div>
     </div>
@@ -608,7 +797,7 @@
   <section class="page">
     <div class="page-inner">
       
-  <div class="brandbar">
+  <div class="brandbar ">
     <div class="brand-left">
       <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark-dark.png" alt="" />
       <div class="brand-text">
@@ -618,38 +807,44 @@
     </div>
     <div class="brand-right">
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
     </div>
   </div>
       <p class="eyebrow">Vizibilitate</p>
-      <h2 class="">Cum apare VELTRA Alpine Hideaway &amp; Spa în căutare</h2>
+      <h2>Cum te găsesc oamenii pe Google</h2>
+      <p class="lede">Căutările pentru un lodge sunt concrete: cazare la munte, cameră cu vedere, spa, restaurant, disponibilitate. Site-ul răspunde cu pagini separate. Fiecare tip de cameră, spa-ul, restaurantul ARBOR și experiențele au adresă, titlu și descriere proprii, nu un singur PDF de ofertă.</p>
       <div class="seo-grid">
       <article class="seo-card">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6"/><path d="M16.5 16.5L21 21"/></svg></span>
-        <strong>Cameră cu URL propriu</strong>
-        <p>Fiecare tip are titlu, descriere și slug. Lista nu înlocuiește fișa.</p>
+        <strong>Cameră cu adresă proprie</strong>
+        <p>Slug-ul, titlul și descrierea vin din fișa camerei. Un link trimis deschide tipul, la /camere/slug, nu lista întreagă. Așa se poate trimite o cameră anume.</p>
       </article>
       <article class="seo-card">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 13a5 5 0 007.1 0l2-2a5 5 0 00-7.1-7.1l-1.2 1.1"/><path d="M14 11a5 5 0 00-7.1 0l-2 2a5 5 0 007.1 7.1l1.2-1.1"/></svg></span>
-        <strong>Panoul scos din index</strong>
-        <p>robots.txt închide /admin. Sitemap-ul rămâne pe camere, spa și restaurant.</p>
+        <strong>Sitemap pe oferta publică</strong>
+        <p>Sitemap-ul include camerele, spa-ul, restaurantul, experiențele, galeria și pagina de rezervări. /admin și /api/ sunt închise în robots.txt, ca panoul să nu iasă în căutări.</p>
       </article>
       <article class="seo-card">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 16a8 8 0 1114 0"/><path d="M12 16l4-5"/></svg></span>
-        <strong>Titlu compus pe fișă</strong>
-        <p>Șablonul pune numele camerei lângă numele site-ului, în tab și la share.</p>
+        <strong>Meniu care se poate cita</strong>
+        <p>Prețul în RON și codul de alergen sunt text lângă fel, nu doar în fotografie. Legenda se deschide din butonul Vezi legenda alergenilor, pe aceeași pagină.</p>
       </article>
       <article class="seo-card">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6l8-3z"/></svg></span>
-        <strong>Contact lizibil</strong>
-        <p>Adresa și telefonul sunt text în pagină, nu doar desenate pe o imagine.</p>
+        <strong>Titlu potrivit la share</strong>
+        <p>Fișa își ia titlul și descrierea din numele și textul camerei. Un link trimis pe mesaj nu moștenește descrierea de pe homepage. Titlul rămâne al camerei.</p>
+      </article>
+      <article class="seo-card">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M14 3v5h5"/></svg></span>
+        <strong>Contact scris în pagină</strong>
+        <p>Pe /contact, emailul, telefonul demonstrativ și zona Valea Cerbului Alb sunt text lângă formular. Mesajul se salvează în baza locală de demo.</p>
       </article></div>
       <div class="seo-shots">
-        <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camera__desktop.jpg" alt="" /><figcaption>Desktop</figcaption></figure>
-        <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/spa__desktop.jpg" alt="" /><figcaption>Desktop</figcaption></figure>
+        <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/camere__desktop.jpg" alt="" /></figure>
+        <figure class="fig desk"><img src="file:///Users/paulbradeanu/Desktop/portfolio/client-presentations/screens/veltra/restaurant__desktop.jpg" alt="" /></figure>
       </div>
     </div>
     <footer class="page-foot"><span>VELTRA Alpine Hideaway &amp; Spa</span><span>SEO</span></footer>
@@ -658,7 +853,7 @@
   <section class="page cta">
     <div class="page-inner">
       
-  <div class="brandbar">
+  <div class="brandbar on-dark">
     <div class="brand-left">
       <img class="logo" src="file:///Users/paulbradeanu/Desktop/portfolio/paul-bradeanu/public/branding/logo-pb-mark.png" alt="" />
       <div class="brand-text">
@@ -668,15 +863,15 @@
     </div>
     <div class="brand-right">
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span><span>LinkedIn</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span><span>GitHub</span>
-      <span class="sep"></span>
+      <span class="dot"></span>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span><span>paul.bradeanu@gmail.com</span>
     </div>
   </div>
-      <p class="eyebrow">Contact</p>
-      <h2 class="" style="font-size:20pt">VELTRA Alpine Hideaway &amp; Spa pe datele tale</h2>
-      <p class="sub" style="margin-top:3mm">Scrie-mi sau sună-mă și stabilim un apel scurt, pe site-ul tău.</p>
+      <p class="eyebrow" style="color:#E7BF92">Contact</p>
+      <h2 style="font-size:20pt;max-width:170mm">VELTRA Alpine Hideaway &amp; Spa pe datele și brandul tău</h2>
+      <p class="lede" style="margin-top:3mm">Dacă vrei aceleași ecrane pentru lodge-ul tău, cu listă de camere, fișă, meniu cu alergeni și cerere de nopți, scrie-mi. Stabilim un apel scurt, pe paginile și textele tale.</p>
       <div class="contact-grid">
         <div>
           <h3>Paul Brădeanu</h3>
@@ -689,7 +884,7 @@
           <h3>Online</h3>
           <div class="social"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 9.5H4V20h2.5V9.5zM5.25 4A1.5 1.5 0 105.26 7a1.5 1.5 0 00-.01-3zM20 20h-2.5v-5.6c0-1.9-.7-3.2-2.4-3.2-1.3 0-2 .9-2.3 1.7-.1.3-.1.8-.1 1.2V20H10.2s.05-9.3 0-10.5H12.7v1.7c.5-.8 1.5-2 3.6-2 2.6 0 4.5 1.7 4.5 5.4V20z"/></svg></span>linkedin.com/in/paulbradeanu</div>
           <div class="social"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.4-3.4-1.4-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 015 0c2-.1 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0022 12.2C22 6.6 17.5 2 12 2z"/></svg></span>github.com/bradeanupaul</div>
-          <div class="social"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span>Subiect: VELTRA Alpine Hideaway &amp; Spa</div>
+          <div class="social"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M4 8l8 6 8-6"/></svg></span>Subiect: VELTRA</div>
         </div>
       </div>
       <div class="cta-shots">

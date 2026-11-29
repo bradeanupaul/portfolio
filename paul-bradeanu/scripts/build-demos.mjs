@@ -30,6 +30,7 @@ const demos = [
   { dir: "vantaink", slug: "vanta-ink", stashApp: [] },
   { dir: "aureliaestates", slug: "aurelia-estates", stashApp: [] },
   { dir: "elanskin", slug: "elan-skin", stashApp: [], stubActions: true },
+  { dir: "kern-automotive-studio", slug: "kern-automotive", stashApp: [] },
 ];
 
 const stashAppNames = [
