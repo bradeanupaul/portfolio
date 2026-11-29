@@ -44,7 +44,6 @@
 }
 
 html {
-  /* Wheel smoothing is handled by Lenis; keep native auto to avoid double easing */
   scroll-behavior: auto;
   overflow-x: clip;
 }
