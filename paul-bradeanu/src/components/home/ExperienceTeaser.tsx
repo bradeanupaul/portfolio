@@ -49,14 +49,14 @@ export function ExperienceTeaser() {
             title="Traiectorie profesională"
             description="Focus pe munca actuală full stack și AI, plus un rol comercial care a întărit comunicarea cu oamenii."
           />
-          <Reveal variant="scaleIn" className="relative mt-8 hidden overflow-hidden rounded-[22px] border border-[var(--line-on-dark)] lg:block">
-            <div className="relative aspect-[4/3]">
+          <Reveal variant="scaleIn" className="relative mt-8 hidden overflow-hidden rounded-[18px] border border-[var(--line-on-dark)] lg:block lg:max-w-[320px]">
+            <div className="relative aspect-[16/10]">
               <Image
                 src="/images/experience/work-soft.jpg"
                 alt=""
                 fill
                 className="object-cover"
-                sizes="420px"
+                sizes="320px"
                 unoptimized
               />
             </div>

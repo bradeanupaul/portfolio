@@ -43,7 +43,7 @@ export function SoftwareProjects() {
         <SnapCarousel
           className="mt-8 md:mt-12"
           ariaLabel="Proiecte software"
-          trackClassName="max-lg:-mx-3 max-lg:px-3 lg:flex-col lg:gap-10 lg:overflow-visible lg:snap-none lg:pb-0"
+          trackClassName="max-lg:-mx-3 max-lg:px-3 lg:flex-col lg:gap-7 lg:overflow-visible lg:snap-none lg:pb-0"
           slideClassName="max-lg:w-[min(calc(100vw-2.5rem),380px)] lg:w-full lg:shrink lg:snap-none"
         >
           {softwareProjects.map((project, index) => {
@@ -52,32 +52,41 @@ export function SoftwareProjects() {
                 ? "/images/software/invoice-soft.jpg"
                 : "/images/software/finance-soft.jpg";
             const features = featureSets[project.id] ?? [];
-            const reverse = index % 2 === 1;
+            const textOnRight = index % 2 === 1;
+            const gradient = textOnRight
+              ? "linear-gradient(270deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.9) 42%, rgba(0,0,0,0) 72%)"
+              : "linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.9) 42%, rgba(0,0,0,0) 72%)";
 
             return (
               <article
                 key={project.id}
-                className="grid h-full items-stretch gap-0 overflow-hidden rounded-[22px] border border-white/15 glass-card md:rounded-[28px] lg:grid-cols-2"
+                className="group relative min-h-[380px] overflow-hidden rounded-[22px] border border-white/15 md:min-h-[340px] md:rounded-[28px]"
               >
-                <Reveal
-                  variant="scaleIn"
-                  className={`relative aspect-[16/9] max-h-[130px] overflow-hidden sm:max-h-[150px] lg:aspect-auto lg:max-h-[180px] lg:min-h-[140px] ${
-                    reverse ? "lg:order-2" : ""
-                  }`}
-                >
-                  <Image
-                    src={image}
-                    alt=""
-                    fill
-                    className="object-cover object-center"
-                    sizes="(max-width: 1024px) 90vw, 50vw"
-                    unoptimized
-                  />
-                </Reveal>
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
+                  sizes="(max-width: 1024px) 90vw, 1100px"
+                  unoptimized
+                />
+                <div
+                  className="absolute inset-0 lg:hidden"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.9) 48%, rgba(0,0,0,0.92) 100%)",
+                  }}
+                  aria-hidden
+                />
+                <div
+                  className="absolute inset-0 hidden lg:block"
+                  style={{ background: gradient }}
+                  aria-hidden
+                />
                 <Stagger
-                  className={`flex flex-col justify-center p-5 sm:p-6 md:p-8 ${
-                    reverse ? "lg:order-1" : ""
-                  }`}
+                  className={`relative z-10 flex min-h-[380px] flex-col justify-end p-5 sm:p-6 md:min-h-[340px] md:p-8 lg:justify-center ${
+                    textOnRight ? "lg:ml-auto lg:items-end lg:text-right" : "lg:mr-auto"
+                  } lg:w-[min(100%,58%)]`}
                   stagger={0.05}
                   delay={0.06}
                   wrap={false}
@@ -91,17 +100,23 @@ export function SoftwareProjects() {
                   </RevealItem>
                   <RevealItem
                     as="h3"
-                    className="mt-2 text-xl font-semibold text-[var(--text-primary)] md:text-3xl"
+                    className="mt-2 text-xl font-semibold text-white md:text-3xl"
                   >
                     {project.name}
                   </RevealItem>
                   <RevealItem
                     as="p"
-                    className="mt-3 text-sm text-[var(--text-secondary)] md:mt-4 md:text-base"
+                    className={`mt-3 text-sm text-white/75 md:mt-4 md:text-base ${
+                      textOnRight ? "lg:ml-auto" : ""
+                    } max-w-xl`}
                   >
                     <BoldKeywords text={project.summary} />
                   </RevealItem>
-                  <RevealItem className="mt-4 hidden space-y-3 sm:block md:mt-6">
+                  <RevealItem
+                    className={`mt-4 hidden space-y-3 sm:block md:mt-6 ${
+                      textOnRight ? "lg:[&_.icon-feature]:flex-row-reverse" : ""
+                    }`}
+                  >
                     <Stagger stagger={0.045} delay={0} itemVariant="fadeLeft">
                       {features.map((item) => (
                         <IconFeature
@@ -112,7 +127,11 @@ export function SoftwareProjects() {
                       ))}
                     </Stagger>
                   </RevealItem>
-                  <RevealItem className="mt-4 flex flex-wrap gap-1.5 md:mt-5 md:gap-2">
+                  <RevealItem
+                    className={`mt-4 flex flex-wrap gap-1.5 md:mt-5 md:gap-2 ${
+                      textOnRight ? "lg:justify-end" : ""
+                    }`}
+                  >
                     <Stagger
                       className="flex flex-wrap gap-1.5 md:gap-2"
                       stagger={0.035}

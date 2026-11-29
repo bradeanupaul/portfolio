@@ -438,20 +438,19 @@ function ProductHighlights({ project }: { project: Project }) {
           return (
             <div
               key={`${project.slug}-${item.title}`}
-              className="grid items-start gap-4 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 xl:gap-16"
+              className="grid items-center gap-4 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 xl:gap-16"
             >
               <RevealItem
                 delay={0.04}
                 variant={mediaVariant}
                 className={cn(!imageLeft && "lg:order-2")}
               >
-                <div className="glass-card overflow-hidden rounded-xl border border-white/15 md:rounded-[20px]">
+                <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-white/15 bg-black/30 md:rounded-[20px]">
                   <Image
                     src={item.image}
                     alt={item.imageAlt}
-                    width={1440}
-                    height={900}
-                    className="h-auto w-full"
+                    fill
+                    className="object-cover object-top"
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     unoptimized
                   />
@@ -635,29 +634,21 @@ function CarouselCard({
           sizes="(max-width: 768px) 78vw, 520px"
           priority={isCenter}
         />
-        <div
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(0,0,0,0.82))]"
-          aria-hidden
-        />
-
         {!isCenter ? (
           <div
             className="pointer-events-none absolute inset-0"
             style={{
               background:
                 offset < 0
-                  ? "linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.18) 55%, transparent 100%)"
-                  : "linear-gradient(270deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.18) 55%, transparent 100%)",
+                  ? "linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 55%, transparent 100%)"
+                  : "linear-gradient(270deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 55%, transparent 100%)",
             }}
             aria-hidden
           />
         ) : null}
 
-        <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
-          <p className="font-semibold text-[10px] tracking-[0.16em] text-white/70 md:text-xs">
-            {project.category}
-          </p>
-          <p className="mt-1 text-lg font-semibold text-white md:text-xl">
+        <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent_0%,rgba(0,0,0,0.55)_100%)] p-4 pt-10 md:p-5 md:pt-12">
+          <p className="text-lg font-semibold text-white md:text-xl">
             {shortProjectName(project.name)}
           </p>
         </div>

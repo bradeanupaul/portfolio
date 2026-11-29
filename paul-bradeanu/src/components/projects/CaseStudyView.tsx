@@ -62,7 +62,7 @@ export function CaseStudyView({
   const details = project.screenshots.filter((s) => s.kind === "detail");
 
   return (
-    <article className="relative overflow-x-clip overflow-y-visible pb-20 pt-8 md:pt-10">
+    <article className="relative overflow-x-visible overflow-y-visible pb-20 pt-8 md:pt-10">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(900px_380px_at_8%_-10%,rgba(37,140,255,0.04),transparent_58%),radial-gradient(640px_300px_at_92%_8%,rgba(15,79,154,0.03),transparent_55%)]"
         aria-hidden
@@ -78,18 +78,9 @@ export function CaseStudyView({
         <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
           <div>
             <RevealItem delay={0.02} variant="fadeLeft">
-              <div className="inline-flex items-center gap-3">
-                <span
-                  className="h-px w-8"
-                  style={{ background: project.accent }}
-                  aria-hidden
-                />
-                <p className="eyebrow !normal-case tracking-[0.16em]">
-                  {project.category}
-                  <span className="mx-2 text-white/25">/</span>
-                  {project.status === "demo-local" ? "Demo local" : "Live"}
-                </p>
-              </div>
+              <p className="eyebrow !normal-case tracking-[0.16em]">
+                {project.status === "demo-local" ? "Demo local" : "Live"}
+              </p>
             </RevealItem>
 
             <RevealItem as="h1" delay={0.08} className="font-display mt-5 text-balance text-[clamp(1.85rem,7vw,4rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-[var(--ink-on-dark)]">
@@ -124,17 +115,18 @@ export function CaseStudyView({
               </ButtonLink>
             </RevealItem>
 
-            <div className="mt-8 flex flex-wrap gap-2">
-              {project.stack.slice(0, 5).map((tech, i) => (
-                <RevealItem key={tech} variant="pop" delay={0.24 + i * 0.04}>
+            <div className="mt-8 flex flex-wrap items-center gap-2">
+              {project.stack.map((tech, i) => (
+                <RevealItem
+                  key={tech}
+                  as="span"
+                  variant="pop"
+                  delay={0.24 + i * 0.04}
+                  className="inline-flex shrink-0"
+                >
                   <TechBadge name={tech} />
                 </RevealItem>
               ))}
-              {project.stack.length > 5 ? (
-                <RevealItem delay={0.44} className="inline-flex items-center px-2 text-xs text-[var(--muted-on-dark)]">
-                  +{project.stack.length - 5}
-                </RevealItem>
-              ) : null}
             </div>
           </div>
 
@@ -160,10 +152,6 @@ export function CaseStudyView({
 
       {/* Overview band */}
       <section className="relative mt-14 border-y border-white/6 bg-[linear-gradient(180deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.2)_100%)] section-y-md md:mt-16 lg:mt-20">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,140,255,0.45),transparent)]"
-          aria-hidden
-        />
         <div className="container-shell relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
             <RevealItem as="p" className="eyebrow" delay={0.02}>
@@ -226,11 +214,7 @@ export function CaseStudyView({
       {/* Capabilities + engineering */}
       <div className="container-shell relative mt-12 md:mt-14 lg:mt-16">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
-          <div className="relative pl-5 md:pl-6">
-            <span
-              className="absolute bottom-0 left-0 top-0 w-px bg-[linear-gradient(180deg,var(--accent),transparent)]"
-              aria-hidden
-            />
+          <div>
             <RevealItem as="p" className="eyebrow" delay={0.02}>
               Experiență
             </RevealItem>
@@ -266,11 +250,7 @@ export function CaseStudyView({
             </ul>
           </div>
 
-          <div className="relative pl-5 md:pl-6">
-            <span
-              className="absolute bottom-0 left-0 top-0 w-px bg-[linear-gradient(180deg,rgba(85,182,255,0.8),transparent)]"
-              aria-hidden
-            />
+          <div>
             <RevealItem as="p" className="eyebrow" delay={0.04} variant="fadeLeft">
               Engineering
             </RevealItem>
@@ -331,31 +311,41 @@ export function CaseStudyView({
               <RevealItem
                 as="p"
                 delay={0.12}
-                className="max-w-xs text-sm text-[var(--muted-on-dark)]"
+                className="max-w-sm text-sm text-[var(--muted-on-dark)]"
               >
-                Cadre din produs, păstrate la scară reală.
+                Capturi reale din interfață — pagini și fluxuri din produs.
               </RevealItem>
             </div>
           </div>
-          <div className="container-shell mt-8">
-            <div className="grid gap-5 md:grid-cols-2">
+          <div className="container-shell mt-8 md:mt-10">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
               {details.map((shot, index) => (
                 <RevealItem
                   key={shot.src}
-                  delay={0.1 + index * 0.08}
+                  delay={0.08 + index * 0.06}
                   variant="scaleIn"
-                  className={`glass-card relative overflow-hidden rounded-[16px] border border-white/15 ${
-                    index === 0 ? "md:translate-y-3" : "md:-translate-y-3"
+                  className={`group relative overflow-hidden rounded-[18px] border border-white/12 bg-black/40 shadow-[0_20px_50px_rgba(0,0,0,0.35)] ${
+                    details.length >= 3 && index === 0
+                      ? "sm:col-span-2 lg:col-span-2"
+                      : ""
                   }`}
                 >
-                  <div className="relative aspect-[16/10]">
+                  <div
+                    className={`relative ${
+                      details.length >= 3 && index === 0
+                        ? "aspect-[16/9]"
+                        : "aspect-[4/3]"
+                    }`}
+                  >
                     <Image
                       src={shot.src}
                       alt={shot.alt}
                       fill
-                      className="object-cover object-top"
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover object-top transition duration-700 group-hover:scale-[1.03]"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      unoptimized
                     />
+                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(0,0,0,0.45)_100%)] opacity-80" />
                   </div>
                 </RevealItem>
               ))}
@@ -476,32 +466,29 @@ export function CaseStudyView({
                 variant="scaleIn"
               >
                 <Link href={`/projects/${item.slug}`} className="group block">
-                  <div className="glass-card relative overflow-hidden rounded-[16px] border border-white/15 transition group-hover:border-[var(--accent)]/35">
-                    <div className="relative aspect-[16/9]">
+                  <div className="relative overflow-hidden rounded-[16px] border border-white/12 transition group-hover:border-[var(--accent)]/35">
+                    <div className="relative aspect-[16/10]">
                       <Image
                         src={projectCoverSrc(item)}
                         alt={projectCoverAlt(item)}
                         fill
                         className="object-cover object-top transition duration-700 group-hover:scale-[1.03]"
                         sizes="(max-width: 768px) 100vw, 50vw"
+                        unoptimized
                       />
-                      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(0,0,0,0.75)_100%)]" />
-                      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
-                        <div>
-                          <p className="font-semibold text-[10px] tracking-[0.16em] text-[var(--accent-hover)]">
-                            {item.category}
-                          </p>
-                          <h3 className="mt-1 text-xl font-semibold text-white">
-                            {item.name}
-                          </h3>
-                        </div>
-                        <ArrowUpRight className="mb-1 h-4 w-4 shrink-0 text-white/70 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                      </div>
                     </div>
                   </div>
-                  <p className="mt-3 line-clamp-2 text-sm text-[var(--muted-on-dark)]">
-                    {item.tagline}
-                  </p>
+                  <div className="mt-4 flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="text-xl font-semibold text-[var(--ink-on-dark)] transition group-hover:text-white">
+                        {item.name}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-sm text-[var(--muted-on-dark)]">
+                        {item.tagline}
+                      </p>
+                    </div>
+                    <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-white/45 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                  </div>
                 </Link>
               </RevealItem>
             ))}
@@ -514,10 +501,6 @@ export function CaseStudyView({
         <div className="glass-card relative overflow-hidden rounded-[22px] border border-white/15 px-6 py-8 md:px-10 md:py-10">
           <div
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(720px_280px_at_0%_50%,rgba(37,140,255,0.08),transparent_55%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,140,255,0.7),transparent)]"
             aria-hidden
           />
           <div className="relative flex flex-wrap items-end justify-between gap-6">

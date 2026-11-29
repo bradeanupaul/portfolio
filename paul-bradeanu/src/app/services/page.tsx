@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { serviceWorkflow } from "@/data/services";
 import { ServicesList } from "@/components/services/ServicesList";
-import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
+import { RevealItem, Stagger } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SnapCarousel } from "@/components/ui/SnapCarousel";
 import { buildMetadata } from "@/lib/seo";
@@ -72,30 +72,40 @@ export default function ServicesPage() {
 
         <article
           id="custom"
-          className="group relative mt-8 grid scroll-mt-24 overflow-hidden border-y border-white/10 py-6 md:mt-10 lg:grid-cols-[minmax(0,160px)_minmax(0,1fr)] lg:gap-6 lg:border-0 lg:py-0 xl:grid-cols-[minmax(0,180px)_minmax(0,1fr)]"
+          className="group relative mt-8 min-h-[320px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 md:mt-10 md:min-h-[300px] md:rounded-[28px]"
         >
-          <Reveal
-            variant="scaleIn"
-            className="relative aspect-[16/9] max-h-[120px] overflow-hidden lg:aspect-auto lg:max-h-[150px] lg:min-h-[110px] lg:rounded-xl"
-          >
-            <Image
-              src="/images/services/custom-soft.jpg"
-              alt=""
-              fill
-              className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
-              sizes="(max-width: 1024px) 100vw, 38vw"
-              unoptimized
-            />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.15)_0%,rgba(0,0,0,0.45)_100%)] lg:bg-[linear-gradient(90deg,transparent_35%,rgba(0,0,0,0.55)_100%)]" />
-          </Reveal>
-          <div className="relative flex flex-col justify-center py-5 lg:p-2 lg:py-4">
-            <RevealItem as="p" variant="fadeLeft" delay={0.04} className="eyebrow">
+          <Image
+            src="/images/services/custom-soft.jpg"
+            alt=""
+            fill
+            className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
+            sizes="(max-width: 1024px) 100vw, 1100px"
+            unoptimized
+          />
+          <div
+            className="absolute inset-0 lg:hidden"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.9) 48%, rgba(0,0,0,0.92) 100%)",
+            }}
+            aria-hidden
+          />
+          <div
+            className="absolute inset-0 hidden lg:block"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.9) 42%, rgba(0,0,0,0) 72%)",
+            }}
+            aria-hidden
+          />
+          <div className="relative z-10 flex min-h-[320px] flex-col justify-end p-5 sm:p-6 md:min-h-[300px] md:p-8 lg:w-[min(100%,58%)] lg:justify-center">
+            <RevealItem as="p" variant="fadeLeft" delay={0.04} className="eyebrow text-white/70">
               Proiect custom
             </RevealItem>
             <RevealItem
               as="h2"
               delay={0.1}
-              className="mt-2 text-xl font-semibold tracking-tight text-[var(--ink-on-dark)] md:text-2xl"
+              className="mt-2 text-xl font-semibold tracking-tight text-white md:text-2xl"
             >
               Ai altceva în minte?
             </RevealItem>
@@ -107,7 +117,7 @@ export default function ServicesPage() {
             >
               Hai să discutăm
             </RevealItem>
-            <RevealItem as="p" delay={0.22} className="mt-4 text-[var(--muted-on-dark)]">
+            <RevealItem as="p" delay={0.22} className="mt-4 max-w-xl text-white/75">
               Putem crea orice tip de produs digital: de la un tool intern la o
               experiență web complet personalizată, pe măsura ideii tale.
             </RevealItem>
@@ -166,31 +176,33 @@ export default function ServicesPage() {
             {serviceWorkflow.map((step, index) => (
               <article
                 key={step.step}
-                className="group relative flex h-full flex-col overflow-hidden"
+                className="group relative flex min-h-[280px] h-full flex-col overflow-hidden rounded-[20px] border border-white/12"
               >
-                <Reveal
-                  variant="scaleIn"
-                  className="relative aspect-[2.1/1] overflow-hidden rounded-xl"
-                >
-                  <Image
-                    src={step.image}
-                    alt=""
-                    fill
-                    className="object-cover transition duration-700 group-hover:scale-[1.04]"
-                    sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
-                    unoptimized
-                  />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(0,0,0,0.88)_100%)]" />
-                  <span className="absolute left-4 top-4 font-semibold text-xs tracking-[0.14em] text-[var(--accent-hover)]">
-                    {step.step}
-                  </span>
-                </Reveal>
-                <div className="flex flex-1 flex-col pt-4">
+                <Image
+                  src={step.image}
+                  alt=""
+                  fill
+                  className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                  sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
+                  unoptimized
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 28%, rgba(0,0,0,0.9) 68%, rgba(0,0,0,0.92) 100%)",
+                  }}
+                  aria-hidden
+                />
+                <span className="absolute left-4 top-4 z-10 font-semibold text-xs tracking-[0.14em] text-[var(--accent-hover)]">
+                  {step.step}
+                </span>
+                <div className="relative z-10 mt-auto flex flex-1 flex-col justify-end p-4 sm:p-5">
                   <RevealItem
                     delay={0.06}
                     className="flex items-start justify-between gap-3"
                   >
-                    <h3 className="text-base font-semibold text-[var(--ink-on-dark)] sm:text-lg">
+                    <h3 className="text-base font-semibold text-white sm:text-lg">
                       {step.title}
                     </h3>
                     <ArrowUpRight
@@ -201,7 +213,7 @@ export default function ServicesPage() {
                   <RevealItem
                     as="p"
                     delay={0.12}
-                    className="mt-2 text-sm leading-relaxed text-[var(--muted-on-dark)]"
+                    className="mt-2 text-sm leading-relaxed text-white/75"
                   >
                     {step.text}
                   </RevealItem>

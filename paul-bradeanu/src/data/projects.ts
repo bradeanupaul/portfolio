@@ -118,8 +118,23 @@ export const projects: Project[] = [
         kind: "mobile",
       },
       {
-        src: "/projects/bella-notte/detail-1.jpg",
-        alt: "Bella Notte: fotografie culinară din atmosfera proiectului",
+        src: "/projects/bella-notte/showcase-menu.png",
+        alt: "Bella Notte: pagina Meniu cu categorii și preparate",
+        kind: "detail",
+      },
+      {
+        src: "/projects/bella-notte/showcase-booking.png",
+        alt: "Bella Notte: fluxul de rezervare",
+        kind: "detail",
+      },
+      {
+        src: "/projects/bella-notte/showcase-gallery.png",
+        alt: "Bella Notte: galeria culinară",
+        kind: "detail",
+      },
+      {
+        src: "/projects/bella-notte/screen-desktop.png",
+        alt: "Bella Notte: homepage desktop",
         kind: "detail",
       },
     ],
@@ -213,8 +228,23 @@ export const projects: Project[] = [
         kind: "mobile",
       },
       {
-        src: "/projects/veltra/detail-1.jpg",
-        alt: "VELTRA: perspectivă laterală asupra lodge-ului",
+        src: "/projects/veltra/showcase-rooms.png",
+        alt: "VELTRA: detaliu cameră",
+        kind: "detail",
+      },
+      {
+        src: "/projects/veltra/showcase-booking.png",
+        alt: "VELTRA: rezervări și calendar",
+        kind: "detail",
+      },
+      {
+        src: "/projects/veltra/showcase-spa.png",
+        alt: "VELTRA: pagina Spa",
+        kind: "detail",
+      },
+      {
+        src: "/projects/veltra/highlight-admin.png",
+        alt: "VELTRA: panou admin",
         kind: "detail",
       },
     ],
@@ -306,8 +336,23 @@ export const projects: Project[] = [
         kind: "mobile",
       },
       {
-        src: "/projects/vanta-ink/detail-1.webp",
-        alt: "VANTA INK: atelier și atmosferă studio",
+        src: "/projects/vanta-ink/showcase-portfolio.png",
+        alt: "VANTA INK: portofoliu pe stiluri",
+        kind: "detail",
+      },
+      {
+        src: "/projects/vanta-ink/showcase-artists.png",
+        alt: "VANTA INK: pagini artiști",
+        kind: "detail",
+      },
+      {
+        src: "/projects/vanta-ink/showcase-booking.png",
+        alt: "VANTA INK: solicitare programare",
+        kind: "detail",
+      },
+      {
+        src: "/projects/vanta-ink/screen-desktop.png",
+        alt: "VANTA INK: homepage desktop",
         kind: "detail",
       },
     ],
@@ -400,8 +445,23 @@ export const projects: Project[] = [
         kind: "mobile",
       },
       {
-        src: "/projects/aurelia-estates/detail-1.jpg",
-        alt: "Aurelia Estates: vilă cinematică din catalogul demo",
+        src: "/projects/aurelia-estates/showcase-catalog.png",
+        alt: "Aurelia Estates: catalog proprietăți",
+        kind: "detail",
+      },
+      {
+        src: "/projects/aurelia-estates/showcase-filters.png",
+        alt: "Aurelia Estates: filtre pe catalog",
+        kind: "detail",
+      },
+      {
+        src: "/projects/aurelia-estates/showcase-map.png",
+        alt: "Aurelia Estates: hartă proprietăți",
+        kind: "detail",
+      },
+      {
+        src: "/projects/aurelia-estates/screen-desktop.png",
+        alt: "Aurelia Estates: homepage desktop",
         kind: "detail",
       },
     ],
@@ -495,8 +555,23 @@ export const projects: Project[] = [
         kind: "mobile",
       },
       {
-        src: "/projects/elan-skin/detail-1.jpg",
-        alt: "ÉLAN SKIN: hero desktop al storefront-ului",
+        src: "/projects/elan-skin/showcase-shop.png",
+        alt: "ÉLAN SKIN: magazin și catalog",
+        kind: "detail",
+      },
+      {
+        src: "/projects/elan-skin/showcase-cart.png",
+        alt: "ÉLAN SKIN: coș de cumpărături",
+        kind: "detail",
+      },
+      {
+        src: "/projects/elan-skin/showcase-checkout.png",
+        alt: "ÉLAN SKIN: checkout demonstrativ",
+        kind: "detail",
+      },
+      {
+        src: "/projects/elan-skin/screen-desktop.png",
+        alt: "ÉLAN SKIN: homepage desktop",
         kind: "detail",
       },
     ],
@@ -540,8 +615,16 @@ export function getRelatedProjects(slug: string) {
 }
 
 /** Still image for cards / OG — never use preview *.mp4 with next/image. */
+const relatedCoverBySlug: Record<string, string> = {
+  "elan-skin": "/projects/elan-skin/showcase-shop.png",
+  "bella-notte": "/projects/bella-notte/showcase-menu.png",
+  veltra: "/projects/veltra/showcase-rooms.png",
+  "vanta-ink": "/projects/vanta-ink/showcase-portfolio.png",
+  "aurelia-estates": "/projects/aurelia-estates/showcase-catalog.png",
+};
+
 export function projectCoverSrc(project: Project) {
-  return `/projects/${project.slug}/screen-desktop.png`;
+  return relatedCoverBySlug[project.slug] ?? `/projects/${project.slug}/screen-desktop.png`;
 }
 
 export function projectCoverAlt(project: Project) {

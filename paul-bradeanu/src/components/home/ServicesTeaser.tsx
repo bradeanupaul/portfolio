@@ -126,31 +126,36 @@ export function ServicesTeaser() {
             return (
               <article
                 key={service.id}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-white/15 glass-card shadow-[0_18px_50px_rgba(4,10,18,0.32)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:rounded-[24px]"
+                className="group relative flex min-h-[420px] h-full flex-col overflow-hidden rounded-[22px] border border-white/15 shadow-[0_18px_50px_rgba(4,10,18,0.32)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:rounded-[24px]"
               >
-                <div className="relative aspect-[2.8/1] max-h-[110px] overflow-hidden">
-                  <Image
-                    src={service.image}
-                    alt=""
-                    fill
-                    className="object-cover object-center transition duration-700 group-hover:scale-[1.04]"
-                    sizes="(max-width: 1024px) 88vw, 25vw"
-                    unoptimized
-                  />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(0,0,0,0.88)_100%)]" />
-                  <div className="absolute left-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[linear-gradient(145deg,#1476ef_0%,#258cff_55%,#3ea0ff_100%)] text-white shadow-[0_10px_24px_rgba(37,140,255,0.35)]">
-                    <Icon className="h-5 w-5" strokeWidth={2.1} aria-hidden />
-                  </div>
+                <Image
+                  src={service.image}
+                  alt=""
+                  fill
+                  className="object-cover object-center transition duration-700 group-hover:scale-[1.04]"
+                  sizes="(max-width: 1024px) 88vw, 25vw"
+                  unoptimized
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 32%, rgba(0,0,0,0.9) 68%, rgba(0,0,0,0.92) 100%)",
+                  }}
+                  aria-hidden
+                />
+                <div className="absolute left-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[linear-gradient(145deg,#1476ef_0%,#258cff_55%,#3ea0ff_100%)] text-white shadow-[0_10px_24px_rgba(37,140,255,0.35)]">
+                  <Icon className="h-5 w-5" strokeWidth={2.1} aria-hidden />
                 </div>
                 <Stagger
-                  className="relative flex flex-1 flex-col p-5 md:p-6"
+                  className="relative z-10 mt-auto flex flex-1 flex-col justify-end p-5 md:p-6"
                   stagger={0.05}
                   delay={0.04}
                   wrap={false}
                 >
                   <RevealItem
                     as="h3"
-                    className="text-lg font-semibold text-[var(--text-primary)] md:text-xl"
+                    className="text-lg font-semibold text-white md:text-xl"
                   >
                     {title}
                   </RevealItem>
@@ -165,7 +170,7 @@ export function ServicesTeaser() {
                   ) : null}
                   <RevealItem
                     as="p"
-                    className="mt-2.5 text-sm text-[var(--text-secondary)] md:mt-3"
+                    className="mt-2.5 text-sm text-white/75 md:mt-3"
                   >
                     <BoldKeywords
                       tone="dark"
@@ -176,7 +181,7 @@ export function ServicesTeaser() {
                   <RevealItem className="mt-4 md:mt-5">
                     <Stagger
                       as="ul"
-                      className="space-y-2.5 text-sm text-[var(--text-secondary)] md:space-y-3"
+                      className="space-y-2.5 text-sm text-white/70 md:space-y-3"
                       stagger={0.045}
                       delay={0}
                       itemVariant="fadeLeft"
@@ -190,10 +195,10 @@ export function ServicesTeaser() {
                               aria-hidden
                             />
                             <span>
-                              <span className="font-semibold text-[var(--text-primary)]">
+                              <span className="font-semibold text-white">
                                 {item.title}
                               </span>
-                              <span className="block text-[13px] leading-snug">
+                              <span className="block text-[13px] leading-snug text-white/65">
                                 {item.subtitle}
                               </span>
                             </span>

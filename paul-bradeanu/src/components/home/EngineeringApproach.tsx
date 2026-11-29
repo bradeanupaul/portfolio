@@ -62,60 +62,53 @@ export function EngineeringApproach() {
             return (
               <article
                 key={phase.step}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-white/15 glass-card shadow-[0_18px_44px_rgba(4,10,18,0.3)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:rounded-[24px]"
+                className="group relative flex min-h-[300px] h-full flex-col overflow-hidden rounded-[22px] border border-white/15 shadow-[0_18px_44px_rgba(4,10,18,0.3)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:rounded-[24px]"
               >
+                <Image
+                  src={phase.image}
+                  alt=""
+                  fill
+                  className="object-cover object-center transition duration-700 group-hover:scale-[1.05]"
+                  sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
+                  unoptimized
+                />
                 <div
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                  className="absolute inset-0"
                   style={{
-                    background: `linear-gradient(90deg, transparent, ${phase.accent}, transparent)`,
+                    background:
+                      "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 28%, rgba(0,0,0,0.9) 68%, rgba(0,0,0,0.92) 100%)",
                   }}
                   aria-hidden
                 />
-                <div
-                  className="pointer-events-none absolute -right-14 -top-16 h-36 w-36 rounded-full blur-3xl transition group-hover:opacity-100"
-                  style={{ background: `${phase.accent}40` }}
-                  aria-hidden
-                />
-
-                <div className="relative aspect-[2.8/1] max-h-[110px] overflow-hidden">
-                  <Image
-                    src={phase.image}
-                    alt=""
-                    fill
-                    className="object-cover object-center transition duration-700 group-hover:scale-[1.05]"
-                    sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
-                    unoptimized
+                <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-2.5 py-1.5 backdrop-blur-sm">
+                  <Icon
+                    className="h-3.5 w-3.5"
+                    style={{ color: phase.accent }}
+                    aria-hidden
                   />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(0,0,0,0.88)_100%)]" />
-                  <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-2.5 py-1.5 backdrop-blur-sm">
-                    <Icon
-                      className="h-3.5 w-3.5"
-                      style={{ color: phase.accent }}
-                      aria-hidden
-                    />
-                    <span
-                      className="font-semibold text-[11px] tracking-[0.16em]"
-                      style={{ color: phase.accent }}
-                    >
-                      {phase.step}
-                    </span>
-                  </div>
+                  <span
+                    className="font-semibold text-[11px] tracking-[0.16em]"
+                    style={{ color: phase.accent }}
+                  >
+                    {phase.step}
+                  </span>
                 </div>
+
                 <Stagger
-                  className="relative flex flex-1 flex-col p-4 sm:p-5"
+                  className="relative z-10 mt-auto flex flex-1 flex-col justify-end p-4 sm:p-5"
                   stagger={0.055}
                   delay={0.05}
                   wrap={false}
                 >
                   <RevealItem
                     as="h3"
-                    className="text-base font-semibold text-[var(--text-primary)] sm:text-lg"
+                    className="text-base font-semibold text-white sm:text-lg"
                   >
                     {phase.title}
                   </RevealItem>
                   <RevealItem
                     as="p"
-                    className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]"
+                    className="mt-2 text-sm leading-relaxed text-white/75"
                   >
                     {phase.text}
                   </RevealItem>

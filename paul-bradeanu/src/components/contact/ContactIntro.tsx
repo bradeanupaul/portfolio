@@ -3,7 +3,6 @@
 import { type ComponentType } from "react";
 import { Mail, Phone } from "lucide-react";
 import { motion, useReducedMotion, type Transition } from "motion/react";
-import { ContactArt } from "@/components/contact/ContactArt";
 import { TypewriterHand } from "@/components/ui/TypewriterHand";
 import { siteConfig } from "@/lib/site";
 
@@ -106,13 +105,9 @@ export function ContactIntro() {
         formularul îți oferă un fallback mailto.
       </motion.p>
 
-      <motion.div className="mt-3 hidden shrink-0 sm:mt-4 md:block" {...item(0.48)}>
-        <ContactArt />
-      </motion.div>
-
       <motion.ul
-        className="mt-3 grid grid-cols-1 gap-y-2.5 min-[400px]:grid-cols-2 min-[400px]:gap-x-3 sm:mt-4"
-        {...item(0.58)}
+        className="mt-5 grid grid-cols-1 gap-y-2.5 min-[400px]:grid-cols-2 min-[400px]:gap-x-3 sm:mt-6"
+        {...item(0.48)}
       >
         {channels.map((channel) => (
           <li key={channel.href} className="min-w-0">

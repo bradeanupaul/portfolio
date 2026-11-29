@@ -2,7 +2,6 @@ import Image from "next/image";
 import {
   BriefcaseBusiness,
   Download,
-  MapPin,
   MessageCircle,
   Sparkles,
   Code2,
@@ -85,26 +84,22 @@ export default function AboutPage() {
       <div className="container-shell relative">
         <div
           id="profile"
-          className="scroll-mt-24 lg:grid lg:grid-cols-[190px_1fr] lg:items-start lg:gap-10"
+          className="scroll-mt-24 lg:grid lg:grid-cols-[240px_1fr] lg:items-start lg:gap-12"
         >
           <div className="flex items-start gap-4 sm:gap-5 lg:contents">
             <Reveal
               variant="scaleIn"
-              className="relative w-[108px] shrink-0 overflow-hidden rounded-xl border border-white/[0.06] sm:w-[140px] lg:mx-0 lg:min-h-[280px] lg:w-full lg:max-w-none lg:rounded-xl"
+              className="relative w-[128px] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:w-[160px] lg:mx-0 lg:min-h-[320px] lg:w-full lg:max-w-none lg:rounded-2xl"
             >
-              <div className="relative aspect-[4/5] w-full lg:absolute lg:inset-0 lg:aspect-auto lg:min-h-[280px]">
+              <div className="relative aspect-[4/5] w-full lg:absolute lg:inset-0 lg:aspect-auto lg:min-h-[320px]">
                 <Image
                   src="/images/paul/portrait.jpg"
                   alt="Portret Paul Brădeanu"
                   fill
                   priority
                   className="object-cover object-[50%_18%]"
-                  sizes="(max-width: 1024px) 140px, 190px"
+                  sizes="(max-width: 1024px) 160px, 240px"
                 />
-              </div>
-              <div className="absolute inset-x-0 bottom-0 hidden items-center gap-1.5 bg-[linear-gradient(180deg,transparent,rgba(0,0,0,0.85))] px-3 pb-3 pt-8 text-xs text-white/85 lg:flex">
-                <MapPin className="h-3.5 w-3.5 text-[var(--accent-hover)]" aria-hidden />
-                Cluj-Napoca
               </div>
             </Reveal>
 
@@ -124,10 +119,6 @@ export default function AboutPage() {
               </RevealItem>
               <RevealItem as="p" className="mt-1 text-[13px] text-[var(--accent)]">
                 {siteConfig.roleShort}
-              </RevealItem>
-              <RevealItem className="mt-2 inline-flex items-center gap-1 text-[12px] text-[var(--muted-on-dark)]">
-                <MapPin className="h-3 w-3 text-[var(--accent-hover)]" aria-hidden />
-                Cluj-Napoca
               </RevealItem>
             </Stagger>
           </div>
@@ -176,31 +167,29 @@ export default function AboutPage() {
                 text="Filosofia mea este simplă: design meets engineering. O interfață frumoasă fără arhitectură solidă nu ține. Un backend puternic fără grijă pentru experiență nici atât. Încerc să țin ambele părți la același standard."
               />
             </RevealItem>
-            <RevealItem className="mt-4 flex w-full flex-col gap-2 sm:mt-5">
-              <div className="flex w-full flex-col gap-2 min-[420px]:flex-row">
-                <ButtonLink
-                  href="/experience"
-                  icon={BriefcaseBusiness}
-                  showArrow
-                  className="min-w-0 w-full justify-center min-[420px]:flex-1 sm:w-auto sm:flex-none"
-                >
-                  Experiență & studii
-                </ButtonLink>
-                <a
-                  href={siteConfig.cvUrl}
-                  download
-                  className="btn btn-secondary min-w-0 w-full justify-center min-[420px]:flex-1 sm:w-auto sm:flex-none"
-                >
-                  <Download className="h-3.5 w-3.5" aria-hidden />
-                  <span>Descarcă CV</span>
-                </a>
-              </div>
+            <RevealItem className="mt-4 flex w-full flex-wrap gap-2 sm:mt-5">
+              <ButtonLink
+                href="/experience"
+                icon={BriefcaseBusiness}
+                showArrow
+                className="min-w-0 justify-center sm:flex-none"
+              >
+                Experiență & studii
+              </ButtonLink>
+              <a
+                href={siteConfig.cvUrl}
+                download
+                className="btn btn-secondary min-w-0 justify-center sm:flex-none"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden />
+                <span>Descarcă CV</span>
+              </a>
               <ButtonLink
                 href="/contact"
-                variant="ghost"
+                variant="secondary"
                 icon={MessageCircle}
                 showArrow
-                className="w-full justify-center !px-0 sm:w-auto sm:justify-start"
+                className="min-w-0 justify-center sm:flex-none"
               >
                 Contact
               </ButtonLink>

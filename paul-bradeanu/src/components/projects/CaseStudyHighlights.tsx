@@ -66,13 +66,12 @@ export function CaseStudyHighlights({
                   }}
                   aria-hidden
                 />
-                <div className="glass-card relative overflow-hidden rounded-[16px] border border-white/15">
+                <div className="relative aspect-[3/2] overflow-hidden rounded-[16px] border border-white/15 bg-black/30">
                   <Image
                     src={item.image}
                     alt={item.imageAlt}
-                    width={1440}
-                    height={900}
-                    className="h-auto w-full"
+                    fill
+                    className="object-cover object-top"
                     sizes="(max-width: 1024px) 100vw, 56vw"
                     unoptimized
                   />
@@ -104,7 +103,7 @@ export function CaseStudyHighlights({
                 >
                   <BoldKeywords text={item.body} keywords={showcaseKeywords} />
                 </RevealItem>
-                <ul className="mt-6 space-y-4 border-l border-[var(--accent)]/25 pl-4">
+                <ul className="mt-6 space-y-4">
                   {item.points.map((point, pi) => (
                     <RevealItem
                       key={`${point.title}-${point.subtitle}`}

@@ -8,7 +8,6 @@ import { siteConfig } from "@/lib/site";
 const aboutKeywords = [
   "Full stack",
   "frontend",
-  "Cluj-Napoca",
   "React",
   "Next.js",
   "TypeScript",
@@ -49,19 +48,19 @@ export function AboutTeaser() {
         aria-hidden
       />
       <div className="container-shell relative">
-        <div className="lg:grid lg:grid-cols-[minmax(240px,32%)_1fr] lg:items-stretch lg:gap-14">
-          <div className="flex items-stretch gap-3.5 sm:gap-5 lg:contents">
+        <div className="lg:grid lg:grid-cols-[minmax(260px,34%)_1fr] lg:items-start lg:gap-14">
+          <div className="flex items-start gap-3.5 sm:gap-5 lg:contents">
             <Reveal
               variant="fade"
-              className="relative w-[118px] shrink-0 self-stretch sm:w-[150px] lg:mx-0 lg:h-full lg:w-auto"
+              className="relative w-[132px] shrink-0 sm:w-[168px] lg:mx-0 lg:w-auto"
             >
-              <div className="relative h-full min-h-[168px] overflow-hidden rounded-sm border border-[var(--line-on-light)] sm:min-h-[200px] sm:rounded-md lg:absolute lg:inset-0 lg:min-h-0 lg:rounded-[2px] lg:border-0">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--line-on-light)] sm:rounded-2xl lg:rounded-[18px]">
                 <Image
                   src="/images/paul/portrait.jpg"
                   alt="Portret Paul Brădeanu"
                   fill
                   className="object-cover object-[50%_18%]"
-                  sizes="(max-width: 1024px) 150px, 32vw"
+                  sizes="(max-width: 1024px) 168px, 34vw"
                   priority
                 />
               </div>
@@ -92,7 +91,7 @@ export function AboutTeaser() {
                 <BoldKeywords
                   tone="light"
                   keywords={aboutKeywords}
-                  text="Full stack developer cu focus pe frontend. Lucrez în Cluj-Napoca pe aplicații web moderne în React, Next.js și TypeScript."
+                  text="Full stack developer cu focus pe frontend. Lucrez pe aplicații web moderne în React, Next.js și TypeScript."
                 />
               </RevealItem>
             </Stagger>
@@ -119,7 +118,7 @@ export function AboutTeaser() {
               <BoldKeywords
                 tone="light"
                 keywords={aboutKeywords}
-                text="Full stack developer cu focus pe frontend. Lucrez în Cluj-Napoca pe aplicații web moderne în React, Next.js și TypeScript, cu backend și integrări AI acolo unde aduc valoare reală."
+                text="Full stack developer cu focus pe frontend. Lucrez pe aplicații web moderne în React, Next.js și TypeScript, cu backend și integrări AI acolo unde aduc valoare reală."
               />
             </RevealItem>
 

@@ -120,46 +120,44 @@ export default function ExperiencePage() {
           </RevealItem>
           <RevealItem
             as="h1"
-            className="mt-3 max-w-3xl text-[clamp(1.75rem,6.5vw,3.6rem)] font-semibold tracking-tight text-[var(--ink-on-dark)] md:mt-4"
+            className="mt-3 max-w-4xl text-balance text-[clamp(1.65rem,4.8vw,3.1rem)] font-semibold leading-[1.12] tracking-tight text-[var(--ink-on-dark)] md:mt-4"
           >
             Construiesc produse. Înțeleg sistemele din spatele lor.
           </RevealItem>
           <RevealItem
             as="p"
-            className="mt-3 max-w-2xl text-[15px] text-[var(--muted-on-dark)] md:mt-5 md:text-lg"
+            className="mt-3 max-w-2xl text-[15px] text-[var(--muted-on-dark)] md:mt-4 md:text-lg"
           >
             Pentru hiring managers: un rezumat clar al rolurilor, tehnologiilor
             și proiectelor software, fără metrici inventate.
           </RevealItem>
-          <RevealItem className="mt-5 flex w-full flex-col gap-2 sm:mt-7">
-            <div className="flex w-full gap-2">
-              <ButtonLink
-                href={siteConfig.linkedin}
-                external
-                icon={UsersRound}
-                showArrow
-                className="min-w-0 flex-1 justify-center sm:flex-none"
-              >
-                LinkedIn
-              </ButtonLink>
-              <ButtonLink
-                href={siteConfig.github}
-                variant="secondary"
-                external
-                icon={FolderGit2}
-                showArrow
-                className="min-w-0 flex-1 justify-center sm:flex-none"
-              >
-                GitHub
-              </ButtonLink>
-            </div>
+          <RevealItem className="mt-5 flex w-full flex-wrap gap-2 sm:mt-6">
+            <ButtonLink
+              href={siteConfig.linkedin}
+              external
+              icon={UsersRound}
+              showArrow
+              className="min-w-0 flex-1 justify-center sm:flex-none"
+            >
+              LinkedIn
+            </ButtonLink>
+            <ButtonLink
+              href={siteConfig.github}
+              variant="secondary"
+              external
+              icon={FolderGit2}
+              showArrow
+              className="min-w-0 flex-1 justify-center sm:flex-none"
+            >
+              GitHub
+            </ButtonLink>
             <a
               href={siteConfig.cvUrl}
               download
-              className="btn btn-ghost w-full justify-center !px-0 sm:w-auto sm:justify-start"
+              className="btn btn-secondary min-w-0 flex-1 justify-center sm:flex-none"
             >
               <Download className="h-3.5 w-3.5" aria-hidden />
-              <span>Descarcă CV (PDF)</span>
+              <span>Descarcă CV</span>
             </a>
           </RevealItem>
         </Stagger>
