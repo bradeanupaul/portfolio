@@ -28,7 +28,7 @@ export const services = [
         icon: "search",
       },
     ],
-    image: "/images/services/presentation-soft-v3.jpg",
+    image: "/images/services/presentation-soft-v4.jpg",
     accent: "#258cff",
   },
   {
@@ -60,7 +60,7 @@ export const services = [
         icon: "boxes",
       },
     ],
-    image: "/images/services/platforms-soft-v3.jpg",
+    image: "/images/services/platforms-soft-v4.jpg",
     accent: "#55b6ff",
   },
   {
@@ -92,7 +92,7 @@ export const services = [
         icon: "sparkles",
       },
     ],
-    image: "/images/services/ecommerce-soft-v3.jpg",
+    image: "/images/services/ecommerce-soft-v4.jpg",
     accent: "#3ea0ff",
   },
   {

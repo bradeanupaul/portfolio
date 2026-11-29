@@ -87,7 +87,7 @@ const customCard = {
       icon: "talk",
     },
   ],
-  image: "/images/services/custom-soft-v3.jpg",
+  image: "/images/services/custom-soft-v4.jpg",
 } as const;
 
 export function ServicesTeaser() {
@@ -128,12 +128,12 @@ export function ServicesTeaser() {
                 key={service.id}
                 className="group relative flex h-full min-h-[540px] flex-col overflow-hidden rounded-[22px] border border-white/15 bg-[#070e18] shadow-[0_18px_50px_rgba(4,10,18,0.32)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:min-h-[580px] md:rounded-[24px]"
               >
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-[58%]">
+                <div className="pointer-events-none absolute inset-0">
                   <Image
                     src={service.image}
                     alt=""
                     fill
-                    className="object-contain object-[center_40%] opacity-100 transition duration-700 group-hover:scale-[1.02]"
+                    className="object-cover object-[center_32%] transition duration-700 group-hover:scale-[1.03]"
                     sizes="(max-width: 1024px) 80vw, 22vw"
                     unoptimized
                   />
@@ -141,12 +141,11 @@ export function ServicesTeaser() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(7,14,24,0) 0%, rgba(7,14,24,0.15) 55%, rgba(7,14,24,0.92) 88%, #070e18 100%)",
+                        "linear-gradient(180deg, rgba(7,14,24,0.12) 0%, rgba(7,14,24,0.08) 28%, rgba(7,14,24,0.55) 58%, rgba(7,14,24,0.94) 82%, #070e18 100%)",
                     }}
                     aria-hidden
                   />
                 </div>
-                <div className="absolute inset-x-0 bottom-0 h-[48%] bg-[#070e18]" aria-hidden />
 
                 <div className="relative z-10 flex h-full flex-1 flex-col p-5 md:p-6">
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[linear-gradient(145deg,#1476ef_0%,#258cff_55%,#3ea0ff_100%)] text-white shadow-[0_10px_24px_rgba(37,140,255,0.35)]">
@@ -156,7 +155,7 @@ export function ServicesTeaser() {
                     {title}
                   </h3>
 
-                  <div className="mt-auto pt-8">
+                  <div className="mt-auto pt-28 sm:pt-32">
                     <p className="min-h-[4.25rem] text-sm text-white/75">
                       <BoldKeywords
                         tone="dark"

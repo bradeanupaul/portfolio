@@ -76,7 +76,7 @@ export default function ServicesPage() {
         >
           <div className="pointer-events-none absolute inset-0">
             <Image
-              src="/images/services/custom-soft-v3.jpg"
+              src="/images/services/custom-soft-v4.jpg"
               alt=""
               fill
               className="object-cover object-right transition duration-700 group-hover:scale-[1.02]"
