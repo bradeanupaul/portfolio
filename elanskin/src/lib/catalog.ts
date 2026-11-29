@@ -90,13 +90,13 @@ const editorialSlugs = new Set(["night-reset", "daily-veil-spf-50"]);
 function images(slug: string): Product["images"] {
   return {
     packshot: `/assets/products/${slug}/packshot.webp`,
-    lifestyle: `/assets/products/${slug}/angle.jpg`,
-    texture: `/assets/products/${slug}/texture.jpg`,
-    front: `/assets/products/${slug}/front.jpg`,
-    angle: `/assets/products/${slug}/angle.jpg`,
-    detail: `/assets/products/${slug}/detail.jpg`,
-    opened: openedSlugs.has(slug) ? `/assets/products/${slug}/opened.jpg` : undefined,
-    editorial: editorialSlugs.has(slug) ? `/assets/products/${slug}/editorial.jpg` : undefined,
+    lifestyle: `/assets/products/${slug}/angle.webp`,
+    texture: `/assets/products/${slug}/texture.webp`,
+    front: `/assets/products/${slug}/front.webp`,
+    angle: `/assets/products/${slug}/angle.webp`,
+    detail: `/assets/products/${slug}/detail.webp`,
+    opened: openedSlugs.has(slug) ? `/assets/products/${slug}/opened.webp` : undefined,
+    editorial: editorialSlugs.has(slug) ? `/assets/products/${slug}/editorial.webp` : undefined,
   };
 }
 

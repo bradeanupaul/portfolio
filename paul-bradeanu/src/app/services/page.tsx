@@ -72,11 +72,11 @@ export default function ServicesPage() {
 
         <article
           id="custom"
-          className="group relative mt-8 grid scroll-mt-24 overflow-hidden border-y border-white/10 py-6 md:mt-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-8 lg:border-0 lg:py-0"
+          className="group relative mt-8 grid scroll-mt-24 overflow-hidden border-y border-white/10 py-6 md:mt-10 lg:grid-cols-[minmax(0,160px)_minmax(0,1fr)] lg:gap-6 lg:border-0 lg:py-0 xl:grid-cols-[minmax(0,180px)_minmax(0,1fr)]"
         >
           <Reveal
             variant="scaleIn"
-            className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[200px] lg:rounded-xl"
+            className="relative aspect-[16/9] max-h-[120px] overflow-hidden lg:aspect-auto lg:max-h-[150px] lg:min-h-[110px] lg:rounded-xl"
           >
             <Image
               src="/images/services/custom-soft.jpg"
@@ -170,7 +170,7 @@ export default function ServicesPage() {
               >
                 <Reveal
                   variant="scaleIn"
-                  className="relative aspect-[16/10] overflow-hidden rounded-xl"
+                  className="relative aspect-[2.1/1] overflow-hidden rounded-xl"
                 >
                   <Image
                     src={step.image}

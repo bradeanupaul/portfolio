@@ -9,8 +9,10 @@ export function useStoresReady() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
     const update = () => {
       if (
+        !cancelled &&
         useCartStore.persist.hasHydrated() &&
         useWishlistStore.persist.hasHydrated() &&
         useProfileStore.persist.hasHydrated()
@@ -23,8 +25,15 @@ export function useStoresReady() {
       useWishlistStore.persist.onFinishHydration(update),
       useProfileStore.persist.onFinishHydration(update),
     ];
+    // Rehydrate here too — skipHydration stores can miss StoreHydrator timing in headless.
+    void Promise.all([
+      useCartStore.persist.rehydrate(),
+      useWishlistStore.persist.rehydrate(),
+      useProfileStore.persist.rehydrate(),
+    ]).then(update);
     update();
     return () => {
+      cancelled = true;
       stops.forEach((stop) => stop());
     };
   }, []);

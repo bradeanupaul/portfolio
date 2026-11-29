@@ -11,7 +11,6 @@ import {
   type ReactNode,
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { useLenis } from "lenis/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -200,7 +199,6 @@ function drawFrame(
 
 export function VeltraFloorExplorer() {
   const reduced = usePrefersReducedMotion();
-  const lenis = useLenis();
   const sectionRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
@@ -396,12 +394,7 @@ export function VeltraFloorExplorer() {
     }
     const progress = targetFrame / maxFrame;
     const top = trigger.start + (trigger.end - trigger.start) * progress;
-    if (lenis && !reduced) {
-      // Never lock Lenis: a stuck lock breaks soft navigation and page scroll
-      lenis.scrollTo(top, { duration: 0.85, lock: false });
-    } else {
-      window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
-    }
+    window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
     window.setTimeout(() => {
       setManualStage((current) => (current === index ? null : current));
     }, 1100);

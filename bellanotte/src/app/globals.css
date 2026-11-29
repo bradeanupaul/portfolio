@@ -70,7 +70,7 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: var(--sticky-offset);
   }
 

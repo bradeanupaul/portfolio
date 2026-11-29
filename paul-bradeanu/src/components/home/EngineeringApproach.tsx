@@ -77,7 +77,7 @@ export function EngineeringApproach() {
                   aria-hidden
                 />
 
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative aspect-[2.8/1] max-h-[110px] overflow-hidden">
                   <Image
                     src={phase.image}
                     alt=""
@@ -86,7 +86,7 @@ export function EngineeringApproach() {
                     sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
                     unoptimized
                   />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,rgba(0,0,0,0.92)_100%)]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(0,0,0,0.88)_100%)]" />
                   <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-2.5 py-1.5 backdrop-blur-sm">
                     <Icon
                       className="h-3.5 w-3.5"

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Great_Vibes, Manrope } from "next/font/google";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { RscStaticFetchFix } from "@/components/RscStaticFetchFix";
-import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({

@@ -65,8 +65,7 @@
 }
 
 html {
-  /* Native fallback; Lenis takes over when JS is available */
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   overflow-x: clip;
 }
 
@@ -251,20 +250,20 @@ h3,
 
 /* Optical sizes for Caveat — keeps hand text consistent sitewide */
 .hand-hero {
-  font-size: 1.02em;
+  font-size: 1.22em;
   line-height: 1.12;
   letter-spacing: 0.01em;
 }
 
 .hand-inline {
-  font-size: 1.06em;
+  font-size: 1.48em;
   line-height: 1;
   letter-spacing: 0.01em;
 }
 
 .hand-accent {
-  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-  line-height: 1.1;
+  font-size: clamp(1.75rem, 3.4vw, 2.45rem);
+  line-height: 1.08;
   letter-spacing: 0.01em;
 }
 

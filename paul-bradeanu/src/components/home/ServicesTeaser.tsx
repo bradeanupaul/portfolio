@@ -128,7 +128,7 @@ export function ServicesTeaser() {
                 key={service.id}
                 className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-white/15 glass-card shadow-[0_18px_50px_rgba(4,10,18,0.32)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:rounded-[24px]"
               >
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative aspect-[2.8/1] max-h-[110px] overflow-hidden">
                   <Image
                     src={service.image}
                     alt=""
@@ -137,7 +137,7 @@ export function ServicesTeaser() {
                     sizes="(max-width: 1024px) 88vw, 25vw"
                     unoptimized
                   />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_25%,rgba(0,0,0,0.92)_100%)]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(0,0,0,0.88)_100%)]" />
                   <div className="absolute left-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[linear-gradient(145deg,#1476ef_0%,#258cff_55%,#3ea0ff_100%)] text-white shadow-[0_10px_24px_rgba(37,140,255,0.35)]">
                     <Icon className="h-5 w-5" strokeWidth={2.1} aria-hidden />
                   </div>

@@ -61,7 +61,7 @@ export default function RootLayout({
     <html
       lang="ro"
       className={`${plusJakarta.variable} ${manrope.variable} h-full antialiased`}
-      data-scroll-behavior="smooth"
+      data-scroll-behavior="auto"
     >
       <body className="flex min-h-full flex-col bg-canvas font-sans text-ink">
         <RscStaticFetchFix />

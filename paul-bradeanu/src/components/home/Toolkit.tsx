@@ -82,7 +82,7 @@ export function Toolkit() {
                   key={group.id}
                   className="flex h-full flex-col overflow-hidden rounded-[22px] border border-white/15 glass-card"
                 >
-                  <div className="relative aspect-[16/10]">
+                  <div className="relative aspect-[2.15/1]">
                     <Image
                       src={group.image}
                       alt=""
@@ -91,7 +91,7 @@ export function Toolkit() {
                       sizes="(max-width: 768px) 90vw, 360px"
                       unoptimized
                     />
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_20%,rgba(0,0,0,0.88)_100%)]" />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(0,0,0,0.86)_100%)]" />
                     <div className="absolute bottom-3 left-4 z-10 flex items-center gap-2">
                       <Icon className="h-4 w-4 text-[var(--accent-hover)]" aria-hidden />
                       <h3 className="text-lg font-semibold text-[var(--text-primary)]">
@@ -197,7 +197,7 @@ export function Toolkit() {
                   </Stagger>
                 </div>
 
-                <div className="relative min-h-[220px] md:min-h-[320px]">
+                <div className="relative min-h-[140px] md:min-h-[200px]">
                   <Image
                     src={current.image}
                     alt=""

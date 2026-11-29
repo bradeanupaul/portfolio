@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLenis } from "lenis/react";
 
 function revertPinnedTriggers() {
   gsap.registerPlugin(ScrollTrigger);
@@ -28,13 +27,7 @@ function revertPinnedTriggers() {
  */
 export function RouteScrollReset() {
   const pathname = usePathname();
-  const lenis = useLenis();
-  const lenisRef = useRef(lenis);
   const first = useRef(true);
-
-  useEffect(() => {
-    lenisRef.current = lenis;
-  }, [lenis]);
 
   useEffect(() => {
     const onPointerDown = (event: Event) => {
@@ -48,11 +41,6 @@ export function RouteScrollReset() {
       // External absolute URLs
       if (/^https?:\/\//i.test(href) && !href.startsWith(window.location.origin)) return;
       revertPinnedTriggers();
-      try {
-        lenisRef.current?.start();
-      } catch {
-        /* ignore */
-      }
     };
 
     // Capture phase: run before Next.js Link / React handlers
@@ -74,14 +62,7 @@ export function RouteScrollReset() {
     ScrollTrigger.refresh();
     document.body.style.overflow = "";
     document.documentElement.style.overflow = "";
-
-    const l = lenisRef.current;
-    try {
-      l?.start();
-      l?.scrollTo(0, { immediate: true, force: true });
-    } catch {
-      window.scrollTo(0, 0);
-    }
+    window.scrollTo(0, 0);
   }, [pathname]);
 
   return null;

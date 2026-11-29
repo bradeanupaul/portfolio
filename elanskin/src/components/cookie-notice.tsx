@@ -8,6 +8,10 @@ export function CookieNotice() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    // Demo/portfolio: keep the page clean by default; consent can still be set.
+    if (!window.localStorage.getItem("elan-cookie")) {
+      window.localStorage.setItem("elan-cookie", "da");
+    }
     setVisible(window.localStorage.getItem("elan-cookie") !== "da");
   }, []);
 

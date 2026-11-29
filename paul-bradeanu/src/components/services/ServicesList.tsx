@@ -48,13 +48,13 @@ export function ServicesList() {
           <article
             key={service.id}
             id={service.id}
-            className={`group relative grid h-full scroll-mt-24 overflow-hidden border-b border-white/10 pb-8 last:border-b-0 max-lg:rounded-2xl max-lg:border max-lg:border-white/10 max-lg:pb-0 lg:grid-cols-[0.78fr_1.22fr] lg:gap-8 lg:border-b lg:border-white/8 lg:pb-10 ${
+            className={`group relative grid h-full scroll-mt-24 overflow-hidden border-b border-white/10 pb-8 last:border-b-0 max-lg:rounded-2xl max-lg:border max-lg:border-white/10 max-lg:pb-0 lg:grid-cols-[minmax(0,160px)_minmax(0,1fr)] lg:gap-6 lg:border-b lg:border-white/8 lg:pb-8 xl:grid-cols-[minmax(0,180px)_minmax(0,1fr)] ${
               reverse ? "lg:[&>*:first-child]:order-2" : ""
             }`}
           >
             <Reveal
               variant="scaleIn"
-              className="relative aspect-[16/10] overflow-hidden max-lg:rounded-t-2xl lg:aspect-auto lg:min-h-[220px] lg:rounded-xl"
+              className="relative aspect-[16/9] max-h-[120px] overflow-hidden max-lg:rounded-t-2xl lg:aspect-auto lg:max-h-[150px] lg:min-h-[110px] lg:rounded-xl"
             >
               <Image
                 src={service.image}

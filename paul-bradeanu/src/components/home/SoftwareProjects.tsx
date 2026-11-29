@@ -61,7 +61,7 @@ export function SoftwareProjects() {
               >
                 <Reveal
                   variant="scaleIn"
-                  className={`relative aspect-[16/10] overflow-hidden sm:min-h-[220px] lg:aspect-auto lg:min-h-[280px] ${
+                  className={`relative aspect-[16/9] max-h-[130px] overflow-hidden sm:max-h-[150px] lg:aspect-auto lg:max-h-[180px] lg:min-h-[140px] ${
                     reverse ? "lg:order-2" : ""
                   }`}
                 >
