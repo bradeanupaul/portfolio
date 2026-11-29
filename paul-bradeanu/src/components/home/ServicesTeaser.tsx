@@ -126,13 +126,13 @@ export function ServicesTeaser() {
             return (
               <article
                 key={service.id}
-                className="group relative flex min-h-[420px] h-full flex-col overflow-hidden rounded-[22px] border border-white/15 shadow-[0_18px_50px_rgba(4,10,18,0.32)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:rounded-[24px]"
+                className="group relative flex min-h-[520px] h-full flex-col overflow-hidden rounded-[22px] border border-white/15 shadow-[0_18px_50px_rgba(4,10,18,0.32)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:min-h-[560px] md:rounded-[24px]"
               >
                 <Image
                   src={service.image}
                   alt=""
                   fill
-                  className="object-cover object-center transition duration-700 group-hover:scale-[1.04]"
+                  className="object-cover object-[center_22%] transition duration-700 group-hover:scale-[1.04]"
                   sizes="(max-width: 1024px) 88vw, 25vw"
                   unoptimized
                 />
@@ -140,7 +140,7 @@ export function ServicesTeaser() {
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 32%, rgba(0,0,0,0.9) 68%, rgba(0,0,0,0.92) 100%)",
+                      "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 40%, rgba(0,0,0,0.88) 72%, rgba(0,0,0,0.94) 100%)",
                   }}
                   aria-hidden
                 />

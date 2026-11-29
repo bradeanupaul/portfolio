@@ -66,7 +66,7 @@ export function CaseStudyHighlights({
                   }}
                   aria-hidden
                 />
-                <div className="relative aspect-[3/2] overflow-hidden rounded-[16px] border border-white/15 bg-black/30">
+                <div className="relative aspect-[16/10] min-h-[220px] overflow-hidden rounded-[16px] border border-white/15 bg-black/30 sm:min-h-[260px] lg:min-h-[320px]">
                   <Image
                     src={item.image}
                     alt={item.imageAlt}
@@ -80,19 +80,14 @@ export function CaseStudyHighlights({
 
               <div className={cn("relative", !imageLeft && "lg:order-1")}>
                 <RevealItem
-                  as="p"
-                  delay={0.06}
-                  variant={textVariant}
-                  className="font-display text-[clamp(2.5rem,12vw,5.5rem)] font-semibold leading-none tracking-[-0.06em] text-[var(--accent)]/12"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </RevealItem>
-                <RevealItem
                   as="h3"
-                  delay={0.12}
+                  delay={0.08}
                   variant={textVariant}
-                  className="mt-[-1.1em] text-[clamp(1.45rem,2.4vw,2rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
+                  className="text-[clamp(1.45rem,2.4vw,2rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
                 >
+                  <span className="mr-2 font-semibold text-[var(--accent-hover)]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   {item.title}
                 </RevealItem>
                 <RevealItem

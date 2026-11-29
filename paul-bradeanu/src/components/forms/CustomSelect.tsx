@@ -49,7 +49,7 @@ export function CustomSelect({
   }, [open]);
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className={cn("relative", open && "z-[80]")}>
       <button
         type="button"
         aria-haspopup="listbox"
@@ -86,7 +86,7 @@ export function CustomSelect({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15 }}
-            className="glass-card absolute left-0 right-0 z-40 mt-1.5 overflow-hidden rounded-xl border border-[var(--accent)]/25 p-1"
+            className="absolute left-0 right-0 z-[80] mt-1.5 overflow-hidden rounded-xl border border-[var(--accent)]/35 bg-[#0b111a] p-1 shadow-[0_18px_40px_rgba(0,0,0,0.65)]"
           >
             {options.map((option) => {
               const isActive = option.value === value;

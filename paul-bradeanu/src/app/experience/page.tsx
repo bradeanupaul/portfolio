@@ -18,6 +18,7 @@ import {
   Target,
   Users,
 } from "lucide-react";
+import Image from "next/image";
 import {
   experienceEntries,
   skillGroups,
@@ -469,55 +470,73 @@ export default function ExperiencePage() {
             trackClassName="max-lg:-mx-3 max-lg:px-3 lg:grid lg:grid-cols-2 lg:gap-5 lg:overflow-visible lg:snap-none lg:pb-0"
             slideClassName="h-full max-lg:w-[min(calc(100vw-2.5rem),340px)] lg:w-auto lg:min-w-0 lg:shrink lg:snap-none"
           >
-            {softwareProjects.map((project) => (
-              <article
-                key={project.id}
-                className="relative h-full overflow-hidden rounded-2xl glass-card border border-white/15 p-4 shadow-[0_16px_40px_rgba(4,10,18,0.28)] md:rounded-[22px] md:p-6"
-              >
-                <div
-                  className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(37,140,255,0.04),transparent_70%)] blur-2xl"
-                  aria-hidden
-                />
-                <div className="relative">
-                  <RevealItem
-                    as="p"
-                    variant="fadeLeft"
-                    delay={0.04}
-                    className="font-semibold text-[11px] tracking-[0.14em] text-[var(--accent-hover)] md:text-xs"
-                  >
-                    {project.role}
-                  </RevealItem>
-                  <RevealItem
-                    as="h3"
-                    delay={0.1}
-                    className="mt-2 text-xl font-semibold text-white md:text-2xl"
-                  >
-                    {project.name}
-                  </RevealItem>
-                  <RevealItem
-                    as="p"
-                    delay={0.16}
-                    className="mt-2.5 text-sm text-[var(--text-secondary)] md:mt-3 md:text-base"
-                  >
-                    {project.summary}
-                  </RevealItem>
-                  <div className="mt-4 flex flex-wrap gap-1.5 md:mt-5 md:gap-2">
-                    {project.stack.map((tech, i) => (
-                      <RevealItem
-                        key={tech}
-                        variant="pop"
-                        delay={0.2 + i * 0.04}
-                      >
-                        <TechBadge
-                          name={tech}
-                          className="border-white/15 bg-white/[0.04] backdrop-blur-md"
-                        />
-                      </RevealItem>
-                    ))}
+            {softwareProjects.map((project) => {
+              const image =
+                project.id === "invoice-extractor"
+                  ? "/images/software/invoice-soft.jpg"
+                  : "/images/software/finance-soft.jpg";
+              return (
+                <article
+                  key={project.id}
+                  className="relative flex min-h-[320px] h-full flex-col overflow-hidden rounded-2xl border border-white/15 md:min-h-[340px] md:rounded-[22px]"
+                >
+                  <Image
+                    src={image}
+                    alt=""
+                    fill
+                    className="object-cover object-[center_22%]"
+                    sizes="(max-width: 1024px) 90vw, 50vw"
+                    unoptimized
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.72) 45%, rgba(0,0,0,0.92) 100%)",
+                    }}
+                    aria-hidden
+                  />
+                  <div className="relative z-10 mt-auto flex flex-1 flex-col justify-end p-4 md:p-6">
+                    <RevealItem
+                      as="p"
+                      variant="fadeLeft"
+                      delay={0.04}
+                      className="font-semibold text-[11px] tracking-[0.14em] text-[var(--accent-hover)] md:text-xs"
+                    >
+                      {project.role}
+                    </RevealItem>
+                    <RevealItem
+                      as="h3"
+                      delay={0.1}
+                      className="mt-2 text-xl font-semibold text-white md:text-2xl"
+                    >
+                      {project.name}
+                    </RevealItem>
+                    <RevealItem
+                      as="p"
+                      delay={0.16}
+                      className="mt-2.5 text-sm text-white/75 md:mt-3 md:text-base"
+                    >
+                      {project.summary}
+                    </RevealItem>
+                    <div className="mt-4 flex flex-wrap gap-1.5 md:mt-5 md:gap-2">
+                      {project.stack.map((tech, i) => (
+                        <RevealItem
+                          key={tech}
+                          variant="pop"
+                          delay={0.2 + i * 0.04}
+                        >
+                          <TechBadge
+                            name={tech}
+                            className="border-white/15 bg-black/35 backdrop-blur-md"
+                          />
+                        </RevealItem>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </SnapCarousel>
         </div>
       </div>

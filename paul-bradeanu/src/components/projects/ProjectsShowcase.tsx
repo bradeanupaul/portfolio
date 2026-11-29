@@ -445,7 +445,7 @@ function ProductHighlights({ project }: { project: Project }) {
                 variant={mediaVariant}
                 className={cn(!imageLeft && "lg:order-2")}
               >
-                <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-white/15 bg-black/30 md:rounded-[20px]">
+                <div className="relative aspect-[16/10] min-h-[220px] overflow-hidden rounded-xl border border-white/15 bg-black/30 sm:min-h-[260px] md:rounded-[20px] lg:min-h-[320px]">
                   <Image
                     src={item.image}
                     alt={item.imageAlt}

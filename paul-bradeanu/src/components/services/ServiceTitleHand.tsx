@@ -54,9 +54,13 @@ export function ServiceTitleHand({
     <span ref={ref} className="inline">
       <span aria-hidden="true" className="inline">
         {before}{" "}
-        <span className="font-hand hand-inline relative inline-block text-[var(--accent-hover)]">
-          <span className="invisible">{handWord}</span>
-          <span className="absolute inset-0">{shown}</span>
+        <span className="font-hand hand-inline relative inline-block whitespace-nowrap align-baseline text-[var(--accent-hover)]">
+          <span className="invisible" aria-hidden>
+            {handWord}
+          </span>
+          <span className="absolute inset-0" aria-hidden>
+            {shown}
+          </span>
         </span>
       </span>
       <span className="sr-only">

@@ -59,8 +59,6 @@ export function CaseStudyView({
   const hero =
     project.screenshots.find((s) => s.kind === "hero") ?? project.screenshots[0];
   const mobile = project.screenshots.find((s) => s.kind === "mobile");
-  const details = project.screenshots.filter((s) => s.kind === "detail");
-
   return (
     <article className="relative overflow-x-visible overflow-y-visible pb-20 pt-8 md:pt-10">
       <div
@@ -77,13 +75,7 @@ export function CaseStudyView({
         {/* Hero */}
         <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
           <div>
-            <RevealItem delay={0.02} variant="fadeLeft">
-              <p className="eyebrow !normal-case tracking-[0.16em]">
-                {project.status === "demo-local" ? "Demo local" : "Live"}
-              </p>
-            </RevealItem>
-
-            <RevealItem as="h1" delay={0.08} className="font-display mt-5 text-balance text-[clamp(1.85rem,7vw,4rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-[var(--ink-on-dark)]">
+            <RevealItem as="h1" delay={0.08} className="font-display text-balance text-[clamp(1.85rem,7vw,4rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-[var(--ink-on-dark)]">
               {project.name}
             </RevealItem>
 
@@ -291,68 +283,6 @@ export function CaseStudyView({
         <CaseStudyHighlights slug={project.slug} projectName={project.name} />
       </div>
 
-      {/* Gallery */}
-      {details.length ? (
-        <section className="relative mt-14 md:mt-16 lg:mt-20">
-          <div className="container-shell">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <RevealItem as="p" className="eyebrow" delay={0.02}>
-                  Galerie
-                </RevealItem>
-                <RevealItem
-                  as="h2"
-                  delay={0.08}
-                  className="mt-3 text-[clamp(1.7rem,3vw,2.5rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
-                >
-                  Detalii vizuale
-                </RevealItem>
-              </div>
-              <RevealItem
-                as="p"
-                delay={0.12}
-                className="max-w-sm text-sm text-[var(--muted-on-dark)]"
-              >
-                Capturi reale din interfață — pagini și fluxuri din produs.
-              </RevealItem>
-            </div>
-          </div>
-          <div className="container-shell mt-8 md:mt-10">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-              {details.map((shot, index) => (
-                <RevealItem
-                  key={shot.src}
-                  delay={0.08 + index * 0.06}
-                  variant="scaleIn"
-                  className={`group relative overflow-hidden rounded-[18px] border border-white/12 bg-black/40 shadow-[0_20px_50px_rgba(0,0,0,0.35)] ${
-                    details.length >= 3 && index === 0
-                      ? "sm:col-span-2 lg:col-span-2"
-                      : ""
-                  }`}
-                >
-                  <div
-                    className={`relative ${
-                      details.length >= 3 && index === 0
-                        ? "aspect-[16/9]"
-                        : "aspect-[4/3]"
-                    }`}
-                  >
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      fill
-                      className="object-cover object-top transition duration-700 group-hover:scale-[1.03]"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      unoptimized
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(0,0,0,0.45)_100%)] opacity-80" />
-                  </div>
-                </RevealItem>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       {/* Challenges */}
       <section className="relative mt-14 border-y border-white/6 bg-[radial-gradient(700px_280px_at_50%_0%,rgba(37,140,255,0.08),transparent_65%)] section-y-md md:mt-16 lg:mt-20">
@@ -498,12 +428,24 @@ export function CaseStudyView({
 
       {/* CTA */}
       <div className="container-shell relative mt-14 md:mt-16 lg:mt-20">
-        <div className="glass-card relative overflow-hidden rounded-[22px] border border-white/15 px-6 py-8 md:px-10 md:py-10">
+        <div className="relative overflow-hidden rounded-[22px] border border-white/15 px-6 py-10 md:px-10 md:py-12">
+          <Image
+            src="/images/cta/build-soft.jpg"
+            alt=""
+            fill
+            className="object-cover object-center"
+            sizes="1100px"
+            unoptimized
+          />
           <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(720px_280px_at_0%_50%,rgba(37,140,255,0.08),transparent_55%)]"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.82) 42%, rgba(0,0,0,0.35) 72%, rgba(0,0,0,0.2) 100%)",
+            }}
             aria-hidden
           />
-          <div className="relative flex flex-wrap items-end justify-between gap-6">
+          <div className="relative z-10 flex flex-wrap items-end justify-between gap-6">
             <div>
               <RevealItem
                 as="p"

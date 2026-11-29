@@ -46,13 +46,13 @@ export function CaseStudyDeviceHero({
         {mobile ? (
           <div
             className={cn(
-              "pointer-events-none absolute z-30 w-[52%] max-w-[180px] sm:w-[58%] sm:max-w-[260px] lg:w-[48%] lg:max-w-[250px]",
-              "bottom-[14%] right-[4%] sm:bottom-[16%] sm:right-[8%] lg:bottom-[18%] lg:right-[2%]",
+              "pointer-events-none absolute z-30 w-[62%] max-w-[220px] sm:w-[68%] sm:max-w-[320px] lg:w-[58%] lg:max-w-[310px]",
+              "bottom-[10%] right-[2%] sm:bottom-[12%] sm:right-[5%] lg:bottom-[14%] lg:right-0",
             )}
           >
             <PhoneFrame
               image={mobile}
-              sizes="(max-width: 1024px) 260px, 250px"
+              sizes="(max-width: 1024px) 320px, 310px"
               active={active}
               appearDelay={0.14}
               appearFrom="up"

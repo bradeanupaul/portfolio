@@ -60,13 +60,13 @@ export function SoftwareProjects() {
             return (
               <article
                 key={project.id}
-                className="group relative min-h-[380px] overflow-hidden rounded-[22px] border border-white/15 md:min-h-[340px] md:rounded-[28px]"
+                className="group relative min-h-[440px] overflow-hidden rounded-[22px] border border-white/15 md:min-h-[420px] md:rounded-[28px]"
               >
                 <Image
                   src={image}
                   alt=""
                   fill
-                  className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
+                  className="object-cover object-[center_20%] transition duration-700 group-hover:scale-[1.03]"
                   sizes="(max-width: 1024px) 90vw, 1100px"
                   unoptimized
                 />
@@ -84,7 +84,7 @@ export function SoftwareProjects() {
                   aria-hidden
                 />
                 <Stagger
-                  className={`relative z-10 flex min-h-[380px] flex-col justify-end p-5 sm:p-6 md:min-h-[340px] md:p-8 lg:justify-center ${
+                  className={`relative z-10 flex min-h-[440px] flex-col justify-end p-5 sm:p-6 md:min-h-[420px] md:p-8 lg:justify-center ${
                     textOnRight ? "lg:ml-auto lg:items-end lg:text-right" : "lg:mr-auto"
                   } lg:w-[min(100%,58%)]`}
                   stagger={0.05}

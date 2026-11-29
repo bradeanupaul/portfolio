@@ -615,16 +615,19 @@ export function getRelatedProjects(slug: string) {
 }
 
 /** Still image for cards / OG — never use preview *.mp4 with next/image. */
-const relatedCoverBySlug: Record<string, string> = {
-  "elan-skin": "/projects/elan-skin/showcase-shop.png",
-  "bella-notte": "/projects/bella-notte/showcase-menu.png",
-  veltra: "/projects/veltra/showcase-rooms.png",
-  "vanta-ink": "/projects/vanta-ink/showcase-portfolio.png",
-  "aurelia-estates": "/projects/aurelia-estates/showcase-catalog.png",
+const portfolioCoverBySlug: Record<string, string> = {
+  "elan-skin": "/projects/elan-skin/hero.jpg",
+  "bella-notte": "/projects/bella-notte/hero.png",
+  veltra: "/projects/veltra/hero.jpg",
+  "vanta-ink": "/projects/vanta-ink/hero.webp",
+  "aurelia-estates": "/projects/aurelia-estates/hero.jpg",
 };
 
 export function projectCoverSrc(project: Project) {
-  return relatedCoverBySlug[project.slug] ?? `/projects/${project.slug}/screen-desktop.png`;
+  return (
+    portfolioCoverBySlug[project.slug] ??
+    `/projects/${project.slug}/screen-desktop.png`
+  );
 }
 
 export function projectCoverAlt(project: Project) {

@@ -72,13 +72,13 @@ export default function ServicesPage() {
 
         <article
           id="custom"
-          className="group relative mt-8 min-h-[320px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 md:mt-10 md:min-h-[300px] md:rounded-[28px]"
+          className="group relative mt-8 min-h-[420px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 md:mt-10 md:min-h-[400px] md:rounded-[28px]"
         >
           <Image
             src="/images/services/custom-soft.jpg"
             alt=""
             fill
-            className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
+            className="object-cover object-[center_28%] transition duration-700 group-hover:scale-[1.03]"
             sizes="(max-width: 1024px) 100vw, 1100px"
             unoptimized
           />
@@ -98,7 +98,7 @@ export default function ServicesPage() {
             }}
             aria-hidden
           />
-          <div className="relative z-10 flex min-h-[320px] flex-col justify-end p-5 sm:p-6 md:min-h-[300px] md:p-8 lg:w-[min(100%,58%)] lg:justify-center">
+          <div className="relative z-10 flex min-h-[420px] flex-col justify-end p-5 sm:p-6 md:min-h-[400px] md:p-8 lg:w-[min(100%,58%)] lg:justify-center">
             <RevealItem as="p" variant="fadeLeft" delay={0.04} className="eyebrow text-white/70">
               Proiect custom
             </RevealItem>
@@ -173,16 +173,16 @@ export default function ServicesPage() {
             trackClassName="max-lg:-mx-3 max-lg:px-3 lg:grid lg:grid-cols-2 lg:gap-5 lg:overflow-visible lg:snap-none lg:pb-0 xl:grid-cols-4"
             slideClassName="h-full max-lg:w-[min(calc(100vw-2.5rem),300px)] lg:w-auto lg:min-w-0 lg:shrink lg:snap-none"
           >
-            {serviceWorkflow.map((step, index) => (
+            {serviceWorkflow.map((step) => (
               <article
                 key={step.step}
-                className="group relative flex min-h-[280px] h-full flex-col overflow-hidden rounded-[20px] border border-white/12"
+                className="group relative flex min-h-[360px] h-full flex-col overflow-hidden rounded-[20px] border border-white/12 md:min-h-[400px]"
               >
                 <Image
                   src={step.image}
                   alt=""
                   fill
-                  className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                  className="object-cover object-[center_25%] transition duration-700 group-hover:scale-[1.04]"
                   sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
                   unoptimized
                 />
@@ -190,14 +190,14 @@ export default function ServicesPage() {
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 28%, rgba(0,0,0,0.9) 68%, rgba(0,0,0,0.92) 100%)",
+                      "linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,0.9) 78%, rgba(0,0,0,0.94) 100%)",
                   }}
                   aria-hidden
                 />
-                <span className="absolute left-4 top-4 z-10 font-semibold text-xs tracking-[0.14em] text-[var(--accent-hover)]">
-                  {step.step}
-                </span>
-                <div className="relative z-10 mt-auto flex flex-1 flex-col justify-end p-4 sm:p-5">
+                <div className="relative z-10 mt-auto flex flex-1 flex-col justify-end p-5 sm:p-6">
+                  <span className="mb-2 font-semibold text-xs tracking-[0.14em] text-[var(--accent-hover)]">
+                    {step.step}
+                  </span>
                   <RevealItem
                     delay={0.06}
                     className="flex items-start justify-between gap-3"
@@ -216,14 +216,6 @@ export default function ServicesPage() {
                     className="mt-2 text-sm leading-relaxed text-white/75"
                   >
                     {step.text}
-                  </RevealItem>
-                  <RevealItem
-                    delay={0.18}
-                    className="mt-auto pt-4 font-semibold text-[10px] tracking-[0.16em] text-[var(--accent)]/70"
-                  >
-                    {index < serviceWorkflow.length - 1
-                      ? "URMĂTORUL PAS →"
-                      : "GATA DE LANSARE"}
                   </RevealItem>
                 </div>
               </article>

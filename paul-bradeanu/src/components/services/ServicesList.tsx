@@ -54,13 +54,13 @@ export function ServicesList() {
           <article
             key={service.id}
             id={service.id}
-            className="group relative min-h-[420px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 md:min-h-[380px] md:rounded-[28px] lg:min-h-[360px]"
+            className="group relative min-h-[520px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 md:min-h-[500px] md:rounded-[28px] lg:min-h-[480px]"
           >
             <Image
               src={service.image}
               alt=""
               fill
-              className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
+              className="object-cover object-[center_28%] transition duration-700 group-hover:scale-[1.03]"
               sizes="(max-width: 1024px) 92vw, 1100px"
               unoptimized
             />
@@ -76,7 +76,7 @@ export function ServicesList() {
             />
 
             <div
-              className={`relative z-10 flex h-full min-h-[420px] flex-col justify-end p-5 sm:p-6 md:min-h-[380px] md:p-8 lg:min-h-[360px] lg:justify-center ${
+              className={`relative z-10 flex h-full min-h-[520px] flex-col justify-end p-5 sm:p-6 md:min-h-[500px] md:p-8 lg:min-h-[480px] lg:justify-center ${
                 textOnRight ? "lg:ml-auto lg:items-end lg:text-right" : "lg:mr-auto"
               } lg:w-[min(100%,58%)]`}
             >

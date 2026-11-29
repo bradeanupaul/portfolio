@@ -25,7 +25,7 @@ export default function ContactPage() {
         </div>
 
         <Reveal delay={0.06}>
-          <div id="form" className="relative h-full scroll-mt-24 overflow-hidden rounded-2xl glass-card border border-white/15 p-3.5 shadow-[0_18px_44px_rgba(4,10,18,0.3)] sm:p-4 md:rounded-[22px] md:p-5">
+          <div id="form" className="relative h-full scroll-mt-24 overflow-visible rounded-2xl glass-card border border-white/15 p-3.5 shadow-[0_18px_44px_rgba(4,10,18,0.3)] sm:p-4 md:rounded-[22px] md:p-5">
             <div
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,140,255,0.55),transparent)]"
               aria-hidden
