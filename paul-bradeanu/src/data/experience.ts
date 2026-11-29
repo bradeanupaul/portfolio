@@ -133,7 +133,7 @@ export const skillGroups = [
       "Construiesc interfețe pe care le poți folosi imediat: fluxuri în mai mulți pași, editori, stare clară și atenție la tipografie pe mobil.",
     detail:
       "În proiecte reale am livrat cataloguri, rezervări, panouri admin și experiențe cu motion controlat, fără să sacrific accesibilitatea.",
-    image: "/images/toolkit/frontend-soft.jpg",
+    image: "/images/toolkit/frontend-soft-v3.jpg",
   },
   {
     id: "backend",
@@ -151,7 +151,7 @@ export const skillGroups = [
       "Servicii API tipizate, autentificare, autorizare și izolare pe tenant. Backendul rămâne predictibil când produsul crește.",
     detail:
       "Lucrez cu NestJS și Spring Boot pentru servicii REST, plus Python când e nevoie de calcul sau fluxuri de date.",
-    image: "/images/toolkit/backend-soft.jpg",
+    image: "/images/toolkit/backend-soft-v3.jpg",
   },
   {
     id: "data",
@@ -170,7 +170,7 @@ export const skillGroups = [
       "Modelare date, izolare pe tenant, deploy pe VPS și fluxuri de livrare pentru aplicații web complete.",
     detail:
       "De la schema Prisma și PostgreSQL până la Docker, PM2 și Vercel, țin mediul de producție simplu de operat.",
-    image: "/images/toolkit/data-soft.jpg",
+    image: "/images/toolkit/data-soft-v3.jpg",
   },
   {
     id: "ai",
@@ -187,6 +187,6 @@ export const skillGroups = [
       "Integrări LLM pentru planuri sau documente, procesare asincronă și fluxuri cu review uman. Nu demonstrații goale.",
     detail:
       "Gemini și OpenAI apar unde extrag date sau accelerează un pas. Stripe și automatizările închid fluxul de business.",
-    image: "/images/toolkit/ai-soft.jpg",
+    image: "/images/toolkit/ai-soft-v3.jpg",
   },
 ] as const;

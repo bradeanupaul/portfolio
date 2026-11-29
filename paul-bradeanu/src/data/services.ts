@@ -28,7 +28,7 @@ export const services = [
         icon: "search",
       },
     ],
-    image: "/images/services/presentation-soft.jpg",
+    image: "/images/services/presentation-soft-v3.jpg",
     accent: "#258cff",
   },
   {
@@ -60,7 +60,7 @@ export const services = [
         icon: "boxes",
       },
     ],
-    image: "/images/services/platforms-soft.jpg",
+    image: "/images/services/platforms-soft-v3.jpg",
     accent: "#55b6ff",
   },
   {
@@ -92,7 +92,7 @@ export const services = [
         icon: "sparkles",
       },
     ],
-    image: "/images/services/ecommerce-soft.jpg",
+    image: "/images/services/ecommerce-soft-v3.jpg",
     accent: "#3ea0ff",
   },
   {
@@ -124,7 +124,7 @@ export const services = [
         icon: "shield",
       },
     ],
-    image: "/images/services/motion-soft.jpg",
+    image: "/images/services/motion-soft-v3.jpg",
     accent: "#7eb8ff",
   },
   {
@@ -156,7 +156,7 @@ export const services = [
         icon: "boxes",
       },
     ],
-    image: "/images/services/integrations-soft.jpg",
+    image: "/images/services/integrations-soft-v3.jpg",
     accent: "#258cff",
   },
   {
@@ -188,7 +188,7 @@ export const services = [
         icon: "layout",
       },
     ],
-    image: "/images/services/optimization-soft.jpg",
+    image: "/images/services/optimization-soft-v3.jpg",
     accent: "#55b6ff",
   },
 ] as const;
@@ -198,24 +198,24 @@ export const serviceWorkflow = [
     step: "01",
     title: "Discovery",
     text: "Înțelegem obiectivul, audiența, constrângerile și ce trebuie să fie gata în prima versiune.",
-    image: "/images/process/discovery-soft.jpg",
+    image: "/images/process/discovery-soft-v3.jpg",
   },
   {
     step: "02",
     title: "Scope",
     text: "Definim rutele, fluxurile și livrabilele. Separăm esențialul de nice-to-have.",
-    image: "/images/process/design-soft.jpg",
+    image: "/images/process/design-soft-v3.jpg",
   },
   {
     step: "03",
     title: "Design & implementare",
     text: "Construim interfața și logica împreună, cu feedback scurt și iterații vizibile.",
-    image: "/images/process/engineering-soft.jpg",
+    image: "/images/process/engineering-soft-v3.jpg",
   },
   {
     step: "04",
     title: "QA & lansare",
     text: "Verificăm responsive, formulare, accesibilitate și pregătim deploy-ul.",
-    image: "/images/process/qa-soft.jpg",
+    image: "/images/process/qa-soft-v3.jpg",
   },
 ] as const;

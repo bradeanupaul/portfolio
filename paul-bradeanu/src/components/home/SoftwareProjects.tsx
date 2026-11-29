@@ -49,8 +49,8 @@ export function SoftwareProjects() {
           {softwareProjects.map((project, index) => {
             const image =
               project.id === "invoice-extractor"
-                ? "/images/software/invoice-soft.jpg"
-                : "/images/software/finance-soft.jpg";
+                ? "/images/software/invoice-soft-v3.jpg"
+                : "/images/software/finance-soft-v3.jpg";
             const features = featureSets[project.id] ?? [];
             const textOnRight = index % 2 === 1;
             const gradient = textOnRight

@@ -473,8 +473,8 @@ export default function ExperiencePage() {
             {softwareProjects.map((project) => {
               const image =
                 project.id === "invoice-extractor"
-                  ? "/images/software/invoice-soft.jpg"
-                  : "/images/software/finance-soft.jpg";
+                  ? "/images/software/invoice-soft-v3.jpg"
+                  : "/images/software/finance-soft-v3.jpg";
               return (
                 <article
                   key={project.id}
