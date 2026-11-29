@@ -198,12 +198,12 @@ export function Toolkit() {
                 </div>
 
                 <div className="relative min-h-[200px] md:min-h-full">
-                  <div className="absolute inset-y-0 right-0 w-[70%]">
+                  <div className="absolute inset-y-[10%] right-[4%] w-[58%]">
                     <Image
                       src={current.image}
                       alt=""
                       fill
-                      className="object-cover object-[center_30%]"
+                      className="object-contain object-center"
                       sizes="30vw"
                       unoptimized
                     />

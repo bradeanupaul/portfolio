@@ -57,16 +57,16 @@ export function ServicesList() {
             className="group relative min-h-[520px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-black md:min-h-[500px] md:rounded-[28px] lg:min-h-[480px]"
           >
             <div
-              className={`pointer-events-none absolute inset-y-0 w-[70%] ${
-                textOnRight ? "left-0" : "right-0"
+              className={`pointer-events-none absolute inset-y-[8%] w-[62%] ${
+                textOnRight ? "left-[4%]" : "right-[4%]"
               }`}
             >
               <Image
                 src={service.image}
                 alt=""
                 fill
-                className="object-cover object-[center_30%] transition duration-700 group-hover:scale-[1.03]"
-                sizes="(max-width: 1024px) 92vw, 70vw"
+                className="object-contain object-center transition duration-700 group-hover:scale-[1.02]"
+                sizes="(max-width: 1024px) 92vw, 55vw"
                 unoptimized
               />
             </div>

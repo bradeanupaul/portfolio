@@ -74,13 +74,13 @@ export default function ServicesPage() {
           id="custom"
           className="group relative mt-8 min-h-[420px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-black md:mt-10 md:min-h-[400px] md:rounded-[28px]"
         >
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-[70%]">
+          <div className="pointer-events-none absolute inset-y-[8%] right-[4%] w-[62%]">
             <Image
               src="/images/services/custom-soft.jpg"
               alt=""
               fill
-              className="object-cover object-[center_30%] transition duration-700 group-hover:scale-[1.03]"
-              sizes="(max-width: 1024px) 100vw, 70vw"
+              className="object-contain object-center transition duration-700 group-hover:scale-[1.02]"
+              sizes="(max-width: 1024px) 100vw, 55vw"
               unoptimized
             />
           </div>
@@ -178,28 +178,33 @@ export default function ServicesPage() {
             {serviceWorkflow.map((step) => (
               <article
                 key={step.step}
-                className="group relative flex min-h-[360px] h-full flex-col overflow-hidden rounded-[20px] border border-white/12 md:min-h-[400px]"
+                className="group relative flex min-h-[360px] h-full flex-col overflow-visible rounded-[20px] border border-white/12 md:min-h-[400px]"
               >
-                <Image
-                  src={step.image}
-                  alt=""
-                  fill
-                  className="object-cover object-[center_25%] transition duration-700 group-hover:scale-[1.04]"
-                  sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
-                  unoptimized
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,0.9) 78%, rgba(0,0,0,0.94) 100%)",
-                  }}
+                <div className="absolute inset-0 overflow-hidden rounded-[20px] bg-black">
+                  <Image
+                    src={step.image}
+                    alt=""
+                    fill
+                    className="object-contain object-[center_40%] p-6 transition duration-700 group-hover:scale-[1.02] sm:p-8"
+                    sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
+                    unoptimized
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.45) 42%, rgba(0,0,0,0.92) 78%, #000 100%)",
+                    }}
+                    aria-hidden
+                  />
+                </div>
+                <span
+                  className="pointer-events-none absolute -top-4 right-2 z-20 font-display text-[clamp(4rem,10vw,5.5rem)] font-semibold leading-none tracking-[-0.07em] text-white/[0.13]"
                   aria-hidden
-                />
-                <div className="relative z-10 mt-auto flex flex-1 flex-col justify-end p-5 sm:p-6">
-                  <span className="mb-2 font-semibold text-xs tracking-[0.14em] text-[var(--accent-hover)]">
-                    {step.step}
-                  </span>
+                >
+                  {step.step}
+                </span>
+                <div className="relative z-10 mt-auto flex flex-1 flex-col justify-end p-5 pt-16 sm:p-6 sm:pt-20">
                   <RevealItem
                     delay={0.06}
                     className="flex items-start justify-between gap-3"

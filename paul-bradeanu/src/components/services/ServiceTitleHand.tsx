@@ -51,15 +51,18 @@ export function ServiceTitleHand({
   }, [handWord, delay, reduceMotion, active]);
 
   return (
-    <span ref={ref} className="relative inline">
-      {/* Full final title reserved — wrapping never changes while letters appear */}
-      <span className="invisible whitespace-normal" aria-hidden>
+    <span
+      ref={ref}
+      className="inline-grid max-w-full grid-cols-1 grid-rows-1 align-top"
+    >
+      {/* Final title locks the grid cell size — typing cannot reflow the line */}
+      <span className="invisible col-start-1 row-start-1 whitespace-normal" aria-hidden>
         {before}{" "}
         <span className="font-hand hand-inline text-[var(--accent-hover)]">
           {handWord}
         </span>
       </span>
-      <span className="absolute inset-0 whitespace-normal" aria-hidden>
+      <span className="col-start-1 row-start-1 whitespace-normal" aria-hidden>
         {before}{" "}
         <span className="font-hand hand-inline text-[var(--accent-hover)]">
           {shown}
