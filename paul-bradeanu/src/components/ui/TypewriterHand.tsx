@@ -15,6 +15,7 @@ type TypewriterHandProps = {
 /**
  * Handwritten typewriter that reserves full text space (no layout jump)
  * and never shows a caret/cursor.
+ * Pass intentional `\n` breaks for words that should start on the next line.
  */
 export function TypewriterHand({
   text,
@@ -56,7 +57,7 @@ export function TypewriterHand({
         className,
       )}
     >
-      {/* Invisible full string locks width + height while typing */}
+      {/* Invisible full string locks width + height + line breaks while typing */}
       <span className="invisible whitespace-pre-wrap" aria-hidden>
         {text}
       </span>

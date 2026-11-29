@@ -84,14 +84,14 @@ export default function AboutPage() {
       <div className="container-shell relative">
         <div
           id="profile"
-          className="scroll-mt-24 lg:grid lg:grid-cols-[240px_1fr] lg:items-end lg:gap-12"
+          className="scroll-mt-24 lg:grid lg:grid-cols-[240px_1fr] lg:items-start lg:gap-12"
         >
           <div className="flex items-start gap-4 sm:gap-5 lg:contents">
             <Reveal
               variant="scaleIn"
-              className="relative w-[128px] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:w-[160px] lg:mx-0 lg:w-full lg:max-w-none lg:rounded-2xl"
+              className="relative w-[128px] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:w-[160px] lg:mx-0 lg:h-full lg:min-h-[420px] lg:w-full lg:max-w-none lg:rounded-2xl"
             >
-              <div className="relative aspect-[4/5] w-full">
+              <div className="relative aspect-[4/5] w-full lg:absolute lg:inset-0 lg:aspect-auto">
                 <Image
                   src="/images/paul/portrait.jpg"
                   alt="Portret Paul Brădeanu"
@@ -124,7 +124,7 @@ export default function AboutPage() {
           </div>
 
           <Stagger
-            className="mt-4 flex flex-col justify-end lg:mt-0"
+            className="mt-4 flex flex-col justify-start lg:mt-0"
             stagger={0.055}
             delay={0.04}
             wrap={false}

@@ -7,7 +7,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { services } from "@/data/services";
-import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { BoldKeywords } from "@/components/ui/BoldKeywords";
@@ -113,7 +113,7 @@ export function ServicesTeaser() {
         <SnapCarousel
           className="mt-8 md:mt-10"
           ariaLabel="Servicii"
-          trackClassName="max-lg:-mx-3 max-lg:px-3 lg:grid lg:grid-cols-2 lg:gap-5 lg:overflow-visible lg:snap-none lg:pb-0 xl:grid-cols-4"
+          trackClassName="max-lg:-mx-3 max-lg:px-3 lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-5 lg:overflow-visible lg:snap-none lg:pb-0 xl:grid-cols-4"
           slideClassName="h-full max-lg:w-[min(calc(100vw-2.5rem),340px)] lg:w-auto lg:min-w-0 lg:shrink lg:snap-none"
         >
           {highlights.map((service, index) => {
@@ -126,66 +126,50 @@ export function ServicesTeaser() {
             return (
               <article
                 key={service.id}
-                className="group relative flex min-h-[520px] h-full flex-col overflow-hidden rounded-[22px] border border-white/15 shadow-[0_18px_50px_rgba(4,10,18,0.32)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:min-h-[560px] md:rounded-[24px]"
+                className="group relative flex h-full min-h-[540px] flex-col overflow-hidden rounded-[22px] border border-white/15 bg-black shadow-[0_18px_50px_rgba(4,10,18,0.32)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:min-h-[580px] md:rounded-[24px]"
               >
-                <Image
-                  src={service.image}
-                  alt=""
-                  fill
-                  className="object-cover object-[center_22%] transition duration-700 group-hover:scale-[1.04]"
-                  sizes="(max-width: 1024px) 88vw, 25vw"
-                  unoptimized
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 40%, rgba(0,0,0,0.88) 72%, rgba(0,0,0,0.94) 100%)",
-                  }}
-                  aria-hidden
-                />
-                <div className="absolute left-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[linear-gradient(145deg,#1476ef_0%,#258cff_55%,#3ea0ff_100%)] text-white shadow-[0_10px_24px_rgba(37,140,255,0.35)]">
-                  <Icon className="h-5 w-5" strokeWidth={2.1} aria-hidden />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-[70%]">
+                  <Image
+                    src={service.image}
+                    alt=""
+                    fill
+                    className="object-cover object-[center_30%] opacity-90 transition duration-700 group-hover:scale-[1.03]"
+                    sizes="(max-width: 1024px) 88vw, 25vw"
+                    unoptimized
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 48%, rgba(0,0,0,0.92) 78%, #000 100%)",
+                    }}
+                    aria-hidden
+                  />
                 </div>
-                <Stagger
-                  className="relative z-10 mt-auto flex flex-1 flex-col justify-end p-5 md:p-6"
-                  stagger={0.05}
-                  delay={0.04}
-                  wrap={false}
-                >
-                  <RevealItem
-                    as="h3"
-                    className="text-lg font-semibold text-white md:text-xl"
-                  >
+                <div className="absolute inset-x-0 bottom-0 h-[30%] bg-black" aria-hidden />
+
+                <div className="relative z-10 flex h-full flex-1 flex-col p-5 md:p-6">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[linear-gradient(145deg,#1476ef_0%,#258cff_55%,#3ea0ff_100%)] text-white shadow-[0_10px_24px_rgba(37,140,255,0.35)]">
+                    <Icon className="h-6 w-6" strokeWidth={2.1} aria-hidden />
+                  </div>
+                  <h3 className="mt-4 min-h-[3.5rem] text-lg font-semibold leading-snug text-white md:text-xl">
                     {title}
-                  </RevealItem>
+                  </h3>
                   {isCustom ? (
-                    <RevealItem
-                      as="p"
-                      variant="fadeLeft"
-                      className="mt-1 font-hand hand-accent text-[var(--accent-hover)]"
-                    >
+                    <p className="mt-1 font-hand hand-accent text-[var(--accent-hover)]">
                       Hai să discutăm
-                    </RevealItem>
+                    </p>
                   ) : null}
-                  <RevealItem
-                    as="p"
-                    className="mt-2.5 text-sm text-white/75 md:mt-3"
-                  >
-                    <BoldKeywords
-                      tone="dark"
-                      text={service.summary}
-                      keywords={serviceKeywords}
-                    />
-                  </RevealItem>
-                  <RevealItem className="mt-4 md:mt-5">
-                    <Stagger
-                      as="ul"
-                      className="space-y-2.5 text-sm text-white/70 md:space-y-3"
-                      stagger={0.045}
-                      delay={0}
-                      itemVariant="fadeLeft"
-                    >
+
+                  <div className="mt-auto pt-8">
+                    <p className="min-h-[4.25rem] text-sm text-white/75">
+                      <BoldKeywords
+                        tone="dark"
+                        text={service.summary}
+                        keywords={serviceKeywords}
+                      />
+                    </p>
+                    <ul className="mt-4 min-h-[7.5rem] space-y-2.5 text-sm text-white/70">
                       {service.deliverables.slice(0, 3).map((item) => {
                         const Bullet = iconMap[item.icon] ?? Sparkles;
                         return (
@@ -205,19 +189,19 @@ export function ServicesTeaser() {
                           </li>
                         );
                       })}
-                    </Stagger>
-                  </RevealItem>
-                  <RevealItem className="mt-auto pt-4 md:pt-6">
-                    <ButtonLink
-                      href="/contact?intent=project"
-                      icon={MessageCircle}
-                      showArrow
-                      className="w-full justify-center sm:w-auto"
-                    >
-                      {isCustom ? "Hai să discutăm" : "Discută proiectul"}
-                    </ButtonLink>
-                  </RevealItem>
-                </Stagger>
+                    </ul>
+                    <div className="mt-5">
+                      <ButtonLink
+                        href="/contact?intent=project"
+                        icon={MessageCircle}
+                        showArrow
+                        className="w-full justify-center sm:w-auto"
+                      >
+                        {isCustom ? "Hai să discutăm" : "Discută proiectul"}
+                      </ButtonLink>
+                    </div>
+                  </div>
+                </div>
               </article>
             );
           })}

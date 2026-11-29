@@ -45,25 +45,31 @@ export function ServicesList() {
       {services.map((service, index) => {
         const textOnRight = index % 2 === 1;
         const gradient = textOnRight
-          ? "linear-gradient(270deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.9) 42%, rgba(0,0,0,0) 72%)"
-          : "linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.9) 42%, rgba(0,0,0,0) 72%)";
+          ? "linear-gradient(270deg, #000 0%, #000 38%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0) 78%)"
+          : "linear-gradient(90deg, #000 0%, #000 38%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0) 78%)";
         const mobileGradient =
-          "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.9) 48%, rgba(0,0,0,0.92) 100%)";
+          "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.75) 42%, #000 72%, #000 100%)";
 
         return (
           <article
             key={service.id}
             id={service.id}
-            className="group relative min-h-[520px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 md:min-h-[500px] md:rounded-[28px] lg:min-h-[480px]"
+            className="group relative min-h-[520px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-black md:min-h-[500px] md:rounded-[28px] lg:min-h-[480px]"
           >
-            <Image
-              src={service.image}
-              alt=""
-              fill
-              className="object-cover object-[center_28%] transition duration-700 group-hover:scale-[1.03]"
-              sizes="(max-width: 1024px) 92vw, 1100px"
-              unoptimized
-            />
+            <div
+              className={`pointer-events-none absolute inset-y-0 w-[70%] ${
+                textOnRight ? "left-0" : "right-0"
+              }`}
+            >
+              <Image
+                src={service.image}
+                alt=""
+                fill
+                className="object-cover object-[center_30%] transition duration-700 group-hover:scale-[1.03]"
+                sizes="(max-width: 1024px) 92vw, 70vw"
+                unoptimized
+              />
+            </div>
             <div
               className="absolute inset-0 lg:hidden"
               style={{ background: mobileGradient }}
@@ -78,7 +84,7 @@ export function ServicesList() {
             <div
               className={`relative z-10 flex h-full min-h-[520px] flex-col justify-end p-5 sm:p-6 md:min-h-[500px] md:p-8 lg:min-h-[480px] lg:justify-center ${
                 textOnRight ? "lg:ml-auto lg:items-end lg:text-right" : "lg:mr-auto"
-              } lg:w-[min(100%,58%)]`}
+              } lg:w-[min(100%,48%)]`}
             >
               <span
                 className="mb-3 font-semibold text-[11px] tracking-[0.18em]"

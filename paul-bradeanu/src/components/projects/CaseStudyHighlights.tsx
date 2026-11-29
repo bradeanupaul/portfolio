@@ -46,7 +46,6 @@ export function CaseStudyHighlights({
         {highlights.map((item, index) => {
           const imageLeft = index % 2 === 0;
           const textVariant = imageLeft ? "fadeLeft" : "fadeRight";
-          const mediaVariant = imageLeft ? "fadeRight" : "fadeLeft";
 
           return (
             <div
@@ -55,8 +54,8 @@ export function CaseStudyHighlights({
             >
               <RevealItem
                 delay={0.04}
-                variant={mediaVariant}
-                className={cn("relative overflow-x-clip", !imageLeft && "lg:order-2")}
+                variant="scaleIn"
+                className={cn("relative", !imageLeft && "lg:order-2")}
               >
                 <div
                   className="pointer-events-none absolute -inset-2 opacity-50 blur-2xl sm:-inset-8 sm:blur-3xl"
@@ -66,12 +65,12 @@ export function CaseStudyHighlights({
                   }}
                   aria-hidden
                 />
-                <div className="relative aspect-[16/10] min-h-[220px] overflow-hidden rounded-[16px] border border-white/15 bg-black/30 sm:min-h-[260px] lg:min-h-[320px]">
+                <div className="relative aspect-[16/10] min-h-[240px] overflow-hidden rounded-[16px] border border-white/15 bg-black sm:min-h-[280px] lg:min-h-[340px]">
                   <Image
                     src={item.image}
                     alt={item.imageAlt}
                     fill
-                    className="object-cover object-top"
+                    className="object-contain object-center p-1 sm:p-1.5"
                     sizes="(max-width: 1024px) 100vw, 56vw"
                     unoptimized
                   />
@@ -105,6 +104,7 @@ export function CaseStudyHighlights({
                       as="li"
                       delay={0.24 + pi * 0.06}
                       variant={textVariant}
+                      className="min-h-[3.25rem]"
                     >
                       <p className="text-sm font-semibold text-[var(--ink-on-dark)] md:text-[15px]">
                         <BoldKeywords

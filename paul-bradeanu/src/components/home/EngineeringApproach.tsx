@@ -54,7 +54,7 @@ export function EngineeringApproach() {
         <SnapCarousel
           className="mt-8 md:mt-10"
           ariaLabel="Etape de lucru"
-          trackClassName="max-lg:-mx-3 max-lg:px-3 lg:grid lg:grid-cols-2 lg:gap-5 lg:overflow-visible lg:snap-none lg:pb-0 xl:grid-cols-4"
+          trackClassName="max-lg:-mx-3 max-lg:px-3 lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-5 lg:overflow-visible lg:snap-none lg:pb-0 xl:grid-cols-4"
           slideClassName="h-full max-lg:w-[min(calc(100vw-2.5rem),300px)] lg:w-auto lg:min-w-0 lg:shrink lg:snap-none"
         >
           {phases.map((phase) => {
@@ -62,57 +62,66 @@ export function EngineeringApproach() {
             return (
               <article
                 key={phase.step}
-                className="group relative flex min-h-[380px] h-full flex-col overflow-hidden rounded-[22px] border border-white/15 shadow-[0_18px_44px_rgba(4,10,18,0.3)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:min-h-[420px] md:rounded-[24px]"
+                className="group relative flex h-full min-h-[400px] flex-col overflow-visible rounded-[22px] border border-white/15 shadow-[0_18px_44px_rgba(4,10,18,0.3)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:min-h-[440px] md:rounded-[24px]"
               >
-                <Image
-                  src={phase.image}
-                  alt=""
-                  fill
-                  className="object-cover object-[center_25%] transition duration-700 group-hover:scale-[1.05]"
-                  sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
-                  unoptimized
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.35) 42%, rgba(0,0,0,0.9) 78%, rgba(0,0,0,0.94) 100%)",
-                  }}
-                  aria-hidden
-                />
+                <div className="absolute inset-0 overflow-hidden rounded-[22px] md:rounded-[24px]">
+                  <Image
+                    src={phase.image}
+                    alt=""
+                    fill
+                    className="object-cover object-[center_25%] transition duration-700 group-hover:scale-[1.05]"
+                    sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
+                    unoptimized
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.45) 38%, rgba(0,0,0,0.92) 78%, #000 100%)",
+                    }}
+                    aria-hidden
+                  />
+                </div>
 
-                <Stagger
-                  className="relative z-10 mt-auto flex flex-1 flex-col justify-end p-5 sm:p-6"
-                  stagger={0.055}
-                  delay={0.05}
-                  wrap={false}
+                <span
+                  className="pointer-events-none absolute -top-3 left-3 z-20 font-display text-[clamp(3.4rem,8vw,4.6rem)] font-semibold leading-none tracking-[-0.06em] text-white/[0.14] md:-top-4 md:left-4"
+                  aria-hidden
                 >
-                  <RevealItem className="mb-2 inline-flex items-center gap-2">
+                  {phase.step}
+                </span>
+
+                <div className="relative z-10 mt-auto flex h-full flex-1 flex-col p-5 pt-14 sm:p-6 sm:pt-16">
+                  <RevealItem
+                    variant="pop"
+                    className="mb-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-black/45 text-white backdrop-blur-sm"
+                  >
                     <Icon
-                      className="h-3.5 w-3.5"
+                      className="h-6 w-6"
                       style={{ color: phase.accent }}
                       aria-hidden
                     />
-                    <span
-                      className="font-semibold text-[11px] tracking-[0.16em]"
-                      style={{ color: phase.accent }}
+                  </RevealItem>
+
+                  <Stagger
+                    className="mt-6 flex min-h-[148px] flex-col justify-end"
+                    stagger={0.055}
+                    delay={0.05}
+                    wrap={false}
+                  >
+                    <RevealItem
+                      as="h3"
+                      className="min-h-[1.75rem] text-base font-semibold text-white sm:min-h-[1.875rem] sm:text-lg"
                     >
-                      {phase.step}
-                    </span>
-                  </RevealItem>
-                  <RevealItem
-                    as="h3"
-                    className="text-base font-semibold text-white sm:text-lg"
-                  >
-                    {phase.title}
-                  </RevealItem>
-                  <RevealItem
-                    as="p"
-                    className="mt-2 text-sm leading-relaxed text-white/75"
-                  >
-                    {phase.text}
-                  </RevealItem>
-                </Stagger>
+                      {phase.title}
+                    </RevealItem>
+                    <RevealItem
+                      as="p"
+                      className="mt-2 min-h-[4.5rem] text-sm leading-relaxed text-white/75"
+                    >
+                      {phase.text}
+                    </RevealItem>
+                  </Stagger>
+                </div>
               </article>
             );
           })}

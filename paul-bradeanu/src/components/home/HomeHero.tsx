@@ -8,7 +8,8 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TypewriterHand } from "@/components/ui/TypewriterHand";
 import { siteConfig } from "@/lib/site";
 
-const HAND_TEXT = "de la idee la implementare.";
+// Break before "implementare" so the finished word never jumps mid-type.
+const HAND_TEXT = "de la idee la\nimplementare.";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (

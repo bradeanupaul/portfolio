@@ -433,7 +433,6 @@ function ProductHighlights({ project }: { project: Project }) {
           const Icon = resolveHighlightIcon(item.icon);
           const imageLeft = index % 2 === 0;
           const textVariant = imageLeft ? "fadeLeft" : "fadeRight";
-          const mediaVariant = imageLeft ? "fadeRight" : "fadeLeft";
 
           return (
             <div
@@ -442,19 +441,20 @@ function ProductHighlights({ project }: { project: Project }) {
             >
               <RevealItem
                 delay={0.04}
-                variant={mediaVariant}
-                className={cn(!imageLeft && "lg:order-2")}
+                variant="scaleIn"
+                className={cn(
+                  "relative aspect-[16/10] min-h-[240px] overflow-hidden rounded-xl border border-white/15 bg-black sm:min-h-[280px] md:rounded-[20px] lg:min-h-[340px]",
+                  !imageLeft && "lg:order-2",
+                )}
               >
-                <div className="relative aspect-[16/10] min-h-[220px] overflow-hidden rounded-xl border border-white/15 bg-black/30 sm:min-h-[260px] md:rounded-[20px] lg:min-h-[320px]">
-                  <Image
-                    src={item.image}
-                    alt={item.imageAlt}
-                    fill
-                    className="object-cover object-top"
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    unoptimized
-                  />
-                </div>
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt}
+                  fill
+                  className="object-contain object-center p-1.5"
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  unoptimized
+                />
               </RevealItem>
 
               <div className={cn(!imageLeft && "lg:order-1")}>

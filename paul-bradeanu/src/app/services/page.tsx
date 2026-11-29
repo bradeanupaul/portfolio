@@ -72,21 +72,23 @@ export default function ServicesPage() {
 
         <article
           id="custom"
-          className="group relative mt-8 min-h-[420px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 md:mt-10 md:min-h-[400px] md:rounded-[28px]"
+          className="group relative mt-8 min-h-[420px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-black md:mt-10 md:min-h-[400px] md:rounded-[28px]"
         >
-          <Image
-            src="/images/services/custom-soft.jpg"
-            alt=""
-            fill
-            className="object-cover object-[center_28%] transition duration-700 group-hover:scale-[1.03]"
-            sizes="(max-width: 1024px) 100vw, 1100px"
-            unoptimized
-          />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-[70%]">
+            <Image
+              src="/images/services/custom-soft.jpg"
+              alt=""
+              fill
+              className="object-cover object-[center_30%] transition duration-700 group-hover:scale-[1.03]"
+              sizes="(max-width: 1024px) 100vw, 70vw"
+              unoptimized
+            />
+          </div>
           <div
             className="absolute inset-0 lg:hidden"
             style={{
               background:
-                "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.9) 48%, rgba(0,0,0,0.92) 100%)",
+                "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.75) 42%, #000 72%, #000 100%)",
             }}
             aria-hidden
           />
@@ -94,11 +96,11 @@ export default function ServicesPage() {
             className="absolute inset-0 hidden lg:block"
             style={{
               background:
-                "linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.9) 42%, rgba(0,0,0,0) 72%)",
+                "linear-gradient(90deg, #000 0%, #000 38%, rgba(0,0,0,0.82) 58%, rgba(0,0,0,0) 78%)",
             }}
             aria-hidden
           />
-          <div className="relative z-10 flex min-h-[420px] flex-col justify-end p-5 sm:p-6 md:min-h-[400px] md:p-8 lg:w-[min(100%,58%)] lg:justify-center">
+          <div className="relative z-10 flex min-h-[420px] flex-col justify-end p-5 sm:p-6 md:min-h-[400px] md:p-8 lg:w-[min(100%,48%)] lg:justify-center">
             <RevealItem as="p" variant="fadeLeft" delay={0.04} className="eyebrow text-white/70">
               Proiect custom
             </RevealItem>

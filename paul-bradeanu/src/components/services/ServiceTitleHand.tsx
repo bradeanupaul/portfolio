@@ -51,16 +51,18 @@ export function ServiceTitleHand({
   }, [handWord, delay, reduceMotion, active]);
 
   return (
-    <span ref={ref} className="inline">
-      <span aria-hidden="true" className="inline">
+    <span ref={ref} className="relative inline">
+      {/* Full final title reserved — wrapping never changes while letters appear */}
+      <span className="invisible whitespace-normal" aria-hidden>
         {before}{" "}
-        <span className="font-hand hand-inline relative inline-block whitespace-nowrap align-baseline text-[var(--accent-hover)]">
-          <span className="invisible" aria-hidden>
-            {handWord}
-          </span>
-          <span className="absolute inset-0" aria-hidden>
-            {shown}
-          </span>
+        <span className="font-hand hand-inline text-[var(--accent-hover)]">
+          {handWord}
+        </span>
+      </span>
+      <span className="absolute inset-0 whitespace-normal" aria-hidden>
+        {before}{" "}
+        <span className="font-hand hand-inline text-[var(--accent-hover)]">
+          {shown}
         </span>
       </span>
       <span className="sr-only">

@@ -167,9 +167,9 @@ export function Toolkit() {
                 exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
                 transition={{ duration: 0.28 }}
                 role="tabpanel"
-                className="grid md:grid-cols-[1.15fr_0.85fr]"
+                className="grid min-h-[320px] md:grid-cols-[1.15fr_0.85fr] md:min-h-[360px]"
               >
-                <div className="p-6 md:p-8">
+                <div className="flex flex-col p-6 md:p-8">
                   <div className="flex items-center gap-3">
                     <ActiveIcon
                       className="h-5 w-5 text-[var(--accent-hover)]"
@@ -179,14 +179,14 @@ export function Toolkit() {
                       {current.label}
                     </h3>
                   </div>
-                  <p className="mt-3 max-w-2xl text-[var(--text-secondary)]">
+                  <p className="mt-3 min-h-[4.5rem] max-w-2xl text-[var(--text-secondary)]">
                     <BoldKeywords text={current.context} keywords={toolkitKeywords} />
                   </p>
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
+                  <p className="mt-3 min-h-[3.75rem] max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
                     <BoldKeywords text={current.detail} keywords={toolkitKeywords} />
                   </p>
                   <Stagger
-                    className="mt-6 flex flex-wrap gap-2"
+                    className="mt-auto flex flex-wrap gap-2 pt-6"
                     stagger={0.03}
                     delay={0.05}
                     itemVariant="pop"
@@ -197,16 +197,25 @@ export function Toolkit() {
                   </Stagger>
                 </div>
 
-                <div className="relative min-h-[140px] md:min-h-[200px]">
-                  <Image
-                    src={current.image}
-                    alt=""
-                    fill
-                    className="object-cover object-center"
-                    sizes="40vw"
-                    unoptimized
+                <div className="relative min-h-[200px] md:min-h-full">
+                  <div className="absolute inset-y-0 right-0 w-[70%]">
+                    <Image
+                      src={current.image}
+                      alt=""
+                      fill
+                      className="object-cover object-[center_30%]"
+                      sizes="30vw"
+                      unoptimized
+                    />
+                  </div>
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #000 0%, #000 28%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 78%)",
+                    }}
+                    aria-hidden
                   />
-                  <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0.08)_40%,transparent_100%)]" />
                 </div>
               </motion.div>
             </AnimatePresence>

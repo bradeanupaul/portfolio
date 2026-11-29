@@ -86,7 +86,7 @@ export function CustomSelect({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15 }}
-            className="absolute left-0 right-0 z-[80] mt-1.5 overflow-hidden rounded-xl border border-[var(--accent)]/35 bg-[#0b111a] p-1 shadow-[0_18px_40px_rgba(0,0,0,0.65)]"
+            className="absolute left-0 right-0 z-[80] mt-1.5 overflow-hidden rounded-xl border border-white/15 bg-black p-1 shadow-[0_18px_40px_rgba(0,0,0,0.75)]"
           >
             {options.map((option) => {
               const isActive = option.value === value;
@@ -97,7 +97,7 @@ export function CustomSelect({
                     className={cn(
                       "flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition",
                       isActive
-                        ? "bg-[var(--accent)]/20 text-white"
+                        ? "bg-white/[0.08] text-white"
                         : "text-[var(--muted-on-dark)] hover:bg-white/[0.06] hover:text-white",
                     )}
                     onClick={() => {
