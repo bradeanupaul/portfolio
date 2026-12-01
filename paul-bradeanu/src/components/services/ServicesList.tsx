@@ -45,10 +45,10 @@ export function ServicesList() {
       {services.map((service, index) => {
         const textOnRight = index % 2 === 1;
         const gradient = textOnRight
-          ? "linear-gradient(270deg, rgba(4,10,18,0.96) 0%, rgba(4,10,18,0.88) 38%, rgba(4,10,18,0.55) 58%, rgba(4,10,18,0.12) 78%)"
-          : "linear-gradient(90deg, rgba(4,10,18,0.96) 0%, rgba(4,10,18,0.88) 38%, rgba(4,10,18,0.55) 58%, rgba(4,10,18,0.12) 78%)";
+          ? "linear-gradient(270deg, #000 0%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0.55) 58%, rgba(0,0,0,0.08) 80%)"
+          : "linear-gradient(90deg, #000 0%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0.55) 58%, rgba(0,0,0,0.08) 80%)";
         const mobileGradient =
-          "linear-gradient(180deg, rgba(4,10,18,0.25) 0%, rgba(4,10,18,0.65) 42%, rgba(4,10,18,0.92) 72%, rgba(4,10,18,0.97) 100%)";
+          "linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.55) 38%, rgba(0,0,0,0.92) 68%, #000 100%)";
 
         return (
           <article

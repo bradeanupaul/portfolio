@@ -76,7 +76,7 @@ export default function ServicesPage() {
         >
           <div className="pointer-events-none absolute inset-0">
             <Image
-              src="/images/services/custom-soft-v4.jpg"
+              src="/images/services/custom-soft-v5.jpg"
               alt=""
               fill
               className="object-cover object-right transition duration-700 group-hover:scale-[1.02]"
@@ -88,7 +88,7 @@ export default function ServicesPage() {
             className="absolute inset-0 lg:hidden"
             style={{
               background:
-                "linear-gradient(180deg, rgba(4,10,18,0.25) 0%, rgba(4,10,18,0.65) 42%, rgba(4,10,18,0.92) 72%, rgba(4,10,18,0.97) 100%)",
+                "linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.55) 38%, rgba(0,0,0,0.92) 68%, #000 100%)",
             }}
             aria-hidden
           />
@@ -96,7 +96,7 @@ export default function ServicesPage() {
             className="absolute inset-0 hidden lg:block"
             style={{
               background:
-                "linear-gradient(90deg, rgba(4,10,18,0.96) 0%, rgba(4,10,18,0.88) 38%, rgba(4,10,18,0.55) 58%, rgba(4,10,18,0.12) 78%)",
+                "linear-gradient(90deg, #000 0%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0.55) 58%, rgba(0,0,0,0.08) 80%)",
             }}
             aria-hidden
           />
@@ -184,8 +184,8 @@ export default function ServicesPage() {
                   <div
                     className="absolute inset-0"
                     style={{
-                      background:
-                        "linear-gradient(180deg, rgba(4,10,18,0.18) 0%, rgba(4,10,18,0.4) 42%, rgba(4,10,18,0.88) 78%, rgba(4,10,18,0.96) 100%)",
+                    background:
+                      "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.12) 30%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.92) 78%, #000 100%)",
                     }}
                     aria-hidden
                   />

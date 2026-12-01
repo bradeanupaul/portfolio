@@ -87,7 +87,7 @@ const customCard = {
       icon: "talk",
     },
   ],
-  image: "/images/services/custom-soft-v4.jpg",
+  image: "/images/services/custom-soft-v5.jpg",
 } as const;
 
 export function ServicesTeaser() {
@@ -128,28 +128,28 @@ export function ServicesTeaser() {
                 key={service.id}
                 className="group relative flex h-full min-h-[560px] flex-col overflow-hidden rounded-[22px] border border-white/15 bg-black shadow-[0_18px_50px_rgba(4,10,18,0.32)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:min-h-[600px] md:rounded-[24px]"
               >
-                {/* Image stays in the upper band so subjects sit under the title */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-[54%]">
+                {/* Art band under title — subjects already have padding in the asset */}
+                <div className="pointer-events-none absolute inset-x-0 top-[18%] h-[42%]">
                   <Image
                     src={service.image}
                     alt=""
                     fill
-                    className="object-cover object-[center_38%] transition duration-700 group-hover:scale-[1.03]"
+                    className="object-cover object-[center_30%] transition duration-700 group-hover:scale-[1.03]"
                     sizes="(max-width: 1024px) 80vw, 22vw"
                     unoptimized
                   />
                 </div>
 
-                {/* Strong fade into solid black for bottom copy */}
+                {/* Soft top read + hard bottom black for copy */}
                 <div
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.12) 18%, rgba(0,0,0,0.2) 36%, rgba(0,0,0,0.78) 52%, rgba(0,0,0,0.96) 64%, #000 76%, #000 100%)",
+                      "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 14%, rgba(0,0,0,0.08) 28%, rgba(0,0,0,0.45) 48%, rgba(0,0,0,0.92) 62%, #000 74%, #000 100%)",
                   }}
                   aria-hidden
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-black" aria-hidden />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-black" aria-hidden />
 
                 <div className="relative z-10 flex h-full flex-1 flex-col p-5 md:p-6">
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[linear-gradient(145deg,#1476ef_0%,#258cff_55%,#3ea0ff_100%)] text-white shadow-[0_10px_24px_rgba(37,140,255,0.35)]">
@@ -159,8 +159,8 @@ export function ServicesTeaser() {
                     {title}
                   </h3>
 
-                  {/* Spacer keeps art visible between title and copy */}
-                  <div className="min-h-[7.5rem] flex-1 sm:min-h-[8.5rem]" aria-hidden />
+                  {/* Spacer for art between title and copy */}
+                  <div className="min-h-[8rem] flex-1 sm:min-h-[9rem]" aria-hidden />
 
                   <div className="mt-auto">
                     <p className="min-h-[4.25rem] text-sm text-white/80">

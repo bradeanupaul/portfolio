@@ -10,25 +10,25 @@ const phases = [
     step: "01",
     title: "Descoperire",
     text: "Clarific obiectivul, audiența și constrângerile. Separ ce trebuie livrat acum de ce poate aștepta.",
-    image: "/images/process/discovery-soft-v3.jpg",
+    image: "/images/process/discovery-soft-v5.jpg",
   },
   {
     step: "02",
     title: "Design și arhitectură",
     text: "Stabilesc ritmul vizual, fluxurile și stările. Interfața trebuie să fie clară înainte să crească complexitatea.",
-    image: "/images/process/design-soft-v3.jpg",
+    image: "/images/process/design-soft-v5.jpg",
   },
   {
     step: "03",
     title: "Implementare",
     text: "Construiesc frontend și servicii API cu tipuri, validare și structură menținabilă. Integrez AI doar unde reduce muncă reală.",
-    image: "/images/process/engineering-soft-v3.jpg",
+    image: "/images/process/engineering-soft-v5.jpg",
   },
   {
     step: "04",
     title: "Testare și lansare",
     text: "Verific responsive, accesibilitate, formulare și deploy. Documentez ce rămâne de urmat.",
-    image: "/images/process/qa-soft-v3.jpg",
+    image: "/images/process/qa-soft-v5.jpg",
   },
 ];
 
@@ -58,7 +58,7 @@ export function EngineeringApproach() {
                   src={phase.image}
                   alt=""
                   fill
-                  className="object-cover object-[center_28%] transition duration-700 group-hover:scale-[1.04]"
+                  className="object-cover object-[center_26%] transition duration-700 group-hover:scale-[1.04]"
                   sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
                   unoptimized
                 />
@@ -66,7 +66,7 @@ export function EngineeringApproach() {
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(7,14,24,0.05) 0%, rgba(7,14,24,0.25) 42%, rgba(7,14,24,0.88) 78%, #070e18 100%)",
+                      "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.1) 28%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.92) 78%, #000 100%)",
                   }}
                   aria-hidden
                 />

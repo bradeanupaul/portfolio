@@ -96,7 +96,7 @@ export function ContactCTA() {
       {/* Mobile background with vignette + fade to pure black */}
       <div className="pointer-events-none absolute inset-0 md:hidden" aria-hidden>
         <Image
-          src="/images/contact/cta-soft.jpg"
+          src="/images/contact/cta-soft-v5.jpg"
           alt=""
           fill
           className="object-cover object-[70%_40%] opacity-45"
@@ -116,16 +116,16 @@ export function ContactCTA() {
         aria-hidden
       >
         <Image
-          src="/images/contact/cta-soft.jpg"
+          src="/images/contact/cta-soft-v5.jpg"
           alt=""
           fill
-          className="object-cover object-right"
+          className="object-cover object-[70%_45%]"
           sizes="52vw"
           unoptimized
         />
-        <div className="absolute inset-0 bg-gradient-to-l from-transparent via-black/55 to-black" />
-        <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-black to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-l from-transparent via-black/45 to-black" />
+        <div className="absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-black via-black/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black via-black/70 to-transparent" />
       </div>
 
       <div className="container-shell section-y-md relative z-10">

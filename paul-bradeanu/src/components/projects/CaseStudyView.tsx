@@ -430,7 +430,7 @@ export function CaseStudyView({
       <div className="container-shell relative mt-14 md:mt-16 lg:mt-20">
         <div className="relative overflow-hidden rounded-[22px] border border-white/15 px-6 py-10 md:px-10 md:py-12">
           <Image
-            src="/images/cta/build-soft-v3.jpg"
+            src="/images/cta/build-soft-v5.jpg"
             alt=""
             fill
             className="object-cover object-center"
