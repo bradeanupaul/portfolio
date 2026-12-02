@@ -128,7 +128,7 @@ export default function AboutPage() {
               >
                 <BoldKeywords
                   keywords={aboutKeywords}
-                  text="Lucrez pe aplicații web, cu accent pe frontend: React, Next.js și TypeScript. Adaug backend în NestJS sau Spring Boot, PostgreSQL și integrări AI acolo unde automatizarea scurtează o operațiune."
+                  text="Construiesc aplicații web cu focus frontend: React, Next.js, TypeScript. Backend în NestJS sau Spring Boot, PostgreSQL și integrări LLM pe fluxuri unde reduc muncă manuală."
                 />
               </RevealItem>
             </Stagger>
@@ -166,7 +166,7 @@ export default function AboutPage() {
             >
               <BoldKeywords
                 keywords={aboutKeywords}
-                text="Lucrez pe aplicații web, cu accent pe frontend: React, Next.js și TypeScript. Adaug backend în NestJS sau Spring Boot, PostgreSQL și integrări AI acolo unde automatizarea scurtează o operațiune."
+                text="Construiesc aplicații web cu focus frontend: React, Next.js, TypeScript. Backend în NestJS sau Spring Boot, PostgreSQL și integrări LLM pe fluxuri unde reduc muncă manuală."
               />
             </RevealItem>
             <RevealItem
@@ -175,7 +175,7 @@ export default function AboutPage() {
             >
               <BoldKeywords
                 keywords={aboutKeywords}
-                text="Interfața și arhitectura stau la același standard. Un ecran frumos fără structură clară nu ține. Un backend solid fără grijă pentru utilizator, nici atât."
+                text="UI și arhitectură la același standard: tipuri explicite, validare, stări clare pe client și pe server."
               />
             </RevealItem>
             <RevealItem className="mt-4 flex w-full flex-col gap-2 sm:mt-5">

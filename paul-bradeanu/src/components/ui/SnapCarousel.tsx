@@ -7,6 +7,7 @@ import {
   useId,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 import { cn } from "@/lib/utils";
@@ -20,30 +21,17 @@ type SnapCarouselProps = {
   ariaLabel?: string;
 };
 
-const peekInactive: Record<
+const PEEK_QUERY: Record<
   NonNullable<SnapCarouselProps["dotsHideFrom"]>,
   string
 > = {
-  md: "max-md:opacity-70 max-md:blur-[0.6px] max-md:saturate-75",
-  lg: "max-lg:opacity-70 max-lg:blur-[0.6px] max-lg:saturate-75",
-  xl: "max-xl:opacity-70 max-xl:blur-[0.6px] max-xl:saturate-75",
+  md: "(max-width: 767px)",
+  lg: "(max-width: 1023px)",
+  xl: "(max-width: 1279px)",
 };
 
-/** Leave a clear strip of the next card visible (~5.75rem + gap). */
-const peekSlideWidth: Record<
-  NonNullable<SnapCarouselProps["dotsHideFrom"]>,
-  string
-> = {
-  md: "max-md:w-[calc(100%-5.75rem)] max-md:max-w-[calc(100%-5.75rem)] max-md:snap-start md:max-w-none md:snap-none",
-  lg: "max-lg:w-[calc(100%-5.75rem)] max-lg:max-w-[calc(100%-5.75rem)] max-lg:snap-start lg:max-w-none lg:snap-none",
-  xl: "max-xl:w-[calc(100%-5.75rem)] max-xl:max-w-[calc(100%-5.75rem)] max-xl:snap-start xl:max-w-none xl:snap-none",
-};
-
-const endPad: Record<NonNullable<SnapCarouselProps["dotsHideFrom"]>, string> = {
-  md: "max-md:pr-[5.75rem]",
-  lg: "max-lg:pr-[5.75rem]",
-  xl: "max-xl:pr-[5.75rem]",
-};
+/** ~32% of the track stays for the next card + gap — unmistakable without scrolling. */
+const SLIDE_PCT = 68;
 
 export function SnapCarousel({
   children,
@@ -56,7 +44,16 @@ export function SnapCarousel({
   const items = Children.toArray(children);
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [peekOn, setPeekOn] = useState(true);
   const labelId = useId();
+
+  useEffect(() => {
+    const mq = window.matchMedia(PEEK_QUERY[dotsHideFrom]);
+    const apply = () => setPeekOn(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, [dotsHideFrom]);
 
   const getSlides = useCallback(() => {
     const track = trackRef.current;
@@ -93,7 +90,7 @@ export function SnapCarousel({
       track.removeEventListener("scroll", syncActive);
       window.removeEventListener("resize", syncActive);
     };
-  }, [syncActive, items.length]);
+  }, [syncActive, items.length, peekOn]);
 
   const scrollTo = (index: number) => {
     const track = trackRef.current;
@@ -113,6 +110,15 @@ export function SnapCarousel({
         ? "xl:hidden"
         : "lg:hidden";
 
+  const peekSlideStyle: CSSProperties | undefined = peekOn
+    ? {
+        flex: `0 0 ${SLIDE_PCT}%`,
+        width: `${SLIDE_PCT}%`,
+        maxWidth: `${SLIDE_PCT}%`,
+        minWidth: `${SLIDE_PCT}%`,
+      }
+    : undefined;
+
   return (
     <div className={cn("relative", className)} aria-labelledby={labelId}>
       <span id={labelId} className="sr-only">
@@ -124,9 +130,11 @@ export function SnapCarousel({
         aria-roledescription="carousel"
         aria-label={ariaLabel}
         tabIndex={0}
+        data-peek={dotsHideFrom}
+        data-peek-on={peekOn ? "1" : "0"}
         className={cn(
           "mobile-snap-track flex gap-3 overflow-x-auto overscroll-x-contain pb-1 [-ms-overflow-style:none] [scrollbar-width:none] snap-x snap-mandatory [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:gap-4",
-          endPad[dotsHideFrom],
+          peekOn && "pr-[32%]",
           trackClassName,
         )}
       >
@@ -137,13 +145,12 @@ export function SnapCarousel({
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} din ${items.length}`}
+            style={peekSlideStyle}
             className={cn(
-              "mobile-snap-slide shrink-0 transition-[opacity,filter] duration-300 [&>*]:h-full",
-              peekSlideWidth[dotsHideFrom],
-              index === active
-                ? "opacity-100 blur-0 saturate-100"
-                : peekInactive[dotsHideFrom],
+              "mobile-snap-slide shrink-0 transition-opacity duration-300 [&>*]:h-full [&>*]:min-w-0 [&>*]:max-w-full",
+              peekOn ? "snap-start" : "snap-none",
               slideClassName,
+              index === active ? "opacity-100" : peekOn && "opacity-85",
             )}
           >
             {child}

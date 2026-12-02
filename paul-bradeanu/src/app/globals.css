@@ -573,3 +573,31 @@ h3,
     animation: none;
   }
 }
+
+/* Hard peek: next carousel card always visible on mobile (survives utility overrides). */
+@media (max-width: 767px) {
+  .mobile-snap-track[data-peek="md"] > [data-snap-slide],
+  .mobile-snap-track[data-peek="lg"] > [data-snap-slide],
+  .mobile-snap-track[data-peek="xl"] > [data-snap-slide] {
+    flex: 0 0 78% !important;
+    width: 78% !important;
+    max-width: 78% !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mobile-snap-track[data-peek="lg"] > [data-snap-slide],
+  .mobile-snap-track[data-peek="xl"] > [data-snap-slide] {
+    flex: 0 0 78% !important;
+    width: 78% !important;
+    max-width: 78% !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .mobile-snap-track[data-peek="xl"] > [data-snap-slide] {
+    flex: 0 0 78% !important;
+    width: 78% !important;
+    max-width: 78% !important;
+  }
+}

@@ -70,65 +70,6 @@ export default function ServicesPage() {
           <ServicesList />
         </div>
 
-        <RevealItem variant="scaleIn" className="mt-8 md:mt-10">
-        <article
-          id="custom"
-          className="group relative min-h-[400px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-black md:min-h-[380px] md:rounded-[28px]"
-        >
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-[min(100%,420px)] max-lg:inset-x-0 max-lg:bottom-auto max-lg:h-[46%] max-lg:w-full">
-            <Image
-              src="/images/services/custom-soft-v8.jpg"
-              alt=""
-              fill
-              className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
-              sizes="(max-width: 1024px) 100vw, 420px"
-              unoptimized
-            />
-            <div
-              className="absolute inset-0 max-lg:hidden"
-              style={{
-                background:
-                  "linear-gradient(90deg, #000 0%, rgba(0,0,0,0.72) 22%, rgba(0,0,0,0.2) 55%, transparent 78%)",
-              }}
-              aria-hidden
-            />
-            <div
-              className="absolute inset-0 lg:hidden"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.45) 45%, #000 100%)",
-              }}
-              aria-hidden
-            />
-          </div>
-          <div className="relative z-10 flex min-h-[400px] flex-col justify-end p-5 sm:p-6 md:min-h-[380px] md:p-8 lg:w-[min(100%,52%)] lg:justify-center">
-            <RevealItem as="p" variant="fadeLeft" delay={0.04} className="eyebrow text-white/70">
-              Proiect custom
-            </RevealItem>
-            <RevealItem
-              as="h2"
-              delay={0.1}
-              className="mt-2 text-xl font-semibold tracking-tight text-white md:text-2xl"
-            >
-              Ai altceva în minte?
-            </RevealItem>
-            <RevealItem as="p" delay={0.16} className="mt-4 max-w-xl text-white/75">
-              Putem construi și altceva: un tool intern, o platformă sau un site
-              cu fluxuri specifice proiectului.
-            </RevealItem>
-            <RevealItem delay={0.28} className="mt-6">
-              <ButtonLink
-                href="/contact?intent=project"
-                icon={MessageCircle}
-                showArrow
-              >
-                Hai să discutăm
-              </ButtonLink>
-            </RevealItem>
-          </div>
-        </article>
-        </RevealItem>
-
         <div id="process" className="mt-14 scroll-mt-24 md:mt-20">
           <Stagger
             className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between"
@@ -188,8 +129,8 @@ export default function ServicesPage() {
                   <div
                     className="absolute inset-0"
                     style={{
-                    background:
-                      "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.12) 30%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.92) 78%, #000 100%)",
+                      background:
+                        "linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.35) 28%, rgba(0,0,0,0.78) 52%, rgba(0,0,0,0.96) 72%, #000 100%)",
                     }}
                     aria-hidden
                   />
@@ -200,7 +141,7 @@ export default function ServicesPage() {
                 >
                   {step.step}
                 </span>
-                <div className="relative z-10 mt-auto flex flex-1 flex-col justify-end p-5 pt-16 sm:p-6 sm:pt-20">
+                <div className="relative z-10 mt-auto flex flex-1 flex-col justify-end bg-gradient-to-t from-black via-black/90 to-transparent p-5 pt-24 sm:p-6 sm:pt-28">
                   <RevealItem
                     delay={0.06}
                     className="flex items-start justify-between gap-3"
@@ -216,7 +157,7 @@ export default function ServicesPage() {
                   <RevealItem
                     as="p"
                     delay={0.12}
-                    className="mt-2 text-sm leading-relaxed text-white/75"
+                    className="mt-2 text-sm leading-relaxed text-white/90"
                   >
                     {step.text}
                   </RevealItem>

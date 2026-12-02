@@ -72,6 +72,10 @@ export function ServicesList() {
                 unoptimized
               />
             </div>
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black via-black/95 to-transparent lg:hidden"
+              aria-hidden
+            />
 
             <div
               className={cn(

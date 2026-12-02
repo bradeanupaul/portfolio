@@ -93,7 +93,7 @@ export function AboutTeaser() {
                 <BoldKeywords
                   tone="light"
                   keywords={aboutKeywords}
-                  text="Full stack developer cu focus pe frontend. Lucrez în React, Next.js și TypeScript."
+                  text="Full-stack developer, focus frontend. Stack: React, Next.js, TypeScript."
                 />
               </RevealItem>
               <RevealItem
@@ -103,7 +103,7 @@ export function AboutTeaser() {
                 <BoldKeywords
                   tone="light"
                   keywords={aboutKeywords}
-                  text="De la prima versiune: obiective clare, interfață curată, cod tipizat și o livrare pe care o poți menține."
+                  text="Livrez UI tipizat, fluxuri multi-step și componente menținabile."
                 />
               </RevealItem>
               <RevealItem
@@ -113,7 +113,7 @@ export function AboutTeaser() {
                 <BoldKeywords
                   tone="light"
                   keywords={aboutKeywords}
-                  text="Backend și integrări AI acolo unde scurtează o operațiune."
+                  text="Backend NestJS / Spring Boot și integrări LLM pe fluxuri unde reduc muncă manuală."
                 />
               </RevealItem>
             </Stagger>
@@ -140,7 +140,7 @@ export function AboutTeaser() {
               <BoldKeywords
                 tone="light"
                 keywords={aboutKeywords}
-                text="Full stack developer cu focus pe frontend. Lucrez în React, Next.js și TypeScript, cu backend și integrări AI acolo unde scurtează o operațiune."
+                text="Full-stack developer, focus frontend. Stack: React, Next.js, TypeScript. Backend NestJS / Spring Boot și integrări LLM pe fluxuri unde reduc muncă manuală."
               />
             </RevealItem>
 
@@ -151,7 +151,7 @@ export function AboutTeaser() {
               <BoldKeywords
                 tone="light"
                 keywords={aboutKeywords}
-                text="De la prima versiune: obiective clare, interfață curată, cod tipizat și o livrare pe care o poți menține."
+                text="Livrez UI tipizat, fluxuri multi-step, API-uri validate și componente pe care le poți menține."
               />
             </RevealItem>
 

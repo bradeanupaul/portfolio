@@ -22,7 +22,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { BoldKeywords } from "@/components/ui/BoldKeywords";
 import { SnapCarousel } from "@/components/ui/SnapCarousel";
 
-const cardIcons: LucideIcon[] = [Globe2, Layers3, ShoppingBag, MessageCircle];
+const cardIcons: LucideIcon[] = [Globe2, Layers3, ShoppingBag];
 
 const iconMap: Record<string, LucideIcon> = {
   palette: Palette,
@@ -36,9 +36,6 @@ const iconMap: Record<string, LucideIcon> = {
   filter: Filter,
   cart: ShoppingCart,
   bag: ShoppingBag,
-  idea: Sparkles,
-  talk: MessageCircle,
-  custom: LayoutTemplate,
 };
 
 const serviceKeywords = [
@@ -57,35 +54,10 @@ const teaserImages: Record<string, string> = {
   presentation: "/images/services/svc-presentation-v14.jpg",
   platforms: "/images/services/svc-platforms-v14.jpg",
   ecommerce: "/images/services/svc-ecommerce-v14.jpg",
-  custom: "/images/services/svc-custom-v14.jpg",
 };
 
-const customCard = {
-  id: "custom",
-  title: "Ai altceva în minte?",
-  summary:
-    "Putem construi și altceva: un tool intern, o platformă sau un site cu fluxuri specifice proiectului.",
-  deliverables: [
-    {
-      title: "Brief liber",
-      subtitle: "Pornim de la obiectivul tău, fără un șablon fix.",
-      icon: "idea",
-    },
-    {
-      title: "Soluție pe măsură",
-      subtitle: "Alegem stack-ul și fluxurile potrivite obiectivului.",
-      icon: "custom",
-    },
-    {
-      title: "Discuție rapidă",
-      subtitle: "Îți spun clar ce e realist și cum putem începe.",
-      icon: "talk",
-    },
-  ],
-} as const;
-
 export function ServicesTeaser() {
-  const highlights = [...services.slice(0, 3), customCard];
+  const highlights = services.slice(0, 3);
 
   return (
     <section
@@ -102,19 +74,13 @@ export function ServicesTeaser() {
         <SnapCarousel
           className="mt-8 md:mt-10"
           ariaLabel="Servicii"
-          trackClassName="max-lg:-mx-3 max-lg:px-3 lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-5 lg:overflow-visible lg:snap-none lg:pb-0 xl:grid-cols-4"
+          trackClassName="max-lg:-mx-3 max-lg:px-3 lg:grid lg:grid-cols-3 lg:items-stretch lg:gap-5 lg:overflow-visible lg:snap-none lg:pb-0"
           slideClassName="h-full lg:w-auto lg:min-w-0 lg:shrink lg:snap-none"
         >
           {highlights.map((service, index) => {
             const Icon = cardIcons[index] ?? Globe2;
-            const isCustom = service.id === "custom";
-            const title = isCustom
-              ? service.title
-              : `${(service as (typeof services)[number]).titleBefore} ${(service as (typeof services)[number]).handWord}`;
-            const image =
-              teaserImages[service.id] ??
-              (service as { image?: string }).image ??
-              teaserImages.presentation;
+            const title = `${service.titleBefore} ${service.handWord}`;
+            const image = teaserImages[service.id] ?? service.image;
 
             return (
               <RevealItem key={service.id} variant="scaleIn" className="h-full">
@@ -160,7 +126,7 @@ export function ServicesTeaser() {
                       return (
                         <li key={item.title} className="flex items-start gap-2">
                           <Bullet
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+                            className="h-3.5 w-3.5 shrink-0 text-[var(--accent)] mt-0.5"
                             aria-hidden
                           />
                           <span className="min-w-0">
@@ -182,7 +148,7 @@ export function ServicesTeaser() {
                       showArrow
                       className="w-full justify-center sm:w-auto"
                     >
-                      {isCustom ? "Hai să discutăm" : "Discută proiectul"}
+                      Discută proiectul
                     </ButtonLink>
                   </div>
                 </div>

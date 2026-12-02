@@ -109,7 +109,6 @@ export const mobileNavItems: MobileNavItem[] = [
       { href: "/services#presentation", label: "Site-uri de prezentare", icon: "presentation" },
       { href: "/services#platforms", label: "Aplicații și platforme", icon: "platforms" },
       { href: "/services#ecommerce", label: "E-commerce", icon: "ecommerce" },
-      { href: "/#services", label: "Ai altceva în minte?", icon: "custom" },
       { href: "/services#process", label: "Proces de lucru", icon: "process" },
     ],
   },
