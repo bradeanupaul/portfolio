@@ -25,6 +25,14 @@ const groupIcons: Record<(typeof skillGroups)[number]["id"], LucideIcon> = {
   ai: Bot,
 };
 
+/** Crop focus per art — frontend needs the subject much lower in frame. */
+const groupImagePos: Record<(typeof skillGroups)[number]["id"], string> = {
+  frontend: "object-[center_82%]",
+  backend: "object-center",
+  data: "object-center",
+  ai: "object-[center_40%]",
+};
+
 const toolkitKeywords = [
   "React",
   "Next.js",
@@ -84,12 +92,12 @@ export function Toolkit() {
                   variant="scaleIn"
                   className="relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-[20px] border border-white/15 bg-black"
                 >
-                  <div className="relative h-[112px] w-full shrink-0 overflow-hidden">
+                  <div className="relative h-[140px] w-full shrink-0 overflow-hidden">
                     <Image
                       src={group.image}
                       alt=""
                       fill
-                      className="object-cover object-center"
+                      className={cn("object-cover", groupImagePos[group.id])}
                       sizes="300px"
                       unoptimized
                     />
@@ -97,44 +105,54 @@ export function Toolkit() {
                       className="absolute inset-0"
                       style={{
                         background:
-                          "linear-gradient(180deg, transparent 20%, rgba(0,0,0,0.55) 70%, #000 100%)",
+                          "linear-gradient(180deg, transparent 15%, rgba(0,0,0,0.45) 55%, #000 100%)",
                       }}
                       aria-hidden
                     />
                   </div>
-                  <Stagger
-                    className="relative z-10 flex flex-1 flex-col p-4"
-                    stagger={0.05}
-                    delay={0.04}
-                    wrap={false}
-                  >
-                    <RevealItem className="flex items-center gap-2">
-                      <Icon className="h-3.5 w-3.5 text-[var(--accent-hover)]" aria-hidden />
-                      <h3 className="text-[15px] font-semibold text-white">{group.label}</h3>
-                    </RevealItem>
-                    <RevealItem
-                      as="p"
-                      className="mt-2 text-[12px] leading-relaxed text-white/75"
+                  <div className="relative z-10 flex flex-1 flex-col p-4">
+                    <Stagger
+                      className="mt-auto flex flex-col"
+                      stagger={0.05}
+                      delay={0.04}
+                      wrap={false}
                     >
-                      <BoldKeywords text={group.context} keywords={toolkitKeywords} />
-                    </RevealItem>
-                    <RevealItem className="mt-auto pt-3">
-                      <Stagger
-                        className="flex flex-wrap gap-1"
-                        stagger={0.035}
-                        delay={0}
-                        itemVariant="pop"
+                      <RevealItem className="flex items-center gap-2">
+                        <Icon
+                          className="h-3.5 w-3.5 text-[var(--accent-hover)]"
+                          aria-hidden
+                        />
+                        <h3 className="text-[15px] font-semibold text-white">
+                          {group.label}
+                        </h3>
+                      </RevealItem>
+                      <RevealItem
+                        as="p"
+                        className="mt-1.5 text-[12px] leading-relaxed text-white/75"
                       >
-                        {group.items.slice(0, 5).map((item) => (
-                          <TechBadge
-                            key={item}
-                            name={item}
-                            className="border-white/15 bg-white/[0.04] !px-2 !py-1 !text-[10px]"
-                          />
-                        ))}
-                      </Stagger>
-                    </RevealItem>
-                  </Stagger>
+                        <BoldKeywords
+                          text={group.context}
+                          keywords={toolkitKeywords}
+                        />
+                      </RevealItem>
+                      <RevealItem className="mt-2.5">
+                        <Stagger
+                          className="flex flex-wrap gap-1"
+                          stagger={0.035}
+                          delay={0}
+                          itemVariant="pop"
+                        >
+                          {group.items.slice(0, 5).map((item) => (
+                            <TechBadge
+                              key={item}
+                              name={item}
+                              className="border-white/15 bg-white/[0.04] !px-2 !py-1 !text-[10px]"
+                            />
+                          ))}
+                        </Stagger>
+                      </RevealItem>
+                    </Stagger>
+                  </div>
                 </Reveal>
               );
             })}
@@ -194,7 +212,7 @@ export function Toolkit() {
                     src={current.image}
                     alt=""
                     fill
-                    className="object-cover object-center"
+                    className={cn("object-cover", groupImagePos[current.id])}
                     sizes="420px"
                     unoptimized
                   />
