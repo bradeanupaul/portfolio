@@ -241,13 +241,9 @@ export function Reveal({
   const carousel = useSnapCarousel();
   const MotionTag = motion[as];
   const ref = useRef<HTMLElement | null>(null);
-  // Peek slides are only partly on-screen — gate on the track, not 35% self-visibility.
-  const inView = useInView(ref, {
-    ...viewOpts,
-    once,
-    amount: carousel.peek ? 0.01 : amount,
-  });
-  const show = ready && (carousel.peek ? carousel.trackInView || inView : inView);
+  const staticPaint = Boolean(reduceMotion || carousel.suppressReveal);
+  const inView = useInView(ref, { ...viewOpts, once, amount });
+  const show = !staticPaint && ready && inView;
   const { armed, extra } = useRowCascadeDelay(ref, show);
   const [latched, setLatched] = useState(false);
 
@@ -255,7 +251,8 @@ export function Reveal({
     if (show && armed) setLatched(true);
   }, [show, armed]);
 
-  if (reduceMotion) {
+  // Carousel slides stay fully painted (incl. under peek blur) — no entrance motion.
+  if (staticPaint) {
     const Tag = as;
     return <Tag className={className}>{children}</Tag>;
   }
@@ -357,11 +354,9 @@ export function RevealItem({
   const carousel = useSnapCarousel();
   const MotionTag = motion[as];
   const ref = useRef<HTMLElement | null>(null);
-  const inView = useInView(ref, {
-    ...viewOpts,
-    amount: carousel.peek ? 0.01 : viewOpts.amount,
-  });
-  const show = ready && (carousel.peek ? carousel.trackInView || inView : inView);
+  const staticPaint = Boolean(reduceMotion || carousel.suppressReveal);
+  const inView = useInView(ref, viewOpts);
+  const show = !staticPaint && ready && inView;
   const { armed, extra } = useRowCascadeDelay(ref, show);
   const [latched, setLatched] = useState(false);
 
@@ -369,7 +364,7 @@ export function RevealItem({
     if (show && armed) setLatched(true);
   }, [show, armed]);
 
-  if (reduceMotion) {
+  if (staticPaint) {
     const Tag = as;
     return <Tag className={className}>{children}</Tag>;
   }

@@ -7,6 +7,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -25,19 +26,39 @@ type SnapCarouselProps = {
 };
 
 type SnapCarouselContextValue = {
+  /** True for any node under SnapCarousel — disables entrance Reveals. */
+  suppressReveal: boolean;
   /** Peek layout is active (mobile / tablet breakpoint). */
   peek: boolean;
-  /** Track has entered the viewport — child Reveals should open. */
+  /** Track has entered the viewport. */
   trackInView: boolean;
+  /** Index of the sharp / focused slide. */
+  activeIndex: number;
+};
+
+type SnapSlideContextValue = {
+  index: number;
+  active: boolean;
 };
 
 const SnapCarouselContext = createContext<SnapCarouselContextValue>({
+  suppressReveal: false,
   peek: false,
   trackInView: false,
+  activeIndex: 0,
+});
+
+const SnapSlideContext = createContext<SnapSlideContextValue>({
+  index: 0,
+  active: true,
 });
 
 export function useSnapCarousel() {
   return useContext(SnapCarouselContext);
+}
+
+export function useSnapSlide() {
+  return useContext(SnapSlideContext);
 }
 
 const PEEK_QUERY: Record<
@@ -63,12 +84,15 @@ export function SnapCarousel({
   const items = Children.toArray(children);
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [peekOn, setPeekOn] = useState(true);
+  const [peekOn, setPeekOn] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.matchMedia(PEEK_QUERY[dotsHideFrom]).matches;
+  });
   const labelId = useId();
   const trackInView = useInView(trackRef, {
     once: true,
-    amount: 0.15,
-    margin: "0px 0px -8% 0px",
+    amount: 0.12,
+    margin: "80px 0px",
   });
 
   useEffect(() => {
@@ -95,13 +119,17 @@ export function SnapCarousel({
         slide.style.filter = "";
         slide.style.opacity = "";
         slide.style.transform = "";
+        delete slide.dataset.peekBlur;
       });
       return;
     }
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const trackRect = track.getBoundingClientRect();
-    const focusX = trackRect.left + trackRect.width * 0.36;
+    // Bias toward the left so the lead card is considered active.
+    const focusX = trackRect.left + trackRect.width * 0.34;
     let best = 0;
     let bestDist = Number.POSITIVE_INFINITY;
 
@@ -113,15 +141,23 @@ export function SnapCarousel({
         bestDist = dist;
         best = index;
       }
+    });
 
-      // 0 at focus → 1 about one slide away — peek stays readable, just soft.
-      const proximity = Math.max(0, 1 - dist / Math.max(rect.width * 0.9, 1));
-      const blurPx = reduceMotion ? 0 : (1 - proximity) * 3.5;
-      const opacity = 0.72 + proximity * 0.28;
-      const scale = reduceMotion ? 1 : 0.97 + proximity * 0.03;
-      slide.style.filter = blurPx < 0.25 ? "none" : `blur(${blurPx.toFixed(2)}px)`;
-      slide.style.opacity = opacity.toFixed(3);
-      slide.style.transform = scale === 1 ? "" : `scale(${scale.toFixed(3)})`;
+    slides.forEach((slide, index) => {
+      const isActive = index === best;
+      if (isActive || reduceMotion) {
+        slide.style.filter = "none";
+        slide.style.opacity = "1";
+        slide.style.transform = "none";
+        delete slide.dataset.peekBlur;
+        return;
+      }
+
+      // Soft peek only — never lower opacity enough to hide content.
+      slide.style.filter = "blur(3.25px)";
+      slide.style.opacity = "0.88";
+      slide.style.transform = "scale(0.975)";
+      slide.dataset.peekBlur = "1";
     });
 
     setActive((prev) => (prev === best ? prev : best));
@@ -167,10 +203,18 @@ export function SnapCarousel({
       }
     : undefined;
 
+  const ctx = useMemo(
+    () => ({
+      suppressReveal: true,
+      peek: peekOn,
+      trackInView: !peekOn || trackInView,
+      activeIndex: active,
+    }),
+    [peekOn, trackInView, active],
+  );
+
   return (
-    <SnapCarouselContext.Provider
-      value={{ peek: peekOn, trackInView: trackInView || !peekOn }}
-    >
+    <SnapCarouselContext.Provider value={ctx}>
       <div className={cn("relative", className)} aria-labelledby={labelId}>
         <span id={labelId} className="sr-only">
           {ariaLabel}
@@ -190,21 +234,26 @@ export function SnapCarousel({
           )}
         >
           {items.map((child, index) => (
-            <div
+            <SnapSlideContext.Provider
               key={index}
-              data-snap-slide
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${index + 1} din ${items.length}`}
-              style={peekSlideStyle}
-              className={cn(
-                "mobile-snap-slide shrink-0 origin-center transition-[filter,opacity,transform] duration-200 will-change-[filter,opacity,transform] [&>*]:h-full [&>*]:min-w-0 [&>*]:max-w-full",
-                peekOn ? "snap-start" : "snap-none",
-                slideClassName,
-              )}
+              value={{ index, active: index === active }}
             >
-              {child}
-            </div>
+              <div
+                data-snap-slide
+                data-active={index === active ? "1" : "0"}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} din ${items.length}`}
+                style={peekSlideStyle}
+                className={cn(
+                  "mobile-snap-slide shrink-0 origin-center transition-[filter,opacity,transform] duration-200 will-change-[filter,opacity,transform] [&>*]:h-full [&>*]:min-w-0 [&>*]:max-w-full",
+                  peekOn ? "snap-start" : "snap-none",
+                  slideClassName,
+                )}
+              >
+                {child}
+              </div>
+            </SnapSlideContext.Provider>
           ))}
         </div>
 
