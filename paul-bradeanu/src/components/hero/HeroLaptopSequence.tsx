@@ -78,7 +78,7 @@ export function HeroLaptopSequence({
     canvas.height = FRAME_H;
   }, []);
 
-  // Preload: draw closed frame as soon as f-001 is ready, then start intro when open set is ready
+  // Preload open clip first. Files/scrub frames load only after intro (saves ~7MB on first paint).
   useEffect(() => {
     if (reduceMotion) {
       setPhase("done");
@@ -88,9 +88,7 @@ export function HeroLaptopSequence({
 
     let cancelled = false;
     const open = preloadFrames("open", OPEN_FRAMES);
-    const files = preloadFrames("files", FILES_FRAMES);
     openFramesRef.current = open.images;
-    filesFramesRef.current = files.images;
 
     // First frame ASAP — same slot as final canvas, no layout jump
     const first = open.images[0];
@@ -121,6 +119,40 @@ export function HeroLaptopSequence({
     };
   }, [drawFrame, reduceMotion]);
 
+  // Warm scrub frames after open intro finishes (or in idle time once intro starts)
+  useEffect(() => {
+    if (reduceMotion || !ready) return;
+    if (filesFramesRef.current) return;
+
+    let cancelled = false;
+    const start = () => {
+      if (cancelled || filesFramesRef.current) return;
+      const files = preloadFrames("files", FILES_FRAMES);
+      filesFramesRef.current = files.images;
+    };
+
+    if (phase === "scrub" || phase === "done") {
+      start();
+      return;
+    }
+
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(start, { timeout: 2500 });
+    } else {
+      timeoutId = window.setTimeout(start, 1200);
+    }
+
+    return () => {
+      cancelled = true;
+      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, [phase, ready, reduceMotion]);
+
   // Intro playback
   useEffect(() => {
     if (!ready || reduceMotion || phase !== "intro") return;
@@ -146,7 +178,8 @@ export function HeroLaptopSequence({
           scrubTargetRef.current = 0;
           phaseRef.current = "scrub";
           setPhase("scrub");
-          drawFrame(filesFramesRef.current?.[0]);
+          // Prefer first scrub frame; fall back to last open frame while files warm up.
+          drawFrame(filesFramesRef.current?.[0] ?? frames[OPEN_FRAMES - 1]);
           return;
         }
       }

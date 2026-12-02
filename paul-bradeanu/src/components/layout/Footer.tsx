@@ -42,7 +42,7 @@ export function Footer() {
         <div>
           <Link href="/" aria-label="Paul Brădeanu, pagina principală" className="inline-flex">
             <Image
-              src="/branding/logo-pb-mark.png?v3"
+              src="/branding/logo-pb-mark.png?v4"
               alt=""
               width={56}
               height={56}

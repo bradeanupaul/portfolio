@@ -17,7 +17,7 @@ const sizeMap = {
 };
 
 /** Cache-bust when replacing the mark asset. */
-const MARK_VERSION = "v3";
+const MARK_VERSION = "v4";
 
 export function BrandLockup({
   className,

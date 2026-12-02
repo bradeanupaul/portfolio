@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { ArrowDown, BriefcaseBusiness, LayoutGrid, Mail } from "lucide-react";
 import { motion, useReducedMotion, type Transition } from "motion/react";
 import { HeroArt } from "@/components/hero/HeroArt";
@@ -9,6 +9,21 @@ import { HeroLaptopSequence } from "@/components/hero/HeroLaptopSequence";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TypewriterHand } from "@/components/ui/TypewriterHand";
 import { siteConfig } from "@/lib/site";
+
+function subscribeLg(onChange: () => void) {
+  const mq = window.matchMedia("(min-width: 1024px)");
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+/** Desktop-only — avoids mounting the laptop frame preloader on mobile. */
+function useIsDesktopLaptop() {
+  return useSyncExternalStore(
+    subscribeLg,
+    () => window.matchMedia("(min-width: 1024px)").matches,
+    () => false,
+  );
+}
 
 // Break before "implementare" so the finished word never jumps mid-type.
 const HAND_TEXT = "de la idee la\nimplementare.";
@@ -32,16 +47,18 @@ function LinkedInIcon({ className }: { className?: string }) {
 export function HomeHero() {
   const reduceMotion = useReducedMotion();
   const pinRef = useRef<HTMLElement>(null);
+  const showLaptop = useIsDesktopLaptop();
 
   const item = (delay: number, y = 22) => {
     const transition: Transition = {
-      duration: 0.6,
+      duration: 0.55,
       delay,
       ease: [0.22, 1, 0.36, 1],
     };
     if (reduceMotion) return { initial: false as const };
+    // Keep opacity at 1 so LCP text is visible before JS hydrates/animates.
     return {
-      initial: { opacity: 0, y },
+      initial: { opacity: 1, y },
       animate: { opacity: 1, y: 0 },
       transition,
     };
@@ -177,7 +194,9 @@ export function HomeHero() {
         <div className="container-shell relative z-10 flex min-h-0 flex-1 items-center py-4 pb-5 md:py-6 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(380px,1.2fr)] lg:items-center lg:gap-2 lg:py-4 xl:gap-4">
           {copy}
           <div className="relative -mr-4 hidden h-full min-h-0 items-center justify-center lg:flex xl:-mr-8">
-            <HeroLaptopSequence pinRef={pinRef} className="w-full" />
+            {showLaptop ? (
+              <HeroLaptopSequence pinRef={pinRef} className="w-full" />
+            ) : null}
           </div>
         </div>
 

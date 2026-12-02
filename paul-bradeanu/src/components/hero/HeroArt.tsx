@@ -13,6 +13,9 @@ export function HeroArt() {
 
   useEffect(() => {
     if (reduceMotion) return;
+    // Skip pointer tracking on coarse pointers / small screens (mobile PSI).
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (!fine.matches) return;
     const onMove = (event: MouseEvent) => {
       const x = (event.clientX / window.innerWidth - 0.5) * 18;
       const y = (event.clientY / window.innerHeight - 0.5) * 10;
