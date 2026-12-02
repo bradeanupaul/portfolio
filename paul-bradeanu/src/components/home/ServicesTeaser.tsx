@@ -90,7 +90,7 @@ export function ServicesTeaser() {
   return (
     <section
       id="services"
-      className="section-y-lg relative scroll-mt-24 overflow-hidden border-y border-[var(--line-on-dark)] bg-[var(--bg-ink)]"
+      className="section-y-lg relative scroll-mt-24 border-y border-[var(--line-on-dark)] bg-[var(--bg-ink)]"
     >
       <div className="container-shell relative">
         <SectionHeading

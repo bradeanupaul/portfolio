@@ -24,25 +24,25 @@ const peekInactive: Record<
   NonNullable<SnapCarouselProps["dotsHideFrom"]>,
   string
 > = {
-  md: "max-md:opacity-45 max-md:blur-[1.5px] max-md:saturate-50",
-  lg: "max-lg:opacity-45 max-lg:blur-[1.5px] max-lg:saturate-50",
-  xl: "max-xl:opacity-45 max-xl:blur-[1.5px] max-xl:saturate-50",
+  md: "max-md:opacity-70 max-md:blur-[0.6px] max-md:saturate-75",
+  lg: "max-lg:opacity-70 max-lg:blur-[0.6px] max-lg:saturate-75",
+  xl: "max-xl:opacity-70 max-xl:blur-[0.6px] max-xl:saturate-75",
 };
 
-/** Leave ~2.75rem of the next card visible; disable once the layout becomes a grid. */
+/** Leave a clear strip of the next card visible (~5.75rem + gap). */
 const peekSlideWidth: Record<
   NonNullable<SnapCarouselProps["dotsHideFrom"]>,
   string
 > = {
-  md: "max-md:w-[calc(100%-2.75rem)] max-md:max-w-[calc(100%-2.75rem)] max-md:snap-start md:max-w-none md:snap-none",
-  lg: "max-lg:w-[calc(100%-2.75rem)] max-lg:max-w-[calc(100%-2.75rem)] max-lg:snap-start lg:max-w-none lg:snap-none",
-  xl: "max-xl:w-[calc(100%-2.75rem)] max-xl:max-w-[calc(100%-2.75rem)] max-xl:snap-start xl:max-w-none xl:snap-none",
+  md: "max-md:w-[calc(100%-5.75rem)] max-md:max-w-[calc(100%-5.75rem)] max-md:snap-start md:max-w-none md:snap-none",
+  lg: "max-lg:w-[calc(100%-5.75rem)] max-lg:max-w-[calc(100%-5.75rem)] max-lg:snap-start lg:max-w-none lg:snap-none",
+  xl: "max-xl:w-[calc(100%-5.75rem)] max-xl:max-w-[calc(100%-5.75rem)] max-xl:snap-start xl:max-w-none xl:snap-none",
 };
 
 const endPad: Record<NonNullable<SnapCarouselProps["dotsHideFrom"]>, string> = {
-  md: "max-md:pr-[2.75rem]",
-  lg: "max-lg:pr-[2.75rem]",
-  xl: "max-xl:pr-[2.75rem]",
+  md: "max-md:pr-[5.75rem]",
+  lg: "max-lg:pr-[5.75rem]",
+  xl: "max-xl:pr-[5.75rem]",
 };
 
 export function SnapCarousel({

@@ -25,9 +25,9 @@ const groupIcons: Record<(typeof skillGroups)[number]["id"], LucideIcon> = {
   ai: Bot,
 };
 
-/** Crop focus per art — frontend needs the subject much lower in frame. */
+/** Crop focus per art — frontend: keep laptop screen (top), crop base/reflection. */
 const groupImagePos: Record<(typeof skillGroups)[number]["id"], string> = {
-  frontend: "object-[center_82%]",
+  frontend: "object-[center_18%]",
   backend: "object-center",
   data: "object-center",
   ai: "object-[center_40%]",
