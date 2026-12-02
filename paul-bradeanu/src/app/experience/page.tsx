@@ -24,7 +24,7 @@ export const metadata = buildMetadata({
   title: "Experiență",
   path: "/experience",
   description:
-    "Experiență profesională, studii și proiecte software ale lui Paul Brădeanu.",
+    "Experiența lui Paul Brădeanu: roluri, stack, studii și proiecte software.",
 });
 
 const skillMeta: Record<
@@ -71,8 +71,7 @@ export default function ExperiencePage() {
             as="p"
             className="mt-3 max-w-2xl text-[12px] text-[var(--muted-on-dark)] md:mt-4 md:text-lg"
           >
-            Pentru hiring managers: un rezumat clar al rolurilor, tehnologiilor
-            și proiectelor software, fără metrici inventate.
+            Rezumat pentru recrutare: roluri, tehnologii, proiecte software.
           </RevealItem>
           <RevealItem className="mt-5 flex w-full flex-col gap-2 sm:mt-6 sm:flex-row sm:flex-wrap">
             <ButtonLink
@@ -127,7 +126,7 @@ export default function ExperiencePage() {
                 delay={0.12}
                 className="mt-2 max-w-xl text-sm text-[var(--text-secondary)] md:mt-3 md:text-base"
               >
-                Grupate pe rol, cu fiecare tehnologie vizibilă.
+                Patru grupuri: frontend, backend, date, AI.
               </RevealItem>
             </div>
           </div>

@@ -8,8 +8,8 @@ import { SnapCarousel } from "@/components/ui/SnapCarousel";
 const phases = [
   {
     step: "01",
-    title: "Descoperire",
-    text: "Clarific obiectivul, audiența și constrângerile. Separ ce trebuie livrat acum de ce poate aștepta.",
+    title: "Discovery",
+    text: "Obiectiv, audiență, constrângeri. Separ v1 de rest.",
     image: "/images/process/discovery-soft-v8.jpg",
     // Subject sits lower in source — nudge up
     imageClass: "object-[center_64%] scale-[1.16] -translate-y-[6%]",
@@ -17,21 +17,21 @@ const phases = [
   {
     step: "02",
     title: "Design și arhitectură",
-    text: "Stabilesc layout-ul, fluxurile și stările. Interfața trebuie să fie clară înainte să crească complexitatea.",
+    text: "Layout, fluxuri, stări. UI stabil înainte de creșterea complexității.",
     image: "/images/process/design-soft-v8.jpg",
     imageClass: "object-[center_62%] scale-[1.16] -translate-y-[5%]",
   },
   {
     step: "03",
     title: "Implementare",
-    text: "Construiesc frontend și servicii API cu tipuri, validare și structură menținabilă. Integrez AI doar unde reduce muncă reală.",
+    text: "Frontend și API-uri. Tipuri, validare, structură menținabilă. Integrez LLM-uri pe fluxuri unde reduc muncă manuală.",
     image: "/images/process/engineering-soft-v8.jpg",
     imageClass: "object-[center_60%] scale-[1.14] -translate-y-[3%]",
   },
   {
     step: "04",
     title: "Testare și lansare",
-    text: "Verific responsive, accesibilitate, formulare și deploy. Documentez ce rămâne de urmat.",
+    text: "Responsive, accesibilitate, formulare, deploy. Note pentru ce urmează după lansare.",
     image: "/images/process/qa-soft-v8.jpg",
     imageClass: "object-[center_46%] scale-[1.12] translate-y-[4%]",
   },
@@ -43,8 +43,8 @@ export function EngineeringApproach() {
       <div className="container-shell">
         <SectionHeading
           eyebrow="Cum lucrez"
-          title="De la brief la lansare"
-          description="Patru etape concrete, cu rezultate vizibile la fiecare pas."
+          title="Brief, implementare, lansare"
+          description="Patru etape. Livrabile la fiecare pas."
         />
 
         <SnapCarousel

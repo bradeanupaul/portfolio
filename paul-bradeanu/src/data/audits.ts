@@ -18,7 +18,7 @@ export type ProjectAudit = {
 };
 
 const attribution =
-  "PageSpeed Insights e serviciul Google care măsoară performanța, accesibilitatea, bunele practici și SEO în condiții de laborator.";
+  "PageSpeed Insights. Măsurători de laborator: performanță, accesibilitate, best practices, SEO.";
 
 /**
  * Measured Lighthouse lab scores against production URLs (2026-11-23).

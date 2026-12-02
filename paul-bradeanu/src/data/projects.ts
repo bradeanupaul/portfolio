@@ -62,13 +62,13 @@ export const projects: Project[] = [
     filterLabel: "Hospitality",
     order: 1,
     tagline:
-      "Restaurant italian cu meniu interactiv, galerie și rezervare demonstrativă.",
+      "Restaurant italian. Meniu interactiv, galerie, rezervare demonstrativă.",
     summary:
-      "Restaurant italian cu meniu interactiv, galerie și rezervare demonstrativă.",
+      "Restaurant italian. Meniu interactiv, galerie, rezervare demonstrativă.",
     context:
-      "Proiect de portofoliu pentru un restaurant: identitate vizuală, meniu și rezervare, de la alegerea orei până la confirmare.",
+      "Proiect de portofoliu. Identitate, meniu și rezervare: alegere oră, apoi confirmare.",
     visualDirection:
-      "Paletă închisă, accente aurii și fotografie culinară. Meniul și rezervarea rămân clare, inclusiv pe mobil.",
+      "Paletă închisă, accente aurii, fotografie culinară. Meniul și rezervarea rămân lizibile pe mobil.",
     features: [
       "Homepage cu prezentare de brand",
       "Meniu pe categorii, filtre, căutare și pagini detaliu",
@@ -86,14 +86,14 @@ export const projects: Project[] = [
     ],
     challenges: [
       {
-        title: "Rezervări credibile fără backend comercial",
+        title: "Rezervări demo, fără backend comercial",
         solution:
-          "Sloturi, capacitate și anulare pe token în SQLite, cu validare Zod pe client și server. Datele rămân locale.",
+          "Sloturi, capacitate și anulare pe token în SQLite. Validare Zod pe client și server. Date locale.",
       },
       {
-        title: "Atmosferă vizuală fără să îngreuneze navigarea",
+        title: "Fotografie și motion pe lângă navigare",
         solution:
-          "Fotografia și animațiile nu acoperă conținutul. Meniul, rezervarea și contactul rămân accesibile pe mobil.",
+          "Fotografia și animațiile stau în afara conținutului. Meniul, rezervarea și contactul rămân accesibile pe mobil.",
       },
     ],
     stack: [
@@ -147,11 +147,11 @@ export const projects: Project[] = [
     capabilities: [
       {
         title: "Meniu interactiv",
-        subtitle: "Categorii, căutare și pagini detaliu pentru feluri.",
+        subtitle: "Categorii, căutare, pagină de detaliu per fel.",
       },
       {
         title: "Flux de rezervare",
-        subtitle: "Sloturi, capacitate și confirmare demonstrativă.",
+        subtitle: "Sloturi, capacitate, confirmare demo.",
       },
       {
         title: "Galerie foto",
@@ -170,13 +170,13 @@ export const projects: Project[] = [
     filterLabel: "Hospitality",
     order: 2,
     tagline:
-      "Retreat montan cu camere, verificare de disponibilitate și panou admin demonstrativ.",
+      "Retreat montan. Camere, verificare de disponibilitate, panou admin demonstrativ.",
     summary:
-      "Retreat montan cu camere, verificare de disponibilitate și panou admin demonstrativ.",
+      "Retreat montan. Camere, verificare de disponibilitate, panou admin demonstrativ.",
     context:
-      "Concept pentru un hideaway & spa alpin: prezentare a camerelor, rezervare demonstrativă și administrare.",
+      "Concept hideaway și spa alpin. Pagini de camere, rezervare demo, administrare.",
     visualDirection:
-      "Lumină caldă, materiale naturale și tipografie clară, plus o animație de construcție pe scroll.",
+      "Lumină caldă, materiale naturale, tipografie lizibilă. Animație de construcție pe scroll.",
     features: [
       "Homepage cu animație de construcție sincronizată pe scroll",
       "Catalog camere cu pagini detaliu",
@@ -195,14 +195,14 @@ export const projects: Project[] = [
     ],
     challenges: [
       {
-        title: "Animație pe scroll performantă",
+        title: "Animație pe scroll",
         solution:
-          "Cadrele sunt pre-exportate WebP și sincronizate pe Canvas. Pentru reduced-motion se afișează un poster static.",
+          "Cadre WebP pre-exportate, sincronizate pe Canvas. La reduced-motion: poster static.",
       },
       {
-        title: "Flux de rezervare și admin coerent",
+        title: "Rezervare și admin pe aceleași date",
         solution:
-          "Disponibilitatea, overlap-ul și gestiunea din admin sunt testate unitar, iar datele rămân locale pentru demonstrație.",
+          "Disponibilitate, overlap și admin sunt testate unitar. Datele rămân locale, pentru demo.",
       },
     ],
     stack: [
@@ -219,12 +219,12 @@ export const projects: Project[] = [
     screenshots: [
       {
         src: "/projects/veltra/preview-desktop.mp4",
-        alt: "VELTRA: captura homepage desktop",
+        alt: "VELTRA: captură homepage desktop",
         kind: "hero",
       },
       {
         src: "/projects/veltra/preview-mobile.mp4",
-        alt: "VELTRA: captura homepage mobil",
+        alt: "VELTRA: captură homepage mobil",
         kind: "mobile",
       },
       {
@@ -261,15 +261,15 @@ export const projects: Project[] = [
       },
       {
         title: "Camere și spa",
-        subtitle: "Pagini detaliu pentru sejur și wellness.",
+        subtitle: "Pagini de detaliu pentru sejur și spa.",
       },
       {
         title: "Panou admin",
-        subtitle: "Gestionare rezervări, camere și mesaje.",
+        subtitle: "Rezervări, camere și mesaje.",
       },
       {
         title: "Animație pe scroll",
-        subtitle: "Animație de construcție sincronizată pe scroll.",
+        subtitle: "Secvență de construcție sincronizată pe scroll.",
       },
     ],
   },
@@ -280,13 +280,13 @@ export const projects: Project[] = [
     filterLabel: "Creative",
     order: 3,
     tagline:
-      "Studio de tatuaje cu portofoliu interactiv, galerii pe stiluri și solicitări de programare, într-o identitate vizuală dark.",
+      "Studio de tatuaje. Portofoliu pe stiluri, pagini de artiști, programare consultație demo. UI dark.",
     summary:
-      "Studio de tatuaje cu portofoliu interactiv, galerii pe stiluri și solicitări de programare, într-o identitate vizuală dark.",
+      "Studio de tatuaje. Portofoliu pe stiluri, pagini de artiști, programare consultație demo. UI dark.",
     context:
-      "Site pentru un studio de tatuaje: portofoliu pe stiluri, pagini de artiști și programare de consultație demonstrativă.",
+      "Portofoliu pe stiluri, pagini de artiști, programare de consultație demonstrativă.",
     visualDirection:
-      "Interfață întunecată, contraste puternice și galerii dense. Identitatea After Dark e aceeași pe toate paginile.",
+      "UI întunecat, contrast ridicat, galerii dense. Identitatea After Dark e aceeași pe toate rutele.",
     features: [
       "Portofoliu pe stiluri și lucrări individuale",
       "Pagini artiști cu biografii de proiect",
@@ -304,14 +304,14 @@ export const projects: Project[] = [
     ],
     challenges: [
       {
-        title: "Galerie densă fără a pierde performanța",
+        title: "Galerie densă, imagini locale",
         solution:
-          "Imaginile sunt WebP locale, organizate pe stiluri și rute dedicate, cu validări de asset în proiect.",
+          "WebP locale, organizate pe stiluri și rute. Validări de asset în proiect.",
       },
       {
-        title: "Consultație credibilă, dar clar demo",
+        title: "Consultație demo, date locale",
         solution:
-          "Sloturile și consultațiile se salvează local. Interfața spune clar că este un demo.",
+          "Sloturile și consultațiile se salvează local. UI-ul marchează fluxul ca demo.",
       },
     ],
     stack: [
@@ -327,12 +327,12 @@ export const projects: Project[] = [
     screenshots: [
       {
         src: "/projects/vanta-ink/preview-desktop.mp4",
-        alt: "VANTA INK: captura homepage desktop",
+        alt: "VANTA INK: captură homepage desktop",
         kind: "hero",
       },
       {
         src: "/projects/vanta-ink/preview-mobile.mp4",
-        alt: "VANTA INK: captura homepage mobil",
+        alt: "VANTA INK: captură homepage mobil",
         kind: "mobile",
       },
       {
@@ -365,19 +365,19 @@ export const projects: Project[] = [
     capabilities: [
       {
         title: "Portofoliu artiști",
-        subtitle: "Pagini dedicate cu lucrări și biografii.",
+        subtitle: "Pagină per artist: lucrări și biografie.",
       },
       {
         title: "Galerie pe stiluri",
-        subtitle: "Filtrare densă pe stiluri și piese individuale.",
+        subtitle: "Filtre pe stil și piesă.",
       },
       {
         title: "Solicitări de programare",
-        subtitle: "Consultații și sloturi demonstrative.",
+        subtitle: "Consultații și sloturi demo.",
       },
       {
         title: "Identitate vizuală",
-        subtitle: "Brand After Dark coerent pe toate rutele.",
+        subtitle: "After Dark pe toate rutele.",
       },
     ],
   },
@@ -388,13 +388,13 @@ export const projects: Project[] = [
     filterLabel: "Real Estate",
     order: 4,
     tagline:
-      "Catalog imobiliar cu filtre avansate, pagini de proprietăți, favorite și hartă.",
+      "Catalog imobiliar. Filtre, pagini de proprietăți, favorite, hartă.",
     summary:
-      "Catalog imobiliar cu filtre avansate, pagini de proprietăți, favorite și hartă.",
+      "Catalog imobiliar. Filtre, pagini de proprietăți, favorite, hartă.",
     context:
-      "Concept pentru o agenție imobiliară. Accent pe catalog, pagina proprietății și formularele de interes: vizionare, vânzare, contact.",
+      "Concept de agenție imobiliară. Catalog, pagină de proprietate, formulare: vizionare, vânzare, contact.",
     visualDirection:
-      "Fundaluri reci, navy și accent cobalt. Spațiu generos și fotografie de arhitectură.",
+      "Fundaluri reci, navy, accent cobalt. Fotografie de arhitectură.",
     features: [
       "Catalog proprietăți cu filtre persistente în URL",
       "Vizualizări grid, listă și hartă Leaflet",
@@ -413,14 +413,14 @@ export const projects: Project[] = [
     ],
     challenges: [
       {
-        title: "Filtre utile pe un catalog mare",
+        title: "Filtre pe un catalog de 24 proprietăți",
         solution:
-          "Filtrele trăiesc în URL, iar vizualizările grid/listă/hartă păstrează același set de date, ca navigarea să fie predictibilă.",
+          "Filtrele stau în URL. Grid, listă și hartă folosesc același set de date.",
       },
       {
-        title: "Hartă ilustrativă, nu inventar real",
+        title: "Hartă demo, nu inventar real",
         solution:
-          "Pinurile sunt aproximative și comunicate ca demo. Formularele validează și salvează local, fără email real.",
+          "Pinurile sunt aproximative și marcate ca demo. Formularele validează și salvează local. Fără email real.",
       },
     ],
     stack: [
@@ -474,19 +474,19 @@ export const projects: Project[] = [
     capabilities: [
       {
         title: "Filtre și căutare",
-        subtitle: "Filtre persistente în URL, grid și listă.",
+        subtitle: "Filtre în URL. Grid și listă.",
       },
       {
         title: "Favorite locale",
-        subtitle: "Listă salvată în browser, fără cont.",
+        subtitle: "Listă în browser. Fără cont.",
       },
       {
         title: "Hartă interactivă",
-        subtitle: "Pinuri demonstrative pe Leaflet / OSM.",
+        subtitle: "Pinuri demo pe Leaflet / OSM.",
       },
       {
         title: "Formulare de interes",
-        subtitle: "Vizionare, vânzare și contact validate.",
+        subtitle: "Vizionare, vânzare, contact. Validare Zod.",
       },
     ],
   },
@@ -497,13 +497,13 @@ export const projects: Project[] = [
     filterLabel: "E-commerce",
     order: 5,
     tagline:
-      "Magazin online cu catalog, pagini de produs, wishlist, coș, checkout demonstrativ și constructor de rutină.",
+      "Magazin online. Catalog, pagini de produs, wishlist, coș, checkout demo, constructor de rutină.",
     summary:
-      "Magazin online cu catalog, pagini de produs, wishlist, coș, checkout demonstrativ și constructor de rutină.",
+      "Magazin online. Catalog, pagini de produs, wishlist, coș, checkout demo, constructor de rutină.",
     context:
-      "Brand fictiv de îngrijire a pielii: catalog, coș, checkout demonstrativ și un constructor de rutină pe tip de piele.",
+      "Brand fictiv de îngrijire a pielii. Catalog, coș, checkout demo, constructor de rutină pe tip de piele.",
     visualDirection:
-      "Fundaluri pearl și cream, packshot-uri consistente și tipografie clară. Fotografia de produs e un element de sistem.",
+      "Fundaluri pearl și cream. Packshot-uri cu fundal transparent și variantă pe pearl. Tipografie lizibilă.",
     features: [
       "Magazin, colecții și pagini produs",
       "Wishlist și coș cu stare locală Zustand",
@@ -522,14 +522,14 @@ export const projects: Project[] = [
     ],
     challenges: [
       {
-        title: "Checkout realist fără plăți reale",
+        title: "Checkout demo, fără plăți reale",
         solution:
-          "Schema acceptă doar ramburs sau transfer. Prețurile se recalculează pe server, iar comanda rămâne pe mașina locală.",
+          "Schema acceptă ramburs sau transfer. Prețurile se recalculează pe server. Comanda rămâne locală.",
       },
       {
-        title: "Consistență vizuală pe catalog",
+        title: "Packshot-uri pe același fundal",
         solution:
-          "Packshot-urile au fost procesate cu fundal transparent și variantă pe pearl, ca raftul digital să rămână unitar.",
+          "Fundal transparent și variantă pe pearl, pe tot catalogul.",
       },
     ],
     stack: [
@@ -546,12 +546,12 @@ export const projects: Project[] = [
     screenshots: [
       {
         src: "/projects/elan-skin/preview-desktop.mp4",
-        alt: "ÉLAN SKIN: captura homepage desktop",
+        alt: "ÉLAN SKIN: captură homepage desktop",
         kind: "hero",
       },
       {
         src: "/projects/elan-skin/preview-mobile.mp4",
-        alt: "ÉLAN SKIN: captura homepage mobil",
+        alt: "ÉLAN SKIN: captură homepage mobil",
         kind: "mobile",
       },
       {
@@ -584,19 +584,19 @@ export const projects: Project[] = [
     capabilities: [
       {
         title: "Catalog și produs",
-        subtitle: "Magazin, colecții și pagini de produs.",
+        subtitle: "Magazin, colecții, pagini de produs.",
       },
       {
         title: "Coș și wishlist",
-        subtitle: "Stare locală pentru coș și favorite.",
+        subtitle: "Stare locală Zustand pentru coș și favorite.",
       },
       {
         title: "Checkout demonstrativ",
-        subtitle: "Ramburs sau transfer, fără plăți reale.",
+        subtitle: "Ramburs sau transfer. Fără plăți reale.",
       },
       {
         title: "Constructor de rutină",
-        subtitle: "Pași de îngrijire pe tip de piele.",
+        subtitle: "Pași pe tip de piele.",
       },
     ],
   },

@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
   title: "Servicii",
   path: "/services",
   description:
-    "Servicii pentru site-uri, platforme web, e-commerce, animații UI și integrări API / AI.",
+    "Servicii: site-uri de prezentare, platforme web, e-commerce, UI motion, integrări API și LLM, mentenanță.",
 });
 
 export default function ServicesPage() {
@@ -36,15 +36,14 @@ export default function ServicesPage() {
             as="h1"
             className="mt-2 max-w-3xl text-[clamp(1.4rem,5.5vw,1.85rem)] font-semibold tracking-tight text-[var(--ink-on-dark)] md:mt-4 md:text-[clamp(1.85rem,7vw,3.6rem)]"
           >
-            Colaborări clare, de la brief la lansare.
+            Site-uri, platforme, e-commerce, integrări.
           </RevealItem>
           <RevealItem
             as="p"
             className="mt-3 max-w-2xl text-[12px] text-[var(--muted-on-dark)] md:mt-5 md:text-base lg:text-lg"
           >
-            Pentru clienți și proiecte PFA. Fără prețuri inventate, fără
-            garanții de ranking și fără testimoniale fabricate. Doar ce pot
-            livra cu standardele din portofoliu.
+            Pentru clienți și PFA. Scope, stack și livrabile stabilite înainte
+            de implementare.
           </RevealItem>
           <RevealItem className="mt-6 flex w-full flex-col gap-2 sm:mt-7 sm:flex-row sm:gap-3">
             <ButtonLink
@@ -53,7 +52,7 @@ export default function ServicesPage() {
               showArrow
               className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
             >
-              Hai să discutăm
+              Contact
             </ButtonLink>
             <ButtonLink
               href="/projects"
@@ -61,7 +60,7 @@ export default function ServicesPage() {
               icon={LayoutGrid}
               className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
             >
-              Vezi proiectele
+              Proiecte
             </ButtonLink>
           </RevealItem>
         </Stagger>
@@ -83,14 +82,13 @@ export default function ServicesPage() {
               as="h2"
               className="section-title text-[var(--ink-on-dark)] sm:flex-1"
             >
-              Cum lucrăm
+              Patru etape
             </RevealItem>
             <RevealItem
               as="p"
               className="max-w-xl text-[12px] text-[var(--muted-on-dark)] md:text-base sm:basis-full"
             >
-              Patru etape vizibile, cu feedback scurt și livrabile clare la
-              fiecare pas.
+              Discovery, scope, implementare, QA. Livrabile la fiecare pas.
             </RevealItem>
             <RevealItem className="sm:ml-auto">
               <ButtonLink
@@ -99,7 +97,7 @@ export default function ServicesPage() {
                 showArrow
                 className="w-full justify-center sm:w-auto"
               >
-                Începe un proiect
+                Contact pentru un proiect
               </ButtonLink>
             </RevealItem>
           </Stagger>

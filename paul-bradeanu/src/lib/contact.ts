@@ -54,7 +54,7 @@ export async function deliverContact(
       ok: false,
       mode: "unconfigured",
       message:
-        "Trimiterea automată nu este configurată încă. Poți folosi emailul direct sau butonul mailto.",
+        "Trimiterea automată nu este configurată. Folosește emailul direct sau mailto.",
     };
   }
 
@@ -86,14 +86,14 @@ export async function deliverContact(
         ok: false,
         mode: "error",
         message:
-          "Mesajul nu a putut fi trimis acum. Te rugăm să reîncerci sau să folosești emailul direct.",
+          "Trimiterea a eșuat. Reîncearcă sau folosește emailul direct.",
       };
     }
 
     return {
       ok: true,
       mode: "resend",
-      message: "Mesajul a fost trimis. Îți răspund în curând.",
+      message: "Mesajul a fost trimis.",
     };
   } catch (error) {
     console.error("Contact delivery failed:", error);
@@ -101,7 +101,7 @@ export async function deliverContact(
       ok: false,
       mode: "error",
       message:
-        "A apărut o eroare la trimitere. Folosește emailul direct dacă problema persistă.",
+        "Eroare la trimitere. Folosește emailul direct.",
     };
   }
 }

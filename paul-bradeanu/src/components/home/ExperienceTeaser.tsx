@@ -14,7 +14,7 @@ export function ExperienceTeaser() {
           <SectionHeading
             eyebrow="Experiență"
             title="Traiectorie profesională"
-            description="De la vânzări la produs full stack și integrări AI."
+            description="Vodafone (vânzări). SR Solutions: produs full stack și integrări AI."
             className="max-w-2xl"
           />
           <Reveal className="shrink-0" delay={0.1}>
@@ -25,7 +25,7 @@ export function ExperienceTeaser() {
               showArrow
               className="w-full justify-center sm:w-auto"
             >
-              Vezi experiența completă
+              Experiență completă
             </ButtonLink>
           </Reveal>
         </div>

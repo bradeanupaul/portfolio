@@ -2,8 +2,8 @@ import { z } from "zod";
 
 export const projectInquirySchema = z.object({
   intent: z.literal("project"),
-  name: z.string().trim().min(2, "Te rugăm să introduci numele.").max(80),
-  email: z.string().trim().email("Adresa de email nu pare validă."),
+  name: z.string().trim().min(2, "Numele are minim 2 caractere.").max(80),
+  email: z.string().trim().email("Email invalid."),
   workType: z.enum(
     [
       "site-prezentare",
@@ -18,7 +18,7 @@ export const projectInquirySchema = z.object({
   brief: z
     .string()
     .trim()
-    .min(20, "Spune câteva detalii despre proiect (minim 20 caractere).")
+    .min(20, "Minim 20 de caractere.")
     .max(4000),
   budget: z.string().trim().max(80).optional().or(z.literal("")),
   timeline: z.string().trim().max(120).optional().or(z.literal("")),
@@ -31,14 +31,14 @@ export const projectInquirySchema = z.object({
 
 export const careerInquirySchema = z.object({
   intent: z.literal("career"),
-  name: z.string().trim().min(2, "Te rugăm să introduci numele.").max(80),
-  email: z.string().trim().email("Adresa de email nu pare validă."),
-  company: z.string().trim().min(2, "Adaugă numele companiei.").max(120),
-  role: z.string().trim().min(2, "Adaugă rolul sau tipul de oportunitate.").max(120),
+  name: z.string().trim().min(2, "Numele are minim 2 caractere.").max(80),
+  email: z.string().trim().email("Email invalid."),
+  company: z.string().trim().min(2, "Numele companiei are minim 2 caractere.").max(120),
+  role: z.string().trim().min(2, "Rolul are minim 2 caractere.").max(120),
   message: z
     .string()
     .trim()
-    .min(20, "Mesajul este prea scurt.")
+    .min(20, "Minim 20 de caractere.")
     .max(4000),
   link: z
     .string()

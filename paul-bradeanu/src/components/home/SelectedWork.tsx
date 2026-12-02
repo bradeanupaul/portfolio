@@ -236,8 +236,8 @@ export function SelectedWork() {
       <div className="container-shell relative max-md:overflow-x-clip md:overflow-visible">
         <SectionHeading
           eyebrow="Proiecte selectate"
-          title="Cinci site-uri construite cap-coadă"
-          description="Branduri demonstrative, cu preview din site-urile reale. Nu sunt comenzi de client."
+          title="Cinci site-uri demo, livrate integral"
+          description="Branduri fictive. Preview din site-urile demo. Nu sunt comenzi de client."
         />
 
         <div className="mt-4 space-y-10 md:mt-14 md:space-y-40">
@@ -252,14 +252,14 @@ export function SelectedWork() {
 
         <Reveal className="mt-10 md:mt-14">
           <p className="max-w-2xl text-sm text-[var(--text-muted)]">
-            Site-urile sunt proiecte demonstrative. Scorurile PageSpeed Insights
-            de pe fiecare card sunt măsurători reale de laborator.
+            Proiecte demonstrative. Scorurile PageSpeed Insights sunt măsurători
+            de laborator.
           </p>
           <Link
             href="/projects"
             className="mt-4 inline-flex items-center gap-2 text-[var(--accent-hover)] transition hover:gap-3"
           >
-            Vezi toate proiectele
+            Toate proiectele
             <span aria-hidden>→</span>
           </Link>
         </Reveal>

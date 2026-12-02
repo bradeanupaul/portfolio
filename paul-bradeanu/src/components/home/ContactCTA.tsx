@@ -145,15 +145,15 @@ export function ContactCTA() {
             as="h2"
             className="font-display mt-2.5 max-w-xl text-[1.75rem] font-semibold tracking-tight text-white sm:mt-4 sm:text-3xl md:text-5xl"
           >
-            Ai un proiect în plan?
+            Proiect sau angajare.
           </RevealItem>
           <RevealItem
             as="p"
             className="mt-2.5 max-w-lg text-[12px] text-[var(--text-secondary)] md:mt-4 md:text-lg"
           >
             <BoldKeywords
-              text="Spune ce vrei să construiești și discutăm o soluție potrivită."
-              keywords={["proiect", "soluție", "construiești"]}
+              text="Scrie tipul de produs, stack și termen."
+              keywords={["produs", "stack", "termen"]}
             />
           </RevealItem>
 

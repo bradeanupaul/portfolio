@@ -8,7 +8,7 @@ export const metadata = buildMetadata({
   title: "Proiecte",
   path: "/projects",
   description:
-    "Cinci website-uri demo construite ca produse complete: hospitality, creative, real estate și e-commerce.",
+    "Cinci site-uri demo: hospitality, creative, real estate, e-commerce. Next.js, React, TypeScript.",
 });
 
 export default function ProjectsPage() {
@@ -25,7 +25,7 @@ export default function ProjectsPage() {
               delay={0.08}
               className="mt-1.5 max-w-none text-balance text-[clamp(1.4rem,5.2vw,1.85rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-[var(--ink-on-dark)] md:mt-2.5 md:max-w-[16ch] md:text-[clamp(1.65rem,3.5vw+0.5rem,2.85rem)] md:leading-[1.05] xl:text-[clamp(2rem,3vw,3.1rem)]"
             >
-              Cinci site-uri construite ca produse complete.
+              Cinci site-uri demo, livrate integral.
             </RevealItem>
           </div>
           <RevealItem
@@ -34,21 +34,14 @@ export default function ProjectsPage() {
             className="max-w-md text-[12px] text-[var(--muted-on-dark)] md:text-base lg:justify-self-end"
           >
             <BoldKeywords
-              text="Branduri fictive, folosite ca să arăt designul, fluxurile și detaliile de produs. Pentru recrutare, poți sări direct la experiență."
-              keywords={[
-                "Branduri",
-                "design",
-                "fluxuri",
-                "produs",
-                "recrutare",
-                "experiență",
-              ]}
+              text="Branduri fictive. UI, fluxuri și detalii de produs. Pentru recrutare,"
+              keywords={["Branduri", "UI", "fluxuri", "produs", "recrutare"]}
             />{" "}
             <Link
               href="/experience"
               className="text-[var(--accent-bright)] underline-offset-4 hover:underline"
             >
-              Deschide experiența
+              experiență
             </Link>
             .
           </RevealItem>

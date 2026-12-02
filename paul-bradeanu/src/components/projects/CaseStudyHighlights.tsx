@@ -38,8 +38,7 @@ export function CaseStudyHighlights({
         delay={0.14}
         className="mt-3 max-w-2xl text-[12px] leading-relaxed text-[var(--muted-on-dark)] md:text-base"
       >
-        Părțile centrale ale produsului, din navigarea reală. Screenshot pe o
-        parte, explicație pe cealaltă.
+        Secțiuni din navigarea aplicației. Screenshot și descriere.
       </RevealItem>
 
       <div className="mt-12 space-y-20 md:mt-16 md:space-y-28">

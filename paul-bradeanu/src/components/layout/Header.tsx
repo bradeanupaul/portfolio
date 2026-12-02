@@ -87,10 +87,10 @@ export function Header() {
             <Link
               href="/contact"
               className="btn btn-primary max-sm:gap-1.5 max-sm:px-2.5 max-sm:text-[11px]"
-              aria-label="Contactează-mă"
+              aria-label="Contact"
             >
               <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              <span className="leading-none">Contactează-mă</span>
+              <span className="leading-none">Contact</span>
             </Link>
             <button
               type="button"

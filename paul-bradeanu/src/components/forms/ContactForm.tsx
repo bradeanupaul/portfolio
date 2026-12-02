@@ -269,7 +269,7 @@ export function ContactForm() {
             >
               <textarea
                 className={cn(fieldClass, "min-h-[88px] resize-y !py-2.5")}
-                placeholder="Ce vrei să construim?"
+                placeholder="Scope, stack, termen"
                 {...register("brief")}
               />
             </FieldShell>
@@ -344,8 +344,7 @@ export function ContactForm() {
         )}
 
         <p className="pt-0.5 text-[15px] leading-relaxed text-[var(--muted-on-dark)]">
-          Trimițând formularul, ești de acord ca datele să fie folosite doar
-          pentru a-ți răspunde. Detalii în{" "}
+          Datele din formular sunt folosite doar pentru răspuns. Detalii în{" "}
           <a
             href="/privacy"
             className="text-[var(--accent-bright)] underline-offset-2 hover:underline"

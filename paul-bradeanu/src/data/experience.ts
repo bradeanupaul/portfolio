@@ -8,32 +8,31 @@ export const experienceEntries = [
     end: "prezent",
     current: true,
     summary:
-      "Construiesc o platformă SaaS pentru industria construcțiilor, orientată spre piața DACH, cu accent pe estimarea cantităților din planuri arhitecturale.",
+      "Platformă SaaS pentru construcții, piața DACH. Estimare de cantități din planuri arhitecturale.",
     highlights: [
       {
         title: "Frontend de produs",
         subtitle:
-          "Interfețe Next.js / React / TypeScript, inclusiv editor interactiv de planuri, fluxuri în mai mulți pași și urmărire a progresului.",
+          "Next.js, React, TypeScript. Editor de planuri, fluxuri multi-step, tracking de progres.",
       },
       {
         title: "Backend și date",
         subtitle:
-          "Servicii NestJS și REST API-uri, cu PostgreSQL, Supabase, autentificare, autorizare și izolare pe tenant.",
+          "NestJS, REST, PostgreSQL, Supabase. Autentificare, autorizare, izolare pe tenant.",
       },
       {
         title: "AI pe planuri",
         subtitle:
-          "Integrare motor Python cu Google Gemini pentru analiză de planuri, geometrie și măsurători asistate.",
+          "Motor Python și Google Gemini. Analiză de planuri, geometrie, măsurători asistate.",
       },
       {
         title: "Procesare și rapoarte",
         subtitle:
-          "Fluxuri asincrone, review uman și generare de rapoarte PDF, Excel și CSV.",
+          "Joburi asincrone, review uman, rapoarte PDF, Excel și CSV.",
       },
       {
         title: "Infrastructură și plăți",
-        subtitle:
-          "Deploy pe VPS, securitate operațională și integrări inclusiv Stripe.",
+        subtitle: "Deploy pe VPS. Securitate operațională. Stripe.",
       },
     ],
   },
@@ -45,18 +44,15 @@ export const experienceEntries = [
     start: "August 2024",
     end: "Octombrie 2024",
     current: false,
-    summary:
-      "Rol de vânzări: explicarea ofertelor și clarificarea opțiunilor pentru clienți.",
+    summary: "Vânzări. Prezentarea ofertelor și clarificarea opțiunilor.",
     highlights: [
       {
-        title: "Comunicare clară",
-        subtitle:
-          "Explicarea ofertelor pe limba clientului și clarificarea opțiunilor.",
+        title: "Oferte",
+        subtitle: "Prezentarea ofertelor și a opțiunilor către client.",
       },
       {
         title: "Obiective de vânzare",
-        subtitle:
-          "Obiective zilnice și feedback rapid din teren.",
+        subtitle: "Obiective zilnice și feedback din teren.",
       },
     ],
   },
@@ -96,7 +92,7 @@ export const softwareProjects = [
     role: "Dezvoltare independentă",
     status: "Proiect software",
     summary:
-      "Platformă de procesare a documentelor contabile: extracție asistată de AI, validare interactivă, izolare pe tenant, procesare pe loturi, stocare securizată și export CSV.",
+      "Procesare documente contabile. Extracție OpenAI, validare interactivă, izolare pe tenant, loturi, stocare, export CSV.",
     stack: [
       "Next.js",
       "React",
@@ -112,7 +108,7 @@ export const softwareProjects = [
     role: "Contribuție backend, proiect de echipă universitar",
     status: "Proiect software",
     summary:
-      "Platformă de management financiar personal. Contribuție pe Spring Boot, PostgreSQL, servicii REST, logică de cheltuieli, bugete și rapoarte, plus documentație Swagger și OpenAPI.",
+      "Management financiar personal. Contribuție: Spring Boot, PostgreSQL, REST, cheltuieli, bugete, rapoarte, Swagger și OpenAPI.",
     stack: ["Spring Boot", "PostgreSQL", "REST API", "Swagger/OpenAPI"],
   },
 ] as const;
@@ -130,9 +126,9 @@ export const skillGroups = [
       "CSS",
     ],
     context:
-      "Interfețe folosibile: fluxuri în mai mulți pași, editori, stare clară și tipografie lizibilă pe mobil.",
+      "UI în React, Next.js și TypeScript. Fluxuri multi-step, editori, stare explicită, tipografie pe mobil.",
     detail:
-      "În proiecte reale am livrat cataloage, rezervări și panouri admin, cu animație controlată și accesibilitate păstrată.",
+      "Cataloage, rezervări și panouri admin. Motion controlat. Accesibilitate păstrată.",
     image: "/images/toolkit/frontend-soft-v14.jpg",
   },
   {
@@ -148,9 +144,9 @@ export const skillGroups = [
       "C#",
     ],
     context:
-      "API-uri tipizate, autentificare, autorizare și izolare pe tenant. Structura rămâne clară când produsul crește.",
+      "API-uri tipizate. Autentificare, autorizare, izolare pe tenant.",
     detail:
-      "Lucrez cu NestJS și Spring Boot pentru servicii REST, plus Python când e nevoie de calcul sau fluxuri de date.",
+      "NestJS și Spring Boot pentru REST. Python pentru calcul și fluxuri de date.",
     image: "/images/toolkit/backend-soft-v14.jpg",
   },
   {
@@ -167,9 +163,8 @@ export const skillGroups = [
       "Git",
     ],
     context:
-      "Modelare date, izolare pe tenant, deploy pe VPS și fluxuri de livrare pentru aplicații web complete.",
-    detail:
-      "De la schema Prisma și PostgreSQL până la Docker, PM2 și Vercel, țin mediul de producție simplu de operat.",
+      "Modelare în PostgreSQL. Izolare pe tenant. Deploy pe VPS.",
+    detail: "Prisma, Docker, PM2 și Vercel pentru livrare.",
     image: "/images/toolkit/data-soft-v14.jpg",
   },
   {
@@ -184,9 +179,9 @@ export const skillGroups = [
       "Stripe",
     ],
     context:
-      "Integrări LLM pentru planuri și documente, procesare asincronă și review uman înainte de rezultat.",
+      "LLM-uri pe planuri și documente. Procesare asincronă. Review uman înainte de rezultat.",
     detail:
-      "Gemini și OpenAI extrag date sau scurtează un pas. Stripe acoperă plata, iar automatizările acoperă pașii repetitivi.",
+      "Gemini și OpenAI pentru extracție. Stripe pentru plăți. Automatizări pe pași repețiți.",
     image: "/images/toolkit/ai-soft-v14.jpg",
   },
 ] as const;

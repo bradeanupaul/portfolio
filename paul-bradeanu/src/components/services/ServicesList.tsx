@@ -165,7 +165,7 @@ export function ServicesList() {
                   className="w-full justify-center sm:w-auto"
                   showArrow
                 >
-                  Discută proiectul
+                  Contact
                 </ButtonLink>
               </RevealItem>
             </div>

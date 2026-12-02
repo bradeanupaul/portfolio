@@ -6,17 +6,17 @@ import { BoldKeywords } from "@/components/ui/BoldKeywords";
 import { siteConfig } from "@/lib/site";
 
 const aboutKeywords = [
-  "Full stack",
+  "Full-stack",
   "frontend",
   "React",
   "Next.js",
   "TypeScript",
-  "backend",
-  "AI",
-  "obiective",
-  "interfață",
-  "cod tipizat",
-  "livrare",
+  "NestJS",
+  "Spring Boot",
+  "LLM",
+  "UI",
+  "multi-step",
+  "API-uri",
 ];
 
 const focusAreas = [
@@ -24,19 +24,19 @@ const focusAreas = [
     icon: Code2,
     title: "Interfețe React / Next.js",
     subtitle:
-      "UI responsive, fluxuri în mai mulți pași, tipografie și stare clară pe desktop și mobil.",
+      "UI responsive. Fluxuri multi-step. Tipografie și stare explicită pe desktop și mobil.",
   },
   {
     icon: Layers3,
     title: "Servicii API și arhitectură menținabilă",
     subtitle:
-      "Servicii tipizate, validare, izolare pe tenant și structură care ține pe termen lung.",
+      "Servicii tipizate, validare, izolare pe tenant.",
   },
   {
     icon: Sparkles,
     title: "Integrări AI pe fluxuri concrete",
     subtitle:
-      "LLM-uri, procesare de documente și automatizări doar unde reduc muncă reală.",
+      "Integrez LLM-uri pe fluxuri unde reduc muncă manuală: documente și automatizări.",
   },
 ] as const;
 
@@ -93,7 +93,7 @@ export function AboutTeaser() {
                 <BoldKeywords
                   tone="light"
                   keywords={aboutKeywords}
-                  text="Full-stack developer, focus frontend. Stack: React, Next.js, TypeScript."
+                  text="Full-stack developer. Focus frontend. Stack: React, Next.js, TypeScript."
                 />
               </RevealItem>
               <RevealItem
@@ -103,7 +103,7 @@ export function AboutTeaser() {
                 <BoldKeywords
                   tone="light"
                   keywords={aboutKeywords}
-                  text="Livrez UI tipizat, fluxuri multi-step și componente menținabile."
+                  text="UI tipizat, fluxuri multi-step, componente menținabile."
                 />
               </RevealItem>
               <RevealItem
@@ -113,7 +113,7 @@ export function AboutTeaser() {
                 <BoldKeywords
                   tone="light"
                   keywords={aboutKeywords}
-                  text="Backend NestJS / Spring Boot și integrări LLM pe fluxuri unde reduc muncă manuală."
+                  text="Backend NestJS / Spring Boot. Integrări LLM pe fluxuri unde reduc muncă manuală."
                 />
               </RevealItem>
             </Stagger>
@@ -140,7 +140,7 @@ export function AboutTeaser() {
               <BoldKeywords
                 tone="light"
                 keywords={aboutKeywords}
-                text="Full-stack developer, focus frontend. Stack: React, Next.js, TypeScript. Backend NestJS / Spring Boot și integrări LLM pe fluxuri unde reduc muncă manuală."
+                text="Full-stack developer. Focus frontend. Stack: React, Next.js, TypeScript. Backend NestJS / Spring Boot. Integrări LLM pe fluxuri unde reduc muncă manuală."
               />
             </RevealItem>
 
@@ -151,7 +151,7 @@ export function AboutTeaser() {
               <BoldKeywords
                 tone="light"
                 keywords={aboutKeywords}
-                text="Livrez UI tipizat, fluxuri multi-step, API-uri validate și componente pe care le poți menține."
+                text="UI tipizat, fluxuri multi-step, API-uri validate, componente menținabile."
               />
             </RevealItem>
 

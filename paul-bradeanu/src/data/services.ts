@@ -2,29 +2,29 @@ export const services = [
   {
     id: "presentation",
     titleBefore: "Site-uri de prezentare",
-    handWord: "premium",
+    handWord: "Next.js",
     titleAfter: "",
     summary:
-      "Site-uri clare și rapide, aliniate cu brandul și cu acțiunea dorită: contact, programare sau vânzare.",
+      "Site Next.js pentru prezentare. Pagini, tipografie, CTA: contact, programare sau vânzare.",
     deliverables: [
       {
-        title: "Direcție vizuală",
-        subtitle: "Tipografie și un stil vizual coerent pe tot site-ul.",
+        title: "Sistem vizual",
+        subtitle: "Tipografie, culoare și componente pe toate rutele.",
         icon: "palette",
       },
       {
-        title: "Structură de conținut",
-        subtitle: "Parcurs clar pentru recrutare, vânzare sau prezentare.",
+        title: "Structură de pagini",
+        subtitle: "Rute pentru recrutare, vânzare sau prezentare.",
         icon: "layout",
       },
       {
-        title: "Animații discrete",
-        subtitle: "Mișcare subtilă, accesibilă și stabilă pe mobil.",
+        title: "Animații",
+        subtitle: "Motion controlat. prefers-reduced-motion. Stabil pe mobil.",
         icon: "sparkles",
       },
       {
-        title: "Bază SEO tehnică",
-        subtitle: "Metadata, sitemap și performanță de la prima versiune.",
+        title: "SEO tehnic",
+        subtitle: "Metadata, sitemap, robots și performanță la lansare.",
         icon: "search",
       },
     ],
@@ -34,29 +34,29 @@ export const services = [
   {
     id: "platforms",
     titleBefore: "Aplicații web și platforme",
-    handWord: "personalizate",
+    handWord: "full-stack",
     titleAfter: "",
     summary:
-      "Produse cu autentificare, date, roluri și interfețe aliniate cu logica de business.",
+      "Aplicații cu autentificare, roluri, date și UI pe logica de business.",
     deliverables: [
       {
-        title: "Arhitectură frontend",
-        subtitle: "UI tipizat și API-uri gândite ca un singur sistem.",
+        title: "Frontend tipizat",
+        subtitle: "UI React / TypeScript și contracte API explicite.",
         icon: "layers",
       },
       {
         title: "Modele de date",
-        subtitle: "Fluxuri în mai mulți pași, cu stări clare.",
+        subtitle: "Fluxuri multi-step, cu stări explicite.",
         icon: "database",
       },
       {
         title: "Panouri admin",
-        subtitle: "Spații autentificate pentru operare zilnică.",
+        subtitle: "Zone autentificate pentru operare.",
         icon: "shield",
       },
       {
-        title: "Integrări externe",
-        subtitle: "Servicii terțe conectate prin API.",
+        title: "Integrări",
+        subtitle: "Servicii terțe prin API.",
         icon: "boxes",
       },
     ],
@@ -69,26 +69,26 @@ export const services = [
     handWord: "e-commerce",
     titleAfter: "",
     summary:
-      "Catalog, produs, coș, wishlist și checkout legate între ele, cu aceeași stare.",
+      "Catalog, produs, coș, wishlist și checkout pe aceeași stare.",
     deliverables: [
       {
-        title: "Catalog și filtrare",
-        subtitle: "Navigare rapidă prin produse și categorii.",
+        title: "Catalog și filtre",
+        subtitle: "Produse, categorii și filtrare.",
         icon: "filter",
       },
       {
-        title: "Coș și stare",
-        subtitle: "Stare locală sau backend, pregătită pentru checkout.",
+        title: "Coș",
+        subtitle: "Stare locală sau pe server, legată de checkout.",
         icon: "cart",
       },
       {
         title: "Checkout",
-        subtitle: "Flux demonstrativ sau integrat, cu pași clari.",
+        subtitle: "Flux demo sau integrat. Pași expliciți.",
         icon: "bag",
       },
       {
-        title: "Experiențe auxiliare",
-        subtitle: "Favorite, rutină și confirmare după comandă.",
+        title: "Funcții auxiliare",
+        subtitle: "Wishlist, rutină și confirmare de comandă.",
         icon: "sparkles",
       },
     ],
@@ -97,30 +97,30 @@ export const services = [
   },
   {
     id: "ui-motion",
-    titleBefore: "UI engineering și animații",
-    handWord: "interactive",
+    titleBefore: "UI engineering și",
+    handWord: "motion",
     titleAfter: "",
     summary:
-      "Interfețe cu animație controlată, fără să scadă claritatea, performanța sau accesibilitatea.",
+      "Motion controlat pe componente. Performanța și prefers-reduced-motion rămân în scope.",
     deliverables: [
       {
-        title: "Sistem de componente",
+        title: "Componente",
         subtitle: "Tokeni vizuali și UI reutilizabil.",
         icon: "layout",
       },
       {
         title: "Motion pe scroll",
-        subtitle: "Microinteracțiuni care ghidează, nu distrag.",
+        subtitle: "Microinteracțiuni pe scroll și hover.",
         icon: "sparkles",
       },
       {
-        title: "Versiune mobilă",
-        subtitle: "Layout pe mobil gândit de la început, nu doar micșorat.",
+        title: "Layout mobil",
+        subtitle: "Breakpoint-uri proprii, definite de la start.",
         icon: "palette",
       },
       {
         title: "Accesibilitate motion",
-        subtitle: "Respect pentru prefers-reduced-motion.",
+        subtitle: "prefers-reduced-motion activ.",
         icon: "shield",
       },
     ],
@@ -133,11 +133,11 @@ export const services = [
     handWord: "automatizare",
     titleAfter: "",
     summary:
-      "Conectez interfața la backend, LLM-uri și procesare acolo unde scurtează o operațiune.",
+      "Conectez UI-ul la backend. Integrez LLM-uri pe fluxuri unde reduc muncă manuală.",
     deliverables: [
       {
-        title: "API-uri clare",
-        subtitle: "NestJS / Node cu contracte explicite.",
+        title: "API-uri",
+        subtitle: "NestJS / Node. Contracte explicite.",
         icon: "layers",
       },
       {
@@ -147,12 +147,12 @@ export const services = [
       },
       {
         title: "Procesare asincronă",
-        subtitle: "Joburi și review uman unde e nevoie.",
+        subtitle: "Joburi și review uman acolo unde rezultatul cere verificare.",
         icon: "database",
       },
       {
-        title: "Automatizări practice",
-        subtitle: "Exporturi, rapoarte și automatizări care reduc munca manuală.",
+        title: "Automatizări",
+        subtitle: "Exporturi, rapoarte și pași repețiți scoși din fluxul manual.",
         icon: "boxes",
       },
     ],
@@ -165,26 +165,26 @@ export const services = [
     handWord: "mentenanță",
     titleAfter: "",
     summary:
-      "Audituri concrete, îmbunătățiri de performanță și mentenanță pentru produse care trebuie să rămână stabile.",
+      "Audit pe metadata, performanță și accesibilitate. Mentenanță pentru produse în producție.",
     deliverables: [
       {
         title: "Audit tehnic",
-        subtitle: "Metadata, sitemap, contrast și semnale SEO.",
+        subtitle: "Metadata, sitemap, contrast, robots.",
         icon: "search",
       },
       {
         title: "Performanță",
-        subtitle: "Imagini, LCP și încărcare mai rapidă.",
+        subtitle: "Imagini, LCP și timp de încărcare.",
         icon: "sparkles",
       },
       {
         title: "Accesibilitate",
-        subtitle: "Navigare din tastatură și corecturi concrete.",
+        subtitle: "Tastatură, contrast și corecturi punctuale.",
         icon: "shield",
       },
       {
-        title: "Documentație scurtă",
-        subtitle: "Ce rămâne de urmat după lansare.",
+        title: "Handover",
+        subtitle: "Note tehnice după lansare.",
         icon: "layout",
       },
     ],
@@ -197,28 +197,28 @@ export const serviceWorkflow = [
   {
     step: "01",
     title: "Discovery",
-    text: "Înțelegem obiectivul, audiența, constrângerile și ce trebuie să fie gata în prima versiune.",
+    text: "Stabilesc obiectivul, audiența, constrângerile și scope-ul pentru v1.",
     image: "/images/process/discovery-soft-v8.jpg",
     imageClass: "object-[center_64%] scale-[1.16] -translate-y-[6%]",
   },
   {
     step: "02",
     title: "Scope",
-    text: "Definim rutele, fluxurile și livrabilele. Separăm ce e necesar acum de ce poate aștepta.",
+    text: "Definesc rutele, fluxurile și livrabilele. Separ v1 de rest.",
     image: "/images/process/design-soft-v8.jpg",
     imageClass: "object-[center_62%] scale-[1.16] -translate-y-[5%]",
   },
   {
     step: "03",
-    title: "Design & implementare",
-    text: "Construim interfața și logica împreună, cu feedback scurt și iterații vizibile.",
+    title: "Design și implementare",
+    text: "Implementez UI-ul și logica. Iterații scurte, pe livrabile vizibile.",
     image: "/images/process/engineering-soft-v8.jpg",
     imageClass: "object-[center_60%] scale-[1.14] -translate-y-[3%]",
   },
   {
     step: "04",
-    title: "QA & lansare",
-    text: "Verificăm responsive, formulare, accesibilitate și pregătim deploy-ul.",
+    title: "QA și lansare",
+    text: "Verific responsive, formulare și accesibilitate. Pregătesc deploy-ul.",
     image: "/images/process/qa-soft-v8.jpg",
     imageClass: "object-[center_46%] scale-[1.12] translate-y-[4%]",
   },

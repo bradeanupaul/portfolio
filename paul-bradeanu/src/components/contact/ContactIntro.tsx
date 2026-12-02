@@ -6,7 +6,7 @@ import { motion, useReducedMotion, type Transition } from "motion/react";
 import { TypewriterHand } from "@/components/ui/TypewriterHand";
 import { siteConfig } from "@/lib/site";
 
-const HAND_TEXT = "hai să vorbim.";
+const HAND_TEXT = "scrie pe email.";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -84,7 +84,7 @@ export function ContactIntro() {
           Proiect sau angajare.
         </motion.span>
         <motion.span className="block" {...item(0.16, 18)}>
-          Îți răspund direct.
+          Răspund pe email.
         </motion.span>
         <motion.span className="mt-1 block" {...item(0.26, 8)}>
           <TypewriterHand
@@ -100,8 +100,8 @@ export function ContactIntro() {
         className="mt-2.5 max-w-md text-[15px] leading-relaxed text-[var(--muted-on-dark)] sm:mt-3 sm:text-sm"
         {...item(0.4)}
       >
-        Scrie despre un proiect sau despre o oportunitate de angajare. Dacă
-        trimiterea automată nu e configurată, formularul deschide un email.
+        Proiect sau angajare. Dacă trimiterea automată nu e configurată,
+        formularul deschide un email.
       </motion.p>
 
       <motion.ul

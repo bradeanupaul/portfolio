@@ -340,7 +340,7 @@ export function CaseStudyView({
             >
               {project.audit
                 ? `Audit măsurat pe ${project.audit.testedUrl} (${project.audit.device}).`
-                : "Scoruri Lighthouse măsurate în laborator, aliniate cu checklist-ul tehnic al proiectului."}
+                : "Scoruri Lighthouse măsurate în laborator, pe checklist-ul tehnic al proiectului."}
             </RevealItem>
             <ul className="mt-6 space-y-2 text-sm text-[var(--muted-on-dark)]">
               {[
@@ -455,22 +455,21 @@ export function CaseStudyView({
                 delay={0.02}
                 className="font-hand hand-accent text-[var(--accent-hover)]"
               >
-                hai să construim
+                scrie pe email
               </RevealItem>
               <RevealItem
                 as="p"
                 delay={0.08}
                 className="mt-2 text-2xl font-semibold tracking-tight text-[var(--ink-on-dark)] md:text-3xl"
               >
-                Vrei ceva similar?
+                Proiect similar.
               </RevealItem>
               <RevealItem
                 as="p"
                 delay={0.14}
                 className="mt-2 max-w-md text-sm text-[var(--muted-on-dark)] md:text-[12px]"
               >
-                Spune-mi pe scurt despre proiect și îți răspund cu următorii
-                pași.
+                Scrie tipul de produs, stack și termen.
               </RevealItem>
             </div>
             <RevealItem delay={0.18} className="flex flex-wrap gap-2">
@@ -490,7 +489,7 @@ export function CaseStudyView({
                 icon={MessageCircle}
                 showArrow
               >
-                Hai să discutăm
+                Contact
               </ButtonLink>
             </RevealItem>
           </div>

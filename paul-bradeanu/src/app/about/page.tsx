@@ -19,7 +19,7 @@ export const metadata = buildMetadata({
   title: "Despre",
   path: "/about",
   description:
-    "Despre Paul Brădeanu: full-stack developer cu focus pe frontend, UX, arhitectură menținabilă și integrări AI.",
+    "Paul Brădeanu, full-stack developer. Frontend React, Next.js, TypeScript. Backend NestJS și Spring Boot. Integrări LLM.",
 });
 
 const aboutKeywords = [
@@ -30,12 +30,10 @@ const aboutKeywords = [
   "NestJS",
   "Spring Boot",
   "PostgreSQL",
-  "AI",
-  "interfață",
-  "arhitectură",
-  "backend",
-  "utilizator",
-  "automatizarea",
+  "LLM",
+  "UI",
+  "server",
+  "validare",
 ];
 
 const focusKeywords = [
@@ -43,9 +41,9 @@ const focusKeywords = [
   "tipografie",
   "mobil",
   "Componente",
-  "tipizate",
-  "API-uri",
-  "modele",
+  "date",
+  "API",
+  "LLM-uri",
   "documente",
   "analiză",
   "validare",
@@ -56,19 +54,19 @@ const focusAreas = [
   {
     icon: Code2,
     title: "Calitate UX",
-    text: "Fluxuri clare, tipografie lizibilă, stări vizibile și layout pe mobil gândit de la început.",
+    text: "Fluxuri explicite, tipografie lizibilă, stări vizibile. Layout mobil definit de la start.",
     image: "/images/about/about-ux-v2.jpg",
   },
   {
     icon: Layers3,
     title: "Arhitectură menținabilă",
-    text: "Componente, date tipizate, API-uri explicite și decizii care rămân ușor de citit după câteva luni.",
+    text: "Componente reutilizabile, date tipizate, contracte API explicite.",
     image: "/images/about/about-architecture-v2.jpg",
   },
   {
     icon: Sparkles,
     title: "AI pragmatic",
-    text: "Integrez modele doar unde scurtează muncă reală: documente, analiză, validare asistată, automatizări.",
+    text: "Integrez LLM-uri pe fluxuri unde reduc muncă manuală: documente, analiză, validare, automatizări.",
     image: "/images/about/about-ai-v2.jpg",
   },
 ] as const;
@@ -128,7 +126,7 @@ export default function AboutPage() {
               >
                 <BoldKeywords
                   keywords={aboutKeywords}
-                  text="Construiesc aplicații web cu focus frontend: React, Next.js, TypeScript. Backend în NestJS sau Spring Boot, PostgreSQL și integrări LLM pe fluxuri unde reduc muncă manuală."
+                  text="Aplicații web, focus frontend: React, Next.js, TypeScript. Backend NestJS sau Spring Boot, PostgreSQL. Integrări LLM pe fluxuri unde reduc muncă manuală."
                 />
               </RevealItem>
             </Stagger>
@@ -166,7 +164,7 @@ export default function AboutPage() {
             >
               <BoldKeywords
                 keywords={aboutKeywords}
-                text="Construiesc aplicații web cu focus frontend: React, Next.js, TypeScript. Backend în NestJS sau Spring Boot, PostgreSQL și integrări LLM pe fluxuri unde reduc muncă manuală."
+                text="Aplicații web, focus frontend: React, Next.js, TypeScript. Backend NestJS sau Spring Boot, PostgreSQL. Integrări LLM pe fluxuri unde reduc muncă manuală."
               />
             </RevealItem>
             <RevealItem
@@ -175,7 +173,7 @@ export default function AboutPage() {
             >
               <BoldKeywords
                 keywords={aboutKeywords}
-                text="UI și arhitectură la același standard: tipuri explicite, validare, stări clare pe client și pe server."
+                text="Aceleași reguli pe UI și pe server: tipuri explicite, validare, stări explicite."
               />
             </RevealItem>
             <RevealItem className="mt-4 flex w-full flex-col gap-2 sm:mt-5">

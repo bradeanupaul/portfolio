@@ -8,11 +8,10 @@ export default function NotFound() {
       <Reveal>
         <p className="eyebrow">404</p>
         <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-tight text-[var(--ink-on-dark)]">
-          Pagina pe care o cauți nu există.
+          Pagina nu există.
         </h1>
         <p className="mt-4 max-w-lg text-[var(--muted-on-dark)]">
-          Poate a fost mutată sau linkul este incomplet. Poți reveni acasă sau
-          poți explora proiectele.
+          Link incomplet sau rută mutată.
         </p>
         <div className="mt-8 flex flex-wrap gap-2">
           <ButtonLink href="/" icon={Home} showArrow>

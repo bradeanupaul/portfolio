@@ -39,15 +39,14 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 const serviceKeywords = [
-  "brandul",
+  "Next.js",
+  "CTA",
   "autentificare",
   "business",
   "catalog",
-  "checkout",
   "coș",
   "wishlist",
-  "platformă",
-  "proiectului",
+  "checkout",
 ];
 
 const teaserImages: Record<string, string> = {
@@ -67,8 +66,8 @@ export function ServicesTeaser() {
       <div className="container-shell relative">
         <SectionHeading
           eyebrow="Servicii"
-          title="Ce pot livra pentru un proiect"
-          description="Site-uri, platforme și magazine online, la același standard ca proiectele din portofoliu."
+          title="Site-uri, platforme, magazine"
+          description="Prezentare, aplicații cu autentificare și e-commerce. Același stack ca în portofoliu."
         />
 
         <SnapCarousel
@@ -148,7 +147,7 @@ export function ServicesTeaser() {
                       showArrow
                       className="w-full justify-center sm:w-auto"
                     >
-                      Discută proiectul
+                      Contact
                     </ButtonLink>
                   </div>
                 </div>
@@ -166,7 +165,7 @@ export function ServicesTeaser() {
             showArrow
             className="w-full justify-center !px-0 sm:w-auto"
           >
-            Toate serviciile
+            Lista de servicii
           </ButtonLink>
         </Reveal>
       </div>

@@ -8,7 +8,7 @@ export const metadata = buildMetadata({
   title: "Contact",
   path: "/contact",
   description:
-    "Contactează-l pe Paul Brădeanu pentru un proiect sau o oportunitate profesională.",
+    "Contact Paul Brădeanu: proiect sau angajare.",
 });
 
 export default function ContactPage() {

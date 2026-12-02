@@ -48,14 +48,11 @@ const toolkitKeywords = [
   "Gemini",
   "OpenAI",
   "Stripe",
-  "LLM",
+  "LLM-uri",
   "REST",
-  "API",
-  "motion",
-  "accesibilitatea",
-  "interfețe",
-  "Backendul",
+  "API-uri",
   "tenant",
+  "Motion",
 ];
 
 export function Toolkit() {
@@ -71,8 +68,8 @@ export function Toolkit() {
       <div className="container-shell">
         <SectionHeading
           eyebrow="Toolkit"
-          title="Tehnologii pe care le folosesc în practică"
-          description="Grupate pe rol, cu context din proiecte reale."
+          title="Stack folosit în proiecte"
+          description="Frontend, backend, date, AI. Context din proiecte livrate."
         />
 
         {/* Mobile */}

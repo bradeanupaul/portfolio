@@ -31,8 +31,13 @@ const experienceKeywords = [
   "DACH",
   "full stack",
   "AI",
-  "editor",
-  "multi tenancy",
+  "Editor",
+  "tenant",
+  "PDF",
+  "Excel",
+  "CSV",
+  "VPS",
+  "multi-step",
 ];
 
 const roleIcons: Record<string, LucideIcon> = {

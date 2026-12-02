@@ -26,7 +26,7 @@ const featureSets: Record<string, { icon: typeof FileSearch; label: string }[]> 
     { icon: Database, label: "Servicii REST pe Spring Boot" },
     { icon: Workflow, label: "Cheltuieli, bugete, rapoarte" },
     { icon: ShieldCheck, label: "Documentație OpenAPI" },
-    { icon: FileSearch, label: "PostgreSQL ca sursă de adevăr" },
+    { icon: FileSearch, label: "PostgreSQL pentru date" },
   ],
 };
 
@@ -36,8 +36,8 @@ export function SoftwareProjects() {
       <div className="container-shell">
         <SectionHeading
           eyebrow="Software"
-          title="Proiecte de inginerie"
-          description="Platforme cu backend, AI și logică de business, separate de site-urile demo."
+          title="Proiecte software"
+          description="Backend, AI și logică de business. Separate de site-urile demo."
         />
 
         <SnapCarousel
@@ -162,7 +162,7 @@ export function SoftwareProjects() {
             showArrow
             className="w-full justify-center !px-0 sm:w-auto"
           >
-            Detalii în pagina de experiență
+            Pagina de experiență
           </ButtonLink>
         </Reveal>
       </div>

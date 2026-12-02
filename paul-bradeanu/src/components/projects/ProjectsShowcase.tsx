@@ -373,7 +373,7 @@ export function ProjectsShowcase() {
                       variants={reduceMotion ? undefined : staggerItem}
                       className="font-semibold text-[15px] tracking-[0.16em] text-[var(--text-muted)]"
                     >
-                      Capabilități cheie
+                      Capabilități
                     </motion.p>
                     <ul className="mt-5 space-y-5">
                       {current.capabilities.slice(0, 4).map((item, index) => (
@@ -428,8 +428,7 @@ function ProductHighlights({ project }: { project: Project }) {
           delay={0.14}
           className="mt-2 text-sm text-[var(--text-secondary)] md:mt-3 md:text-lg"
         >
-          Părțile centrale ale produsului, din navigarea reală. Screenshot pe o
-          parte, explicație pe cealaltă.
+          Secțiuni din navigarea aplicației. Screenshot și descriere.
         </RevealItem>
       </div>
 

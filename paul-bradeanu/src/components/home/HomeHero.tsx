@@ -25,8 +25,8 @@ function useIsDesktopLaptop() {
   );
 }
 
-// Break before "implementare" so the finished word never jumps mid-type.
-const HAND_TEXT = "de la idee la\nimplementare.";
+// Break before the last line so the finished word never jumps mid-type.
+const HAND_TEXT = "cu backend și\nintegrări LLM.";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -81,10 +81,10 @@ export function HomeHero() {
 
       <h1 className="font-display mt-2 text-[clamp(1.25rem,5vw+0.15rem,1.55rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-[var(--text-primary)] md:mt-3 md:text-[clamp(1.85rem,4.2vw+0.4rem,3.35rem)] md:leading-[1.08] lg:mt-4">
         <motion.span className="block" {...item(0.18, 16)}>
-          Construiesc
+          Aplicații web
         </motion.span>
         <motion.span className="block" {...item(0.28, 16)}>
-          produse digitale
+          în React și Next.js
         </motion.span>
         <motion.span className="mt-0.5 block md:mt-1" {...item(0.42, 8)}>
           <TypewriterHand
@@ -100,8 +100,8 @@ export function HomeHero() {
         className="mt-2.5 max-w-lg text-[12px] leading-relaxed text-[var(--text-secondary)] md:mt-4 md:text-base lg:mt-5 lg:text-lg"
         {...item(0.72)}
       >
-        Sunt Paul Brădeanu. Construiesc aplicații web în React, Next.js și
-        TypeScript, de la interfață până la backend și integrări AI.
+        Paul Brădeanu. Full-stack, focus frontend. React, Next.js, TypeScript.
+        Backend și integrări LLM.
       </motion.p>
 
       <motion.div
@@ -114,7 +114,7 @@ export function HomeHero() {
           showArrow
           className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
         >
-          Explorează proiectele
+          Proiecte
         </ButtonLink>
         <ButtonLink
           href="/experience"
@@ -122,7 +122,7 @@ export function HomeHero() {
           icon={BriefcaseBusiness}
           className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
         >
-          Experiența profesională
+          Experiență
         </ButtonLink>
       </motion.div>
 
@@ -181,7 +181,7 @@ export function HomeHero() {
           />
         </span>
         <span className="font-nav inline-flex items-center gap-1.5 text-[15px] tracking-[0.18em] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] sm:text-xs">
-          Descoperă proiectele
+          Proiecte
           <ArrowDown className="h-3 w-3 opacity-65" strokeWidth={1.4} />
         </span>
       </Link>
