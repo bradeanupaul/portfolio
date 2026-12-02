@@ -86,10 +86,10 @@ export default function AboutPage() {
           id="profile"
           className="scroll-mt-24 lg:grid lg:grid-cols-[220px_1fr] lg:items-stretch lg:gap-10"
         >
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5 lg:contents">
+          <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-start sm:gap-5 sm:text-left lg:contents">
             <Reveal
               variant="scaleIn"
-              className="relative w-full max-w-[200px] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:w-[148px] sm:max-w-none lg:mx-0 lg:h-auto lg:min-h-0 lg:w-full lg:max-w-none lg:self-stretch lg:rounded-2xl"
+              className="relative mx-auto w-[148px] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:mx-0 sm:w-[148px] lg:mx-0 lg:h-auto lg:min-h-0 lg:w-full lg:max-w-none lg:self-stretch lg:rounded-2xl"
             >
               <div className="relative aspect-[4/5] w-full lg:absolute lg:inset-0 lg:aspect-auto">
                 <Image
@@ -98,13 +98,13 @@ export default function AboutPage() {
                   fill
                   priority
                   className="object-cover object-[50%_18%]"
-                  sizes="(max-width: 640px) 200px, (max-width: 1024px) 148px, 220px"
+                  sizes="(max-width: 1024px) 148px, 220px"
                 />
               </div>
             </Reveal>
 
             <Stagger
-              className="min-w-0 flex-1 lg:hidden"
+              className="min-w-0 w-full flex-1 lg:hidden"
               stagger={0.05}
               wrap={false}
             >
@@ -113,11 +113,11 @@ export default function AboutPage() {
               </RevealItem>
               <RevealItem
                 as="h1"
-                className="mt-1.5 text-[1.65rem] font-semibold leading-tight tracking-tight text-[var(--ink-on-dark)]"
+                className="mt-1.5 text-[1.35rem] font-semibold leading-tight tracking-tight text-[var(--ink-on-dark)]"
               >
                 {siteConfig.name}
               </RevealItem>
-              <RevealItem as="p" className="mt-1 text-[15px] text-[var(--accent)]">
+              <RevealItem as="p" className="mt-1 text-[11.5px] text-[var(--accent)]">
                 {siteConfig.roleShort}
               </RevealItem>
             </Stagger>
@@ -151,7 +151,7 @@ export default function AboutPage() {
 
             <RevealItem
               as="p"
-              className="max-w-2xl text-[13.5px] leading-relaxed text-[var(--muted-on-dark)] md:text-base lg:mt-4"
+              className="max-w-2xl text-[12px] leading-relaxed text-[var(--muted-on-dark)] md:text-base lg:mt-4"
             >
               <BoldKeywords
                 keywords={aboutKeywords}
@@ -160,14 +160,14 @@ export default function AboutPage() {
             </RevealItem>
             <RevealItem
               as="p"
-              className="mt-2.5 max-w-2xl text-[13.5px] leading-relaxed text-[var(--muted-on-dark)] md:mt-3 md:text-base"
+              className="mt-2.5 max-w-2xl text-[12px] leading-relaxed text-[var(--muted-on-dark)] md:mt-3 md:text-base"
             >
               <BoldKeywords
                 keywords={aboutKeywords}
                 text="Interfața și arhitectura stau la același standard. Un ecran frumos fără structură clară nu ține. Un backend solid fără grijă pentru utilizator, nici atât."
               />
             </RevealItem>
-            <RevealItem className="mt-4 flex w-full flex-col gap-2 sm:mt-5 sm:flex-row sm:flex-wrap">
+            <RevealItem className="mt-4 flex w-full flex-col gap-2 sm:mt-5">
               <ButtonLink
                 href="/experience"
                 icon={BriefcaseBusiness}
@@ -176,23 +176,25 @@ export default function AboutPage() {
               >
                 Experiență & studii
               </ButtonLink>
-              <a
-                href={siteConfig.cvUrl}
-                download
-                className="btn btn-secondary min-w-0 w-full justify-center sm:w-auto sm:flex-none"
-              >
-                <Download className="h-3.5 w-3.5" aria-hidden />
-                <span>Descarcă CV</span>
-              </a>
-              <ButtonLink
-                href="/contact"
-                variant="secondary"
-                icon={MessageCircle}
-                showArrow
-                className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
-              >
-                Contact
-              </ButtonLink>
+              <div className="flex w-full gap-2">
+                <a
+                  href={siteConfig.cvUrl}
+                  download
+                  className="btn btn-secondary min-w-0 flex-1 justify-center sm:flex-none"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden />
+                  <span>Descarcă CV</span>
+                </a>
+                <ButtonLink
+                  href="/contact"
+                  variant="secondary"
+                  icon={MessageCircle}
+                  showArrow
+                  className="min-w-0 flex-1 justify-center sm:flex-none"
+                >
+                  Contact
+                </ButtonLink>
+              </div>
             </RevealItem>
           </Stagger>
         </div>
@@ -201,7 +203,7 @@ export default function AboutPage() {
           <SnapCarousel
             ariaLabel="Focus profesional"
             trackClassName="max-md:-mx-3 max-md:px-3 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:snap-none md:pb-0"
-            slideClassName="h-full max-md:w-[min(calc(100vw-2rem),300px)] md:w-auto md:min-w-0 md:shrink md:snap-none"
+            slideClassName="h-full max-md:w-[min(78vw,280px)] md:w-auto md:min-w-0 md:shrink md:snap-none"
             dotsHideFrom="md"
           >
             {focusAreas.map((item) => (

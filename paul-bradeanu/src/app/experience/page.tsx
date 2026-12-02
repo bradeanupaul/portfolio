@@ -2,7 +2,6 @@ import {
   Bot,
   BriefcaseBusiness,
   Database,
-  GraduationCap,
   LayoutTemplate,
   Download,
   FolderGit2,
@@ -70,7 +69,7 @@ export default function ExperiencePage() {
           </RevealItem>
           <RevealItem
             as="p"
-            className="mt-3 max-w-2xl text-[13.5px] text-[var(--muted-on-dark)] md:mt-4 md:text-lg"
+            className="mt-3 max-w-2xl text-[12px] text-[var(--muted-on-dark)] md:mt-4 md:text-lg"
           >
             Pentru hiring managers: un rezumat clar al rolurilor, tehnologiilor
             și proiectelor software, fără metrici inventate.
@@ -137,7 +136,7 @@ export default function ExperiencePage() {
             className="mt-5 md:mt-8"
             ariaLabel="Grupuri tehnologii"
             trackClassName="max-md:-mx-3 max-md:px-3 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:snap-none md:pb-0"
-            slideClassName="h-full max-md:w-[min(calc(100vw-2.5rem),340px)] md:w-auto md:min-w-0 md:shrink md:snap-none"
+            slideClassName="h-full max-md:w-[min(78vw,300px)] md:w-auto md:min-w-0 md:shrink md:snap-none"
             dotsHideFrom="md"
           >
             {skillGroups.map((group, index) => {
@@ -227,29 +226,19 @@ export default function ExperiencePage() {
         </div>
 
         <div id="education" className="mt-10 scroll-mt-24 md:mt-16">
-          <div className="flex items-center gap-3">
-            <RevealItem variant="pop">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[linear-gradient(145deg,#258cff,#1476ef)] text-white md:h-10 md:w-10 md:rounded-2xl">
-                <GraduationCap className="h-4 w-4 md:h-5 md:w-5" aria-hidden />
-              </span>
-            </RevealItem>
-            <div>
-              <RevealItem
-                as="h2"
-                delay={0.06}
-                className="section-title text-[var(--ink-on-dark)]"
-              >
-                Studii
-              </RevealItem>
-              <RevealItem
-                as="p"
-                delay={0.12}
-                className="mt-1 text-sm text-[var(--text-secondary)]"
-              >
-                De la liceu la master.
-              </RevealItem>
-            </div>
-          </div>
+          <RevealItem
+            as="h2"
+            className="section-title text-[var(--ink-on-dark)]"
+          >
+            Studii
+          </RevealItem>
+          <RevealItem
+            as="p"
+            delay={0.06}
+            className="mt-1 text-sm text-[var(--text-secondary)]"
+          >
+            De la liceu la master.
+          </RevealItem>
           <EducationRoadmap />
         </div>
 
@@ -273,7 +262,7 @@ export default function ExperiencePage() {
             className="mt-5 md:mt-8"
             ariaLabel="Proiecte software"
             trackClassName="max-lg:-mx-3 max-lg:px-3 lg:grid lg:grid-cols-2 lg:gap-5 lg:overflow-visible lg:snap-none lg:pb-0"
-            slideClassName="h-full max-lg:w-[min(calc(100vw-2.5rem),340px)] lg:w-auto lg:min-w-0 lg:shrink lg:snap-none"
+            slideClassName="h-full max-lg:w-[min(78vw,300px)] lg:w-auto lg:min-w-0 lg:shrink lg:snap-none"
           >
             {softwareProjects.map((project) => {
               const image =

@@ -36,7 +36,7 @@ export function CaseStudyHighlights({
       <RevealItem
         as="p"
         delay={0.14}
-        className="mt-3 max-w-2xl text-[13.5px] leading-relaxed text-[var(--muted-on-dark)] md:text-base"
+        className="mt-3 max-w-2xl text-[12px] leading-relaxed text-[var(--muted-on-dark)] md:text-base"
       >
         Părțile centrale ale produsului, din navigarea reală. Screenshot pe o
         parte, explicație pe cealaltă.
@@ -93,7 +93,7 @@ export function CaseStudyHighlights({
                   as="p"
                   delay={0.18}
                   variant={textVariant}
-                  className="mt-4 max-w-md text-[13.5px] leading-relaxed text-[var(--muted-on-dark)] md:text-base"
+                  className="mt-4 max-w-md text-[12px] leading-relaxed text-[var(--muted-on-dark)] md:text-base"
                 >
                   <BoldKeywords text={item.body} keywords={showcaseKeywords} />
                 </RevealItem>
@@ -106,7 +106,7 @@ export function CaseStudyHighlights({
                       variant={textVariant}
                       className="min-h-[3.25rem]"
                     >
-                      <p className="text-sm font-semibold text-[var(--ink-on-dark)] md:text-[13.5px]">
+                      <p className="text-sm font-semibold text-[var(--ink-on-dark)] md:text-[12px]">
                         <BoldKeywords
                           text={point.title}
                           keywords={showcaseKeywords}

@@ -65,14 +65,16 @@ function SemiGauge({
   label,
   blurb,
   reduceMotion,
+  delay = 0,
 }: {
   value: number;
   label: string;
   blurb: string;
   reduceMotion: boolean | null;
+  delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.55 });
+  const inView = useInView(ref, { once: true, amount: 0.35 });
   const motionValue = useMotionValue(0);
   const spring = useSpring(motionValue, {
     stiffness: 52,
@@ -81,26 +83,38 @@ function SemiGauge({
   });
   const [display, setDisplay] = useState(0);
   const [arcProgress, setArcProgress] = useState(0);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (!inView) return;
     if (reduceMotion) {
+      setVisible(true);
       motionValue.set(value);
       setDisplay(value);
       setArcProgress(value / 100);
       return;
     }
-    motionValue.set(0);
-    const t1 = window.setTimeout(
-      () => motionValue.set(Math.min(100, value + 6)),
-      40,
-    );
-    const t2 = window.setTimeout(() => motionValue.set(value), 520);
+
+    let t1: number | undefined;
+    let t2: number | undefined;
+    let t3: number | undefined;
+    const start = window.setTimeout(() => {
+      setVisible(true);
+      motionValue.set(0);
+      t1 = window.setTimeout(
+        () => motionValue.set(Math.min(100, value + 6)),
+        40,
+      );
+      t2 = window.setTimeout(() => motionValue.set(value), 520);
+    }, delay);
+
     return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
+      window.clearTimeout(start);
+      if (t1) window.clearTimeout(t1);
+      if (t2) window.clearTimeout(t2);
+      if (t3) window.clearTimeout(t3);
     };
-  }, [inView, value, reduceMotion, motionValue]);
+  }, [inView, value, reduceMotion, motionValue, delay]);
 
   useEffect(() => {
     const unsub = spring.on("change", (latest) => {
@@ -117,7 +131,11 @@ function SemiGauge({
   const tipY = CY - Math.sin(angle) * NEEDLE_LEN;
 
   return (
-    <div ref={ref} className="flex flex-col items-center text-center">
+    <div
+      ref={ref}
+      className="flex flex-col items-center text-center transition-opacity duration-300"
+      style={{ opacity: visible || reduceMotion ? 1 : 0.2 }}
+    >
       <svg
         width={VIEW_W}
         height={VIEW_H}
@@ -153,10 +171,10 @@ function SemiGauge({
         <circle cx={CX} cy={CY} r={2} fill="#F8FAFD" />
       </svg>
 
-      <p className="font-display mt-1 text-[1.7rem] font-semibold leading-none tracking-[-0.04em] text-[var(--text-primary)] md:text-[1.9rem]">
+      <p className="font-display mt-1 text-[1.35rem] font-semibold leading-none tracking-[-0.04em] text-[var(--text-primary)] md:text-[1.9rem]">
         {display}
       </p>
-      <p className="mt-1.5 max-w-[7.5rem] font-nav text-[12px] font-semibold uppercase leading-tight tracking-[0.08em] text-[var(--text-primary)] sm:text-[13px]">
+      <p className="mt-1 max-w-[7.5rem] font-nav text-[10px] font-semibold uppercase leading-tight tracking-[0.08em] text-[var(--text-primary)] sm:text-[13px]">
         {label}
       </p>
       <p className="mt-1 hidden max-w-[9rem] text-[14px] leading-snug text-[var(--text-muted)] sm:block sm:text-[15px]">
@@ -183,13 +201,14 @@ export function DemoAuditRings({ audit }: { audit: ProjectAudit }) {
         </p>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-3">
-        {METRICS.map((item) => (
+        {METRICS.map((item, index) => (
           <SemiGauge
             key={`${formLabel}-${item.key}`}
             value={scores[item.key]}
             label={item.label}
             blurb={item.blurb}
             reduceMotion={reduceMotion}
+            delay={index * 320}
           />
         ))}
       </div>

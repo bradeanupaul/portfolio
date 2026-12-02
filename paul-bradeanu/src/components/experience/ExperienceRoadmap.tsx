@@ -131,7 +131,7 @@ function TypeLine({
   active,
   reduceMotion,
   className,
-  speed = 16,
+  speed = 8,
   onComplete,
 }: {
   text: string;
@@ -225,8 +225,8 @@ export function ExperienceRoadmap({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const inView = useInView(rootRef, {
     once: true,
-    amount: 0.28,
-    margin: "0px 0px -8% 0px",
+    amount: 0.12,
+    margin: "0px 0px 25% 0px",
   });
 
   const entries = useMemo(() => buildEntries(compact), [compact]);
@@ -311,7 +311,7 @@ export function ExperienceRoadmap({
         if (cancelled) return;
 
         activeAnim = animate(progress, entries[i].t, {
-          duration: i === 0 ? 0.85 : 1.1,
+          duration: i === 0 ? 0.45 : 0.55,
           ease: [0.22, 1, 0.36, 1],
         });
         await activeAnim.finished;
@@ -321,15 +321,15 @@ export function ExperienceRoadmap({
         // Ensure lit even if motion event skipped a frame
         setRevealed((prev) => new Set(prev).add(i));
 
-        const typeMs = Math.min(entries[i].summary.length * 16, 2200);
-        const bulletsMs = 180 + entries[i].highlights.length * 120;
+        const typeMs = Math.min(entries[i].summary.length * 8, 1100);
+        const bulletsMs = 100 + entries[i].highlights.length * 70;
         await wait(typeMs + bulletsMs);
       }
 
       // Finish the bar to "prezent"
       if (!cancelled) {
         activeAnim = animate(progress, 1, {
-          duration: 0.9,
+          duration: 0.45,
           ease: [0.22, 1, 0.36, 1],
         });
         await activeAnim.finished;
@@ -534,7 +534,7 @@ export function ExperienceRoadmap({
                     {entry.location}
                   </p>
 
-                  <div className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] md:text-[13.5px]">
+                  <div className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] md:text-[12px]">
                     {open ? (
                       <TypeLine
                         text={entry.summary}

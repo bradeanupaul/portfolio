@@ -40,7 +40,7 @@ export default function ServicesPage() {
           </RevealItem>
           <RevealItem
             as="p"
-            className="mt-3 max-w-2xl text-[13.5px] text-[var(--muted-on-dark)] md:mt-5 md:text-base lg:text-lg"
+            className="mt-3 max-w-2xl text-[12px] text-[var(--muted-on-dark)] md:mt-5 md:text-base lg:text-lg"
           >
             Pentru clienți și proiecte PFA. Fără prețuri inventate, fără
             garanții de ranking și fără testimoniale fabricate. Doar ce pot
@@ -146,7 +146,7 @@ export default function ServicesPage() {
             </RevealItem>
             <RevealItem
               as="p"
-              className="max-w-xl text-[13.5px] text-[var(--muted-on-dark)] md:text-base sm:basis-full"
+              className="max-w-xl text-[12px] text-[var(--muted-on-dark)] md:text-base sm:basis-full"
             >
               Patru etape vizibile, cu feedback scurt și livrabile clare la
               fiecare pas.
@@ -167,7 +167,7 @@ export default function ServicesPage() {
             className="mt-8 md:mt-10"
             ariaLabel="Pași proces"
             trackClassName="max-lg:-mx-3 max-lg:px-3 lg:grid lg:grid-cols-2 lg:gap-5 lg:overflow-visible lg:snap-none lg:pb-0 xl:grid-cols-4"
-            slideClassName="h-full max-lg:w-[min(calc(100vw-2.5rem),300px)] lg:w-auto lg:min-w-0 lg:shrink lg:snap-none"
+            slideClassName="h-full max-lg:w-[min(78vw,280px)] lg:w-auto lg:min-w-0 lg:shrink lg:snap-none"
           >
             {serviceWorkflow.map((step) => (
               <Reveal

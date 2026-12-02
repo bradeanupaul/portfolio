@@ -67,8 +67,8 @@
 html {
   scroll-behavior: auto;
   overflow-x: clip;
-  /* Mobile stays at browser default; desktop bumps rem scale. */
-  font-size: 100%;
+  /* Phone: denser type. Desktop keeps the larger rem scale. */
+  font-size: 87.5%; /* 14px when the browser default is 16px */
 }
 
 @media (min-width: 768px) {
@@ -299,9 +299,9 @@ h3,
 
 .eyebrow {
   font-family: var(--font-dm-sans), "DM Sans", sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent-hover);
 }
@@ -315,8 +315,8 @@ h3,
 
 .section-title {
   font-family: var(--font-syne), Syne, sans-serif;
-  font-size: clamp(1.45rem, 5.2vw + 0.35rem, 1.85rem);
-  line-height: 1.15;
+  font-size: clamp(1.2rem, 4.6vw + 0.25rem, 1.5rem);
+  line-height: 1.18;
   letter-spacing: -0.035em;
   font-weight: 700;
 }
@@ -380,10 +380,10 @@ h3,
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  min-height: 36px;
-  padding: 0.4rem 0.85rem;
+  min-height: 34px;
+  padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
   overflow: hidden;

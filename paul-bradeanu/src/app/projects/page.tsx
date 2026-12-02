@@ -31,7 +31,7 @@ export default function ProjectsPage() {
           <RevealItem
             as="p"
             delay={0.14}
-            className="max-w-md text-[13.5px] text-[var(--muted-on-dark)] md:text-base lg:justify-self-end"
+            className="max-w-md text-[12px] text-[var(--muted-on-dark)] md:text-base lg:justify-self-end"
           >
             <BoldKeywords
               text="Branduri fictive, folosite ca să arăt designul, fluxurile și detaliile de produs. Pentru recrutare, poți sări direct la experiență."

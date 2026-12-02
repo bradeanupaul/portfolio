@@ -20,6 +20,13 @@ type SnapCarouselProps = {
   ariaLabel?: string;
 };
 
+const peekInactive: Record<NonNullable<SnapCarouselProps["dotsHideFrom"]>, string> =
+  {
+    md: "max-md:opacity-40 max-md:blur-[1.5px] max-md:saturate-50 max-md:scale-[0.985]",
+    lg: "max-lg:opacity-40 max-lg:blur-[1.5px] max-lg:saturate-50 max-lg:scale-[0.985]",
+    xl: "max-xl:opacity-40 max-xl:blur-[1.5px] max-xl:saturate-50 max-xl:scale-[0.985]",
+  };
+
 export function SnapCarousel({
   children,
   trackClassName,
@@ -112,7 +119,11 @@ export function SnapCarousel({
             aria-roledescription="slide"
             aria-label={`${index + 1} din ${items.length}`}
             className={cn(
-              "mobile-snap-slide w-[min(calc(100vw-2rem),340px)] shrink-0 snap-center [&>*]:h-full",
+              // Leave a peek of the next card so swipe is discoverable.
+              "mobile-snap-slide w-[min(78vw,300px)] shrink-0 snap-center transition-[opacity,filter,transform] duration-300 [&>*]:h-full",
+              index === active
+                ? "opacity-100 blur-0 saturate-100"
+                : peekInactive[dotsHideFrom],
               slideClassName,
             )}
           >

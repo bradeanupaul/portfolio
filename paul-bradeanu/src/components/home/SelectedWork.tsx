@@ -152,7 +152,7 @@ function ProjectWorkRow({
                   <RevealItem
                     as="p"
                     delay={0.16}
-                    className="mt-2 text-[13.5px] leading-relaxed text-[var(--text-secondary)] md:mt-3 md:text-base"
+                    className="mt-2 text-[12px] leading-relaxed text-[var(--text-secondary)] md:mt-3 md:text-base"
                   >
                     {project.tagline}
                   </RevealItem>

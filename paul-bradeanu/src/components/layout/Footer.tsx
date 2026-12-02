@@ -95,7 +95,7 @@ export function Footer() {
 
         <div>
           <p className="eyebrow mb-4">Navigare</p>
-          <ul className="space-y-2.5 text-[13.5px] md:text-[17px] text-[var(--text-secondary)]">
+          <ul className="space-y-2.5 text-[12px] md:text-[17px] text-[var(--text-secondary)]">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="hover:text-[var(--text-primary)]">
@@ -113,7 +113,7 @@ export function Footer() {
 
         <div>
           <p className="eyebrow mb-4">Proiecte</p>
-          <ul className="space-y-2.5 text-[13.5px] md:text-[17px] text-[var(--text-secondary)]">
+          <ul className="space-y-2.5 text-[12px] md:text-[17px] text-[var(--text-secondary)]">
             {projects.map((project) => (
               <li key={project.slug}>
                 <Link
@@ -129,7 +129,7 @@ export function Footer() {
 
         <div>
           <p className="eyebrow mb-4">Conectare</p>
-          <ul className="space-y-3 text-[13.5px] md:text-[17px] text-[var(--text-secondary)]">
+          <ul className="space-y-3 text-[12px] md:text-[17px] text-[var(--text-secondary)]">
             <li>
               <a
                 href={`mailto:${siteConfig.email}`}

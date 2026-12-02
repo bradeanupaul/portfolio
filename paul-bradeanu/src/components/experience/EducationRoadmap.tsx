@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, GraduationCap, School } from "lucide-react";
+import { GraduationCap, School } from "lucide-react";
 import {
   animate,
   motion,
@@ -144,8 +144,7 @@ export function EducationRoadmap() {
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="relative flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[15px] tracking-[0.14em] text-[var(--accent-hover)]">
-                    <CalendarDays className="h-3.5 w-3.5" aria-hidden />
+                  <span className="font-semibold text-[11.5px] tracking-[0.14em] text-[var(--accent-hover)] md:text-[15px]">
                     {entry.period}
                   </span>
                   {isCurrent ? (

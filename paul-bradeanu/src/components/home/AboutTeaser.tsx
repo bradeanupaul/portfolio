@@ -49,10 +49,10 @@ export function AboutTeaser() {
       />
       <div className="container-shell relative">
         <div className="lg:grid lg:grid-cols-[minmax(260px,34%)_1fr] lg:items-start lg:gap-14">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5 lg:contents">
+          <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-start sm:gap-5 sm:text-left lg:contents">
             <Reveal
               variant="scaleIn"
-              className="relative w-full max-w-[200px] shrink-0 sm:w-[148px] sm:max-w-none lg:mx-0 lg:w-auto lg:max-w-none"
+              className="relative mx-auto w-[148px] shrink-0 sm:mx-0 sm:w-[148px] sm:max-w-none lg:mx-0 lg:w-auto lg:max-w-none"
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--line-on-light)] sm:rounded-2xl lg:rounded-[18px]">
                 <Image
@@ -67,7 +67,7 @@ export function AboutTeaser() {
             </Reveal>
 
             <Stagger
-              className="flex min-w-0 flex-1 flex-col justify-center lg:hidden"
+              className="flex min-w-0 w-full flex-1 flex-col justify-center lg:hidden"
               stagger={0.06}
               wrap={false}
             >
@@ -80,13 +80,13 @@ export function AboutTeaser() {
               </RevealItem>
               <RevealItem
                 as="h2"
-                className="font-display mt-1 text-[1.35rem] font-semibold leading-tight tracking-tight text-[var(--text-on-light)] sm:text-2xl md:text-3xl"
+                className="font-display mt-1 text-[1.25rem] font-semibold leading-tight tracking-tight text-[var(--text-on-light)] sm:text-2xl md:text-3xl"
               >
                 Paul Brădeanu
               </RevealItem>
               <RevealItem
                 as="p"
-                className="mt-2 text-[13.5px] leading-relaxed text-[var(--muted-on-light)] md:text-[17px]"
+                className="mt-2 text-[12px] leading-relaxed text-[var(--muted-on-light)] md:text-[17px]"
               >
                 <BoldKeywords
                   tone="light"
@@ -124,7 +124,7 @@ export function AboutTeaser() {
 
             <RevealItem
               as="p"
-              className="max-w-xl text-[13.5px] leading-relaxed text-[var(--muted-on-light)] md:text-base lg:mt-4"
+              className="max-w-xl text-[12px] leading-relaxed text-[var(--muted-on-light)] md:text-base lg:mt-4"
             >
               <BoldKeywords
                 tone="light"
@@ -135,7 +135,7 @@ export function AboutTeaser() {
 
             <RevealItem
               as="p"
-              className="mt-2 max-w-xl text-[13.5px] leading-relaxed text-[var(--muted-on-light)] lg:hidden"
+              className="mt-2 max-w-xl text-[12px] leading-relaxed text-[var(--muted-on-light)] lg:hidden"
             >
               <BoldKeywords
                 tone="light"
@@ -153,10 +153,10 @@ export function AboutTeaser() {
                       aria-hidden
                     />
                     <div>
-                      <p className="text-[13.5px] font-semibold text-[var(--text-on-light)] md:text-[17px]">
+                      <p className="text-[12px] font-semibold text-[var(--text-on-light)] md:text-[17px]">
                         {item.title}
                       </p>
-                      <p className="mt-0.5 text-[12.5px] leading-snug text-[var(--muted-on-light)] sm:text-sm">
+                      <p className="mt-0.5 text-[11.5px] leading-snug text-[var(--muted-on-light)] sm:text-sm">
                         {item.subtitle}
                       </p>
                     </div>

@@ -72,7 +72,7 @@ export function Toolkit() {
           <SnapCarousel
             ariaLabel="Toolkit"
             trackClassName="-mx-3 px-3 sm:-mx-4 sm:px-4"
-            slideClassName="w-[min(calc(100vw-2.5rem),340px)]"
+            slideClassName="w-[min(78vw,300px)]"
             dotsHideFrom="lg"
           >
             {skillGroups.map((group) => {
@@ -82,54 +82,54 @@ export function Toolkit() {
                   key={group.id}
                   as="article"
                   variant="scaleIn"
-                  className="relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-[22px] border border-white/15 bg-black"
+                  className="relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-[20px] border border-white/15 bg-black"
                 >
-                  <div className="relative h-[160px] w-full shrink-0 overflow-hidden">
+                  <div className="relative h-[112px] w-full shrink-0 overflow-hidden">
                     <Image
                       src={group.image}
                       alt=""
                       fill
                       className="object-cover object-center"
-                      sizes="340px"
+                      sizes="300px"
                       unoptimized
                     />
                     <div
                       className="absolute inset-0"
                       style={{
                         background:
-                          "linear-gradient(180deg, transparent 35%, rgba(0,0,0,0.5) 75%, #000 100%)",
+                          "linear-gradient(180deg, transparent 20%, rgba(0,0,0,0.55) 70%, #000 100%)",
                       }}
                       aria-hidden
                     />
                   </div>
                   <Stagger
-                    className="relative z-10 flex flex-1 flex-col p-5"
+                    className="relative z-10 flex flex-1 flex-col p-4"
                     stagger={0.05}
                     delay={0.04}
                     wrap={false}
                   >
                     <RevealItem className="flex items-center gap-2">
-                      <Icon className="h-4 w-4 text-[var(--accent-hover)]" aria-hidden />
-                      <h3 className="text-lg font-semibold text-white">{group.label}</h3>
+                      <Icon className="h-3.5 w-3.5 text-[var(--accent-hover)]" aria-hidden />
+                      <h3 className="text-[15px] font-semibold text-white">{group.label}</h3>
                     </RevealItem>
                     <RevealItem
                       as="p"
-                      className="mt-3 text-sm leading-relaxed text-white/75"
+                      className="mt-2 text-[12px] leading-relaxed text-white/75"
                     >
                       <BoldKeywords text={group.context} keywords={toolkitKeywords} />
                     </RevealItem>
-                    <RevealItem className="mt-4">
+                    <RevealItem className="mt-auto pt-3">
                       <Stagger
-                        className="flex flex-wrap gap-1.5"
+                        className="flex flex-wrap gap-1"
                         stagger={0.035}
                         delay={0}
                         itemVariant="pop"
                       >
-                        {group.items.slice(0, 6).map((item) => (
+                        {group.items.slice(0, 5).map((item) => (
                           <TechBadge
                             key={item}
                             name={item}
-                            className="border-white/15 bg-white/[0.04]"
+                            className="border-white/15 bg-white/[0.04] !px-2 !py-1 !text-[10px]"
                           />
                         ))}
                       </Stagger>

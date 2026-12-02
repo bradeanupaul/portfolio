@@ -79,7 +79,7 @@ export function HomeHero() {
         FULL STACK DEVELOPER · FRONTEND & AI
       </motion.p>
 
-      <h1 className="font-display mt-2 text-[clamp(1.45rem,5.5vw+0.2rem,1.85rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-[var(--text-primary)] md:mt-3 md:text-[clamp(1.85rem,4.2vw+0.4rem,3.35rem)] md:leading-[1.08] lg:mt-4">
+      <h1 className="font-display mt-2 text-[clamp(1.25rem,5vw+0.15rem,1.55rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-[var(--text-primary)] md:mt-3 md:text-[clamp(1.85rem,4.2vw+0.4rem,3.35rem)] md:leading-[1.08] lg:mt-4">
         <motion.span className="block" {...item(0.18, 16)}>
           Construiesc
         </motion.span>
@@ -97,7 +97,7 @@ export function HomeHero() {
       </h1>
 
       <motion.p
-        className="mt-2.5 max-w-lg text-[13.5px] leading-relaxed text-[var(--text-secondary)] md:mt-4 md:text-base lg:mt-5 lg:text-lg"
+        className="mt-2.5 max-w-lg text-[12px] leading-relaxed text-[var(--text-secondary)] md:mt-4 md:text-base lg:mt-5 lg:text-lg"
         {...item(0.72)}
       >
         Sunt Paul Brădeanu. Construiesc aplicații web în React, Next.js și
