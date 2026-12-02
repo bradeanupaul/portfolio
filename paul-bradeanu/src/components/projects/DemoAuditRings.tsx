@@ -159,7 +159,7 @@ function SemiGauge({
       <p className="mt-1.5 max-w-[7.5rem] font-nav text-[12px] font-semibold uppercase leading-tight tracking-[0.08em] text-[var(--text-primary)] sm:text-[13px]">
         {label}
       </p>
-      <p className="mt-1 max-w-[9rem] text-[14px] leading-snug text-[var(--text-muted)] sm:text-[15px]">
+      <p className="mt-1 hidden max-w-[9rem] text-[14px] leading-snug text-[var(--text-muted)] sm:block sm:text-[15px]">
         {blurb}
       </p>
     </div>

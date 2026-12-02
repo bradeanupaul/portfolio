@@ -86,11 +86,11 @@ export function Header() {
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href="/contact"
-              className="btn btn-primary max-[380px]:px-2.5"
+              className="btn btn-primary max-sm:h-9 max-sm:w-9 max-sm:px-0 max-sm:py-0"
               aria-label="Contactează-mă"
             >
               <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              <span className="max-[380px]:sr-only">Contactează-mă</span>
+              <span className="max-sm:sr-only">Contactează-mă</span>
             </Link>
             <button
               type="button"

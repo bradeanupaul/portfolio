@@ -75,13 +75,13 @@ export default function ExperiencePage() {
             Pentru hiring managers: un rezumat clar al rolurilor, tehnologiilor
             și proiectelor software, fără metrici inventate.
           </RevealItem>
-          <RevealItem className="mt-5 flex w-full flex-wrap gap-2 sm:mt-6">
+          <RevealItem className="mt-5 flex w-full flex-col gap-2 sm:mt-6 sm:flex-row sm:flex-wrap">
             <ButtonLink
               href={siteConfig.linkedin}
               external
               icon={UsersRound}
               showArrow
-              className="min-w-0 flex-1 justify-center sm:flex-none"
+              className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
             >
               LinkedIn
             </ButtonLink>
@@ -91,14 +91,14 @@ export default function ExperiencePage() {
               external
               icon={FolderGit2}
               showArrow
-              className="min-w-0 flex-1 justify-center sm:flex-none"
+              className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
             >
               GitHub
             </ButtonLink>
             <a
               href={siteConfig.cvUrl}
               download
-              className="btn btn-secondary min-w-0 flex-1 justify-center sm:flex-none"
+              className="btn btn-secondary min-w-0 w-full justify-center sm:w-auto sm:flex-none"
             >
               <Download className="h-3.5 w-3.5" aria-hidden />
               <span>Descarcă CV</span>

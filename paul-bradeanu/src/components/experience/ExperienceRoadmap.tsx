@@ -350,8 +350,8 @@ export function ExperienceRoadmap({
       className={cn("relative isolate overflow-hidden", className)}
     >
       <div className="relative mx-auto max-w-5xl pt-2">
-        {/* Calendar timeline — date ticks ABOVE rail; icons ON rail; no overlaps */}
-        <div className="relative z-20 mx-auto h-[6.5rem] w-full max-w-4xl px-2 md:h-28 md:px-4">
+        {/* Desktop calendar timeline — crushed on narrow screens, so md+ only */}
+        <div className="relative z-20 mx-auto hidden h-28 w-full max-w-4xl px-4 md:block">
           <div
             className="absolute inset-x-0 top-[58%] h-px -translate-y-1/2 bg-white/15"
             aria-hidden
@@ -368,11 +368,11 @@ export function ExperienceRoadmap({
               className="absolute top-[58%] z-[1] -translate-x-1/2 -translate-y-full"
               style={{ left: railLeft(t) }}
             >
-              <span className="mb-1.5 block text-center font-semibold text-[13px] tracking-[0.12em] text-white/50 md:text-[14px]">
+              <span className="mb-1.5 block text-center font-semibold text-[14px] tracking-[0.12em] text-white/50">
                 {label}
               </span>
               <span
-                className="mx-auto block h-2.5 w-px bg-white/45 md:h-3"
+                className="mx-auto block h-3 w-px bg-white/45"
                 aria-hidden
               />
             </div>
@@ -390,7 +390,7 @@ export function ExperienceRoadmap({
               >
                 <motion.span
                   className={cn(
-                    "inline-flex h-11 w-11 items-center justify-center rounded-2xl border transition-colors duration-300 md:h-12 md:w-12",
+                    "inline-flex h-12 w-12 items-center justify-center rounded-2xl border transition-colors duration-300",
                     lit
                       ? "border-[var(--accent)]/40 bg-[linear-gradient(145deg,#1476ef_0%,#258cff_55%,#3ea0ff_100%)] text-white shadow-[0_12px_28px_rgba(37,140,255,0.35)]"
                       : "border-white/15 bg-[var(--bg-ink)] text-white/35",
@@ -409,8 +409,8 @@ export function ExperienceRoadmap({
           })}
         </div>
 
-        {/* Company labels — diverge when nodes are close so periods never collide */}
-        <div className="relative z-10 mx-auto h-14 w-full max-w-4xl px-2 md:h-16 md:px-4">
+        {/* Desktop company labels under rail */}
+        <div className="relative z-10 mx-auto hidden h-16 w-full max-w-4xl px-4 md:block">
           {entries.map((entry, index) => {
             const lit = revealed.has(index);
             const isFirst = index === 0;
@@ -426,7 +426,7 @@ export function ExperienceRoadmap({
               <div
                 key={`${entry.id}-label`}
                 className={cn(
-                  "absolute top-1 w-[9.5rem] md:w-[11rem]",
+                  "absolute top-1 w-[11rem]",
                   align === "right" && "-translate-x-full pr-3 text-right",
                   align === "left" && "pl-3 text-left",
                   align === "center" && "-translate-x-1/2 text-center",
@@ -435,7 +435,7 @@ export function ExperienceRoadmap({
               >
                 <p
                   className={cn(
-                    "text-[15px] font-semibold tracking-[0.12em] transition-colors duration-300 md:text-xs",
+                    "text-xs font-semibold tracking-[0.12em] transition-colors duration-300",
                     lit
                       ? "text-[var(--accent-hover)]"
                       : "text-[var(--text-muted)]",
@@ -443,7 +443,7 @@ export function ExperienceRoadmap({
                 >
                   {entry.company}
                 </p>
-                <p className="mt-1 text-[14px] leading-snug text-[var(--text-muted)] md:text-[15px]">
+                <p className="mt-1 text-[15px] leading-snug text-[var(--text-muted)]">
                   {entry.period}
                 </p>
               </div>
@@ -451,26 +451,76 @@ export function ExperienceRoadmap({
           })}
         </div>
 
+        {/* Mobile vertical rail */}
+        <div
+          className="pointer-events-none absolute bottom-4 left-[1.375rem] top-4 z-0 w-px -translate-x-1/2 bg-white/12 md:hidden"
+          aria-hidden
+        />
+        <motion.div
+          className="pointer-events-none absolute left-[1.375rem] top-4 z-0 w-px origin-top -translate-x-1/2 bg-[linear-gradient(180deg,#55b6ff_0%,#258cff_70%,transparent_100%)] md:hidden"
+          style={{
+            height: "calc(100% - 2rem)",
+            scaleY: lineScale,
+          }}
+          aria-hidden
+        />
+
         <ol
-          className="relative z-0 mt-8 grid gap-10 md:mt-10 md:gap-10"
-          style={{ gridTemplateColumns: gridTemplate }}
+          className="relative z-0 mt-2 grid grid-cols-1 gap-10 md:mt-10 md:gap-10 md:[grid-template-columns:var(--exp-cols)]"
+          style={{ ["--exp-cols" as `--exp-cols`]: gridTemplate }}
         >
           {entries.map((entry, index) => {
             const open = revealed.has(index);
             const bulletsReady = typedDone.has(index);
+            const lit = revealed.has(index);
+            const Icon = entry.Icon;
             return (
               <li
                 key={entry.id}
-                className="relative min-w-0"
+                className="relative min-w-0 pl-14 md:pl-0"
                 style={{ zIndex: entries.length - index }}
               >
+                {/* Mobile node icon */}
+                <motion.span
+                  className={cn(
+                    "absolute left-0 top-1 z-10 inline-flex h-11 w-11 items-center justify-center rounded-2xl border md:hidden",
+                    lit
+                      ? "border-[var(--accent)]/40 bg-[linear-gradient(145deg,#1476ef_0%,#258cff_55%,#3ea0ff_100%)] text-white shadow-[0_12px_28px_rgba(37,140,255,0.35)]"
+                      : "border-white/15 bg-[var(--bg-ink)] text-white/35",
+                  )}
+                  animate={
+                    lit && !reduceMotion
+                      ? { scale: [0.92, 1.08, 1] }
+                      : { scale: 1 }
+                  }
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden />
+                </motion.span>
+
                 <div
                   className={cn(
                     "transition-opacity duration-500",
                     open ? "opacity-100" : "opacity-35",
                   )}
                 >
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <div className="md:hidden">
+                    <p
+                      className={cn(
+                        "text-[15px] font-semibold tracking-[0.12em]",
+                        lit
+                          ? "text-[var(--accent-hover)]"
+                          : "text-[var(--text-muted)]",
+                      )}
+                    >
+                      {entry.company}
+                    </p>
+                    <p className="mt-0.5 text-[14px] text-[var(--text-muted)]">
+                      {entry.period}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 md:mt-0">
                     <h3 className="text-lg font-semibold tracking-tight text-white md:text-xl">
                       {entry.role}
                     </h3>

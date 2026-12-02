@@ -168,20 +168,25 @@ export function ProjectsShowcase() {
           const selected = category === filter;
           const Icon = filterIcons[category];
           return (
-            <RevealItem key={category} variant="pop" delay={0.06 + i * 0.045}>
+            <RevealItem
+              key={category}
+              variant="pop"
+              delay={0.06 + i * 0.045}
+              className="shrink-0 snap-start"
+            >
               <button
                 type="button"
                 role="tab"
                 aria-selected={selected}
                 className={cn(
-                  "inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3.5 py-2 text-[15px] transition sm:px-4 sm:py-2.5 sm:text-sm",
+                  "inline-flex whitespace-nowrap items-center gap-2 rounded-full border px-3.5 py-2 text-[15px] transition sm:px-4 sm:py-2.5 sm:text-sm",
                   selected
                     ? "border-transparent bg-[var(--accent)] text-white"
                     : "border-[var(--line-on-dark)] text-[var(--text-secondary)] hover:border-white/25 hover:text-[var(--text-primary)]",
                 )}
                 onClick={() => setFilter(category)}
               >
-                <Icon className="h-3.5 w-3.5" aria-hidden />
+                <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 {category}
               </button>
             </RevealItem>

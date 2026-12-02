@@ -49,10 +49,10 @@ export function AboutTeaser() {
       />
       <div className="container-shell relative">
         <div className="lg:grid lg:grid-cols-[minmax(260px,34%)_1fr] lg:items-start lg:gap-14">
-          <div className="flex items-start gap-3.5 sm:gap-5 lg:contents">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5 lg:contents">
             <Reveal
               variant="scaleIn"
-              className="relative w-[132px] shrink-0 sm:w-[168px] lg:mx-0 lg:w-auto"
+              className="relative w-full max-w-[200px] shrink-0 sm:w-[148px] sm:max-w-none lg:mx-0 lg:w-auto lg:max-w-none"
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--line-on-light)] sm:rounded-2xl lg:rounded-[18px]">
                 <Image
@@ -60,7 +60,7 @@ export function AboutTeaser() {
                   alt="Portret Paul Brădeanu"
                   fill
                   className="object-cover object-[50%_18%]"
-                  sizes="(max-width: 1024px) 168px, 34vw"
+                  sizes="(max-width: 640px) 200px, (max-width: 1024px) 148px, 34vw"
                   priority
                 />
               </div>
@@ -80,7 +80,7 @@ export function AboutTeaser() {
               </RevealItem>
               <RevealItem
                 as="h2"
-                className="font-display mt-1 text-[1.45rem] font-semibold leading-tight tracking-tight text-[var(--text-on-light)] sm:text-3xl"
+                className="font-display mt-1 text-[1.65rem] font-semibold leading-tight tracking-tight text-[var(--text-on-light)] sm:text-3xl"
               >
                 Paul Brădeanu
               </RevealItem>

@@ -86,10 +86,10 @@ export default function AboutPage() {
           id="profile"
           className="scroll-mt-24 lg:grid lg:grid-cols-[220px_1fr] lg:items-stretch lg:gap-10"
         >
-          <div className="flex items-start gap-4 sm:gap-5 lg:contents">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5 lg:contents">
             <Reveal
               variant="scaleIn"
-              className="relative w-[128px] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:w-[160px] lg:mx-0 lg:h-auto lg:min-h-0 lg:w-full lg:max-w-none lg:self-stretch lg:rounded-2xl"
+              className="relative w-full max-w-[200px] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:w-[148px] sm:max-w-none lg:mx-0 lg:h-auto lg:min-h-0 lg:w-full lg:max-w-none lg:self-stretch lg:rounded-2xl"
             >
               <div className="relative aspect-[4/5] w-full lg:absolute lg:inset-0 lg:aspect-auto">
                 <Image
@@ -98,7 +98,7 @@ export default function AboutPage() {
                   fill
                   priority
                   className="object-cover object-[50%_18%]"
-                  sizes="(max-width: 1024px) 160px, 220px"
+                  sizes="(max-width: 640px) 200px, (max-width: 1024px) 148px, 220px"
                 />
               </div>
             </Reveal>
@@ -113,7 +113,7 @@ export default function AboutPage() {
               </RevealItem>
               <RevealItem
                 as="h1"
-                className="mt-1.5 text-[1.55rem] font-semibold leading-tight tracking-tight text-[var(--ink-on-dark)]"
+                className="mt-1.5 text-[1.65rem] font-semibold leading-tight tracking-tight text-[var(--ink-on-dark)]"
               >
                 {siteConfig.name}
               </RevealItem>
@@ -167,19 +167,19 @@ export default function AboutPage() {
                 text="Interfața și arhitectura stau la același standard. Un ecran frumos fără structură clară nu ține. Un backend solid fără grijă pentru utilizator, nici atât."
               />
             </RevealItem>
-            <RevealItem className="mt-4 flex w-full flex-wrap gap-2 sm:mt-5">
+            <RevealItem className="mt-4 flex w-full flex-col gap-2 sm:mt-5 sm:flex-row sm:flex-wrap">
               <ButtonLink
                 href="/experience"
                 icon={BriefcaseBusiness}
                 showArrow
-                className="min-w-0 justify-center sm:flex-none"
+                className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
               >
                 Experiență & studii
               </ButtonLink>
               <a
                 href={siteConfig.cvUrl}
                 download
-                className="btn btn-secondary min-w-0 justify-center sm:flex-none"
+                className="btn btn-secondary min-w-0 w-full justify-center sm:w-auto sm:flex-none"
               >
                 <Download className="h-3.5 w-3.5" aria-hidden />
                 <span>Descarcă CV</span>
@@ -189,7 +189,7 @@ export default function AboutPage() {
                 variant="secondary"
                 icon={MessageCircle}
                 showArrow
-                className="min-w-0 justify-center sm:flex-none"
+                className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
               >
                 Contact
               </ButtonLink>
