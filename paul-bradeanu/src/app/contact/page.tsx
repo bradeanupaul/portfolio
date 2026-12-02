@@ -1,5 +1,6 @@
+import { Suspense } from "react";
 import { ContactIntro } from "@/components/contact/ContactIntro";
-import { ContactFormLazy } from "@/components/forms/ContactFormLazy";
+import { ContactForm } from "@/components/forms/ContactForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { buildMetadata } from "@/lib/seo";
 
@@ -29,7 +30,15 @@ export default function ContactPage() {
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,140,255,0.55),transparent)]"
               aria-hidden
             />
-            <ContactFormLazy />
+            <Suspense
+              fallback={
+                <p className="text-sm text-[var(--muted-on-dark)]">
+                  Se încarcă formularul...
+                </p>
+              }
+            >
+              <ContactForm />
+            </Suspense>
           </div>
         </Reveal>
       </div>

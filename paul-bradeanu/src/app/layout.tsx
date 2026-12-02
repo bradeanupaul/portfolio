@@ -22,9 +22,7 @@ const dmSans = DM_Sans({
 const caveat = Caveat({
   variable: "--font-caveat",
   subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
   display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
