@@ -49,10 +49,10 @@ export function AboutTeaser() {
       />
       <div className="container-shell relative">
         <div className="lg:grid lg:grid-cols-[minmax(260px,34%)_1fr] lg:items-start lg:gap-14">
-          <div className="flex items-start gap-3.5 sm:gap-5 lg:contents">
+          <div className="flex items-stretch gap-3.5 sm:gap-5 lg:contents">
             <Reveal
               variant="scaleIn"
-              className="relative w-[112px] shrink-0 sm:w-[148px] lg:mx-0 lg:w-auto"
+              className="relative w-[112px] shrink-0 self-start sm:w-[148px] lg:mx-0 lg:w-auto lg:self-auto"
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--line-on-light)] lg:rounded-[18px]">
                 <Image
@@ -67,31 +67,53 @@ export function AboutTeaser() {
             </Reveal>
 
             <Stagger
-              className="flex min-w-0 flex-1 flex-col justify-center text-left lg:hidden"
-              stagger={0.06}
+              className="flex min-w-0 flex-1 flex-col justify-between text-left lg:hidden"
+              stagger={0.05}
               wrap={false}
             >
+              <div>
+                <RevealItem
+                  as="p"
+                  variant="fadeLeft"
+                  className="eyebrow !mb-0 !text-[var(--accent)]"
+                >
+                  Despre mine
+                </RevealItem>
+                <RevealItem
+                  as="h2"
+                  className="font-display mt-1 text-[1.25rem] font-semibold leading-tight tracking-tight text-[var(--text-on-light)] sm:text-2xl"
+                >
+                  Paul Brădeanu
+                </RevealItem>
+              </div>
               <RevealItem
                 as="p"
-                variant="fadeLeft"
-                className="eyebrow !mb-0 !text-[var(--accent)]"
-              >
-                Despre mine
-              </RevealItem>
-              <RevealItem
-                as="h2"
-                className="font-display mt-1 text-[1.25rem] font-semibold leading-tight tracking-tight text-[var(--text-on-light)] sm:text-2xl md:text-3xl"
-              >
-                Paul Brădeanu
-              </RevealItem>
-              <RevealItem
-                as="p"
-                className="mt-2 text-[12px] leading-relaxed text-[var(--muted-on-light)] md:text-[17px]"
+                className="mt-2 text-[12px] leading-snug text-[var(--muted-on-light)]"
               >
                 <BoldKeywords
                   tone="light"
                   keywords={aboutKeywords}
                   text="Full stack developer cu focus pe frontend. Lucrez în React, Next.js și TypeScript."
+                />
+              </RevealItem>
+              <RevealItem
+                as="p"
+                className="mt-1.5 text-[12px] leading-snug text-[var(--muted-on-light)]"
+              >
+                <BoldKeywords
+                  tone="light"
+                  keywords={aboutKeywords}
+                  text="De la prima versiune: obiective clare, interfață curată, cod tipizat și o livrare pe care o poți menține."
+                />
+              </RevealItem>
+              <RevealItem
+                as="p"
+                className="mt-1.5 text-[12px] leading-snug text-[var(--muted-on-light)]"
+              >
+                <BoldKeywords
+                  tone="light"
+                  keywords={aboutKeywords}
+                  text="Backend și integrări AI acolo unde scurtează o operațiune."
                 />
               </RevealItem>
             </Stagger>
@@ -124,23 +146,12 @@ export function AboutTeaser() {
 
             <RevealItem
               as="p"
-              className="max-w-xl text-[12px] leading-relaxed text-[var(--muted-on-light)] md:text-base lg:mt-4"
+              className="mt-4 hidden max-w-xl text-base leading-relaxed text-[var(--muted-on-light)] lg:block"
             >
               <BoldKeywords
                 tone="light"
                 keywords={aboutKeywords}
                 text="De la prima versiune: obiective clare, interfață curată, cod tipizat și o livrare pe care o poți menține."
-              />
-            </RevealItem>
-
-            <RevealItem
-              as="p"
-              className="mt-2 max-w-xl text-[12px] leading-relaxed text-[var(--muted-on-light)] lg:hidden"
-            >
-              <BoldKeywords
-                tone="light"
-                keywords={aboutKeywords}
-                text="Backend și integrări AI acolo unde scurtează o operațiune."
               />
             </RevealItem>
 

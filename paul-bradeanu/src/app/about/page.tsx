@@ -86,10 +86,10 @@ export default function AboutPage() {
           id="profile"
           className="scroll-mt-24 lg:grid lg:grid-cols-[220px_1fr] lg:items-stretch lg:gap-10"
         >
-          <div className="flex items-start gap-3.5 text-left sm:gap-5 lg:contents">
+          <div className="flex items-stretch gap-3.5 text-left sm:gap-5 lg:contents">
             <Reveal
               variant="scaleIn"
-              className="relative w-[112px] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:w-[148px] lg:mx-0 lg:h-auto lg:min-h-0 lg:w-full lg:max-w-none lg:self-stretch lg:rounded-2xl"
+              className="relative w-[112px] shrink-0 self-start overflow-hidden rounded-2xl border border-white/10 sm:w-[148px] lg:mx-0 lg:h-auto lg:min-h-0 lg:w-full lg:max-w-none lg:self-stretch lg:rounded-2xl"
             >
               <div className="relative aspect-[4/5] w-full lg:absolute lg:inset-0 lg:aspect-auto">
                 <Image
@@ -104,21 +104,32 @@ export default function AboutPage() {
             </Reveal>
 
             <Stagger
-              className="min-w-0 flex-1 lg:hidden"
+              className="flex min-w-0 flex-1 flex-col justify-between lg:hidden"
               stagger={0.05}
               wrap={false}
             >
-              <RevealItem as="p" variant="fadeLeft" className="eyebrow">
-                Despre
-              </RevealItem>
+              <div>
+                <RevealItem as="p" variant="fadeLeft" className="eyebrow">
+                  Despre
+                </RevealItem>
+                <RevealItem
+                  as="h1"
+                  className="mt-1.5 text-[1.25rem] font-semibold leading-tight tracking-tight text-[var(--ink-on-dark)]"
+                >
+                  {siteConfig.name}
+                </RevealItem>
+                <RevealItem as="p" className="mt-1 text-[11.5px] text-[var(--accent)]">
+                  {siteConfig.roleShort}
+                </RevealItem>
+              </div>
               <RevealItem
-                as="h1"
-                className="mt-1.5 text-[1.35rem] font-semibold leading-tight tracking-tight text-[var(--ink-on-dark)]"
+                as="p"
+                className="mt-2 text-[12px] leading-snug text-[var(--muted-on-dark)]"
               >
-                {siteConfig.name}
-              </RevealItem>
-              <RevealItem as="p" className="mt-1 text-[11.5px] text-[var(--accent)]">
-                {siteConfig.roleShort}
+                <BoldKeywords
+                  keywords={aboutKeywords}
+                  text="Lucrez pe aplicații web, cu accent pe frontend: React, Next.js și TypeScript. Adaug backend în NestJS sau Spring Boot, PostgreSQL și integrări AI acolo unde automatizarea scurtează o operațiune."
+                />
               </RevealItem>
             </Stagger>
           </div>
@@ -151,7 +162,7 @@ export default function AboutPage() {
 
             <RevealItem
               as="p"
-              className="max-w-2xl text-[12px] leading-relaxed text-[var(--muted-on-dark)] md:text-base lg:mt-4"
+              className="mt-4 hidden max-w-2xl text-base leading-relaxed text-[var(--muted-on-dark)] lg:block"
             >
               <BoldKeywords
                 keywords={aboutKeywords}
