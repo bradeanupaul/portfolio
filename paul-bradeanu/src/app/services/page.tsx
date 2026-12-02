@@ -146,7 +146,7 @@ export default function ServicesPage() {
             </RevealItem>
             <RevealItem
               as="p"
-              className="max-w-xl text-[15px] text-[var(--muted-on-dark)] md:text-base sm:basis-full"
+              className="max-w-xl text-[17px] text-[var(--muted-on-dark)] md:text-base sm:basis-full"
             >
               Patru etape vizibile, cu feedback scurt și livrabile clare la
               fiecare pas.

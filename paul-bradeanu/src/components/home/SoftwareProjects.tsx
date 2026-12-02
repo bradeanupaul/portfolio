@@ -98,7 +98,7 @@ export function SoftwareProjects() {
                   <RevealItem
                     as="p"
                     variant="fadeLeft"
-                    className="text-[11px] font-semibold tracking-[0.16em] text-[var(--accent-hover)] md:text-xs"
+                    className="text-[15px] font-semibold tracking-[0.16em] text-[var(--accent-hover)] md:text-xs"
                   >
                     {project.role}
                   </RevealItem>

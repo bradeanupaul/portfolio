@@ -70,7 +70,7 @@ export default function ExperiencePage() {
           </RevealItem>
           <RevealItem
             as="p"
-            className="mt-3 max-w-2xl text-[15px] text-[var(--muted-on-dark)] md:mt-4 md:text-lg"
+            className="mt-3 max-w-2xl text-[17px] text-[var(--muted-on-dark)] md:mt-4 md:text-lg"
           >
             Pentru hiring managers: un rezumat clar al rolurilor, tehnologiilor
             și proiectelor software, fără metrici inventate.
@@ -183,7 +183,7 @@ export default function ExperiencePage() {
                           as="p"
                           variant="fadeLeft"
                           delay={0.06}
-                          className="font-semibold text-[10px] tracking-[0.16em] text-[var(--text-muted)]"
+                          className="font-semibold text-[14px] tracking-[0.16em] text-[var(--text-muted)]"
                         >
                           {String(index + 1).padStart(2, "0")}
                         </RevealItem>
@@ -308,7 +308,7 @@ export default function ExperiencePage() {
                       as="p"
                       variant="fadeLeft"
                       delay={0.04}
-                      className="font-semibold text-[11px] tracking-[0.14em] text-[var(--accent-hover)] md:text-xs"
+                      className="font-semibold text-[15px] tracking-[0.14em] text-[var(--accent-hover)] md:text-xs"
                     >
                       {project.role}
                     </RevealItem>

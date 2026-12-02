@@ -81,7 +81,7 @@ export function ServicesList() {
             >
               <span
                 className={cn(
-                  "mb-3 font-semibold text-[11px] tracking-[0.18em]",
+                  "mb-3 font-semibold text-[15px] tracking-[0.18em]",
                   !artOnRight && "lg:text-right",
                 )}
                 style={{ color: service.accent }}
@@ -136,10 +136,10 @@ export function ServicesList() {
                         aria-hidden
                       />
                       <div>
-                        <p className="text-[13px] font-semibold text-white sm:text-sm">
+                        <p className="text-[15px] font-semibold text-white sm:text-sm">
                           {item.title}
                         </p>
-                        <p className="mt-0.5 text-[12px] leading-snug text-white/65 sm:text-sm">
+                        <p className="mt-0.5 text-[14px] leading-snug text-white/65 sm:text-sm">
                           {item.subtitle}
                         </p>
                       </div>

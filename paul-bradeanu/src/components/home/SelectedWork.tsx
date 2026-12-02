@@ -137,7 +137,7 @@ function ProjectWorkRow({
                     as="p"
                     variant="fadeLeft"
                     delay={0.04}
-                    className="font-semibold text-[11px] tracking-[0.18em] text-[var(--accent-hover)] md:text-xs md:tracking-[0.2em]"
+                    className="font-semibold text-[15px] tracking-[0.18em] text-[var(--accent-hover)] md:text-xs md:tracking-[0.2em]"
                   >
                     {String(index + 1).padStart(2, "0")} / 05 ·{" "}
                     {project.category.toUpperCase()}
@@ -152,7 +152,7 @@ function ProjectWorkRow({
                   <RevealItem
                     as="p"
                     delay={0.16}
-                    className="mt-2 text-[15px] leading-relaxed text-[var(--text-secondary)] md:mt-3 md:text-base"
+                    className="mt-2 text-[17px] leading-relaxed text-[var(--text-secondary)] md:mt-3 md:text-base"
                   >
                     {project.tagline}
                   </RevealItem>

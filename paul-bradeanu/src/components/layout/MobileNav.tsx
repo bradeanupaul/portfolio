@@ -228,7 +228,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                           )}
                           strokeWidth={1.75}
                         />
-                        <span className="font-nav text-[13px] tracking-[0.18em]">
+                        <span className="font-nav text-[15px] tracking-[0.18em]">
                           {item.label}
                         </span>
                         {active ? (
@@ -278,7 +278,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                                   <Link
                                     href={child.href}
                                     onClick={onClose}
-                                    className="flex items-center gap-2.5 py-2 text-[14px] text-[var(--text-secondary)] transition hover:text-white"
+                                    className="flex items-center gap-2.5 py-2 text-[16px] text-[var(--text-secondary)] transition hover:text-white"
                                   >
                                     <ChildIcon
                                       className="h-3.5 w-3.5 shrink-0 text-[var(--accent-hover)]"

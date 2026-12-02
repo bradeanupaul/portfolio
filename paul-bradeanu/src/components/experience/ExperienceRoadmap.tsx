@@ -370,7 +370,7 @@ export function ExperienceRoadmap({
               className="absolute top-[58%] z-[1] -translate-x-1/2 -translate-y-full"
               style={{ left: railLeft(t) }}
             >
-              <span className="mb-1.5 block text-center font-semibold text-[9px] tracking-[0.12em] text-white/50 md:text-[10px]">
+              <span className="mb-1.5 block text-center font-semibold text-[13px] tracking-[0.12em] text-white/50 md:text-[14px]">
                 {label}
               </span>
               <span
@@ -437,7 +437,7 @@ export function ExperienceRoadmap({
               >
                 <p
                   className={cn(
-                    "text-[11px] font-semibold tracking-[0.12em] transition-colors duration-300 md:text-xs",
+                    "text-[15px] font-semibold tracking-[0.12em] transition-colors duration-300 md:text-xs",
                     lit
                       ? "text-[var(--accent-hover)]"
                       : "text-[var(--text-muted)]",
@@ -445,7 +445,7 @@ export function ExperienceRoadmap({
                 >
                   {entry.company}
                 </p>
-                <p className="mt-1 text-[10px] leading-snug text-[var(--text-muted)] md:text-[11px]">
+                <p className="mt-1 text-[14px] leading-snug text-[var(--text-muted)] md:text-[15px]">
                   {entry.period}
                 </p>
               </div>
@@ -477,7 +477,7 @@ export function ExperienceRoadmap({
                       {entry.role}
                     </h3>
                     {entry.current ? (
-                      <span className="text-[11px] font-medium tracking-[0.12em] text-[var(--accent-hover)]">
+                      <span className="text-[15px] font-medium tracking-[0.12em] text-[var(--accent-hover)]">
                         Rol actual
                       </span>
                     ) : null}
@@ -486,7 +486,7 @@ export function ExperienceRoadmap({
                     {entry.location}
                   </p>
 
-                  <div className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] md:text-[15px]">
+                  <div className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] md:text-[17px]">
                     {open ? (
                       <TypeLine
                         text={entry.summary}

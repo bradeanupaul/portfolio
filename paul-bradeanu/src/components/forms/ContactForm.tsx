@@ -61,8 +61,8 @@ function FieldShell({
   multiline?: boolean;
 }) {
   return (
-    <label className={cn("block text-[13px]", className)}>
-      <span className="mb-1 block text-[12px] text-[var(--muted-on-dark)]">
+    <label className={cn("block text-[15px]", className)}>
+      <span className="mb-1 block text-[14px] text-[var(--muted-on-dark)]">
         {label}
       </span>
       <span className="relative block">
@@ -184,7 +184,7 @@ export function ContactForm() {
               role="tab"
               aria-selected={active}
               className={cn(
-                "rounded-lg px-2 py-2 text-[11px] font-medium leading-tight transition sm:px-2.5 sm:text-[13px]",
+                "rounded-lg px-2 py-2 text-[15px] font-medium leading-tight transition sm:px-2.5 sm:text-[15px]",
                 active
                   ? "bg-[var(--accent)] text-white shadow-[0_6px_16px_rgba(37,140,255,0.28)]"
                   : "text-[var(--muted-on-dark)] hover:text-[var(--ink-on-dark)]",
@@ -235,8 +235,8 @@ export function ContactForm() {
 
         {intent === "project" ? (
           <>
-            <label className="block text-[13px]">
-              <span className="mb-1 block text-[12px] text-[var(--muted-on-dark)]">
+            <label className="block text-[15px]">
+              <span className="mb-1 block text-[14px] text-[var(--muted-on-dark)]">
                 Tip de proiect
               </span>
               <span className="relative block">
@@ -343,7 +343,7 @@ export function ContactForm() {
           </>
         )}
 
-        <p className="pt-0.5 text-[11px] leading-relaxed text-[var(--muted-on-dark)]">
+        <p className="pt-0.5 text-[15px] leading-relaxed text-[var(--muted-on-dark)]">
           Trimițând formularul, ești de acord ca datele să fie folosite doar
           pentru a-ți răspunde. Detalii în{" "}
           <a

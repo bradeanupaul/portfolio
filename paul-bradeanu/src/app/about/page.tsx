@@ -117,7 +117,7 @@ export default function AboutPage() {
               >
                 {siteConfig.name}
               </RevealItem>
-              <RevealItem as="p" className="mt-1 text-[13px] text-[var(--accent)]">
+              <RevealItem as="p" className="mt-1 text-[15px] text-[var(--accent)]">
                 {siteConfig.roleShort}
               </RevealItem>
             </Stagger>
@@ -151,7 +151,7 @@ export default function AboutPage() {
 
             <RevealItem
               as="p"
-              className="max-w-2xl text-[14px] leading-relaxed text-[var(--muted-on-dark)] md:text-base lg:mt-4"
+              className="max-w-2xl text-[16px] leading-relaxed text-[var(--muted-on-dark)] md:text-base lg:mt-4"
             >
               <BoldKeywords
                 keywords={aboutKeywords}
@@ -160,7 +160,7 @@ export default function AboutPage() {
             </RevealItem>
             <RevealItem
               as="p"
-              className="mt-2.5 max-w-2xl text-[14px] leading-relaxed text-[var(--muted-on-dark)] md:mt-3 md:text-base"
+              className="mt-2.5 max-w-2xl text-[16px] leading-relaxed text-[var(--muted-on-dark)] md:mt-3 md:text-base"
             >
               <BoldKeywords
                 keywords={aboutKeywords}
@@ -298,7 +298,7 @@ export default function AboutPage() {
                   className="absolute -left-[5px] top-5 h-2.5 w-2.5 rounded-full bg-[var(--accent)] shadow-[0_0_0_4px_rgba(37,140,255,0.08)] md:top-6"
                   aria-hidden
                 />
-                <p className="font-semibold text-[11px] tracking-[0.14em] text-[var(--accent-hover)] md:pt-1 md:text-xs">
+                <p className="font-semibold text-[15px] tracking-[0.14em] text-[var(--accent-hover)] md:pt-1 md:text-xs">
                   {entry.period}
                 </p>
                 <div>

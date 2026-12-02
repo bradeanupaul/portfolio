@@ -167,7 +167,7 @@ export function ServicesTeaser() {
                             <span className="font-semibold text-white">
                               {item.title}
                             </span>
-                            <span className="mt-0.5 block line-clamp-2 text-[12px] leading-snug text-white/65">
+                            <span className="mt-0.5 block line-clamp-2 text-[14px] leading-snug text-white/65">
                               {item.subtitle}
                             </span>
                           </span>

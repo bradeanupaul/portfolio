@@ -97,7 +97,7 @@ export function ContactIntro() {
       </h1>
 
       <motion.p
-        className="mt-2.5 max-w-md text-[13px] leading-relaxed text-[var(--muted-on-dark)] sm:mt-3 sm:text-sm"
+        className="mt-2.5 max-w-md text-[15px] leading-relaxed text-[var(--muted-on-dark)] sm:mt-3 sm:text-sm"
         {...item(0.4)}
       >
         Scrie despre un proiect sau despre o oportunitate de angajare. Dacă
@@ -115,7 +115,7 @@ export function ContactIntro() {
               {...(channel.external
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className="group inline-flex max-w-full items-center gap-2 text-[13px] transition"
+              className="group inline-flex max-w-full items-center gap-2 text-[15px] transition"
             >
               <channel.icon
                 className="h-3.5 w-3.5 shrink-0 text-white/90"

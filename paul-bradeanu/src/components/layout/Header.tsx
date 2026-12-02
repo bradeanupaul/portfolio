@@ -68,7 +68,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "font-nav relative shrink-0 rounded-full px-2 py-1.5 text-[11px] tracking-[0.12em] transition-colors xl:px-3 xl:py-2 xl:text-[13px] xl:tracking-[0.14em]",
+                    "font-nav relative shrink-0 rounded-full px-2 py-1.5 text-[15px] tracking-[0.12em] transition-colors xl:px-3 xl:py-2 xl:text-[15px] xl:tracking-[0.14em]",
                     active
                       ? "text-[var(--text-primary)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",

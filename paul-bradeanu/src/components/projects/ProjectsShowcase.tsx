@@ -174,7 +174,7 @@ export function ProjectsShowcase() {
                 role="tab"
                 aria-selected={selected}
                 className={cn(
-                  "inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] transition sm:px-4 sm:py-2.5 sm:text-sm",
+                  "inline-flex shrink-0 snap-start items-center gap-2 rounded-full border px-3.5 py-2 text-[15px] transition sm:px-4 sm:py-2.5 sm:text-sm",
                   selected
                     ? "border-transparent bg-[var(--accent)] text-white"
                     : "border-[var(--line-on-dark)] text-[var(--text-secondary)] hover:border-white/25 hover:text-[var(--text-primary)]",
@@ -312,7 +312,7 @@ export function ProjectsShowcase() {
                         className="h-4 w-4 text-[var(--accent-hover)]"
                         aria-hidden
                       />
-                      <p className="font-semibold text-[11px] tracking-[0.18em] text-[var(--accent-hover)]">
+                      <p className="font-semibold text-[15px] tracking-[0.18em] text-[var(--accent-hover)]">
                         {current.category}
                       </p>
                       <span className="text-[var(--text-muted)]">·</span>
@@ -366,7 +366,7 @@ export function ProjectsShowcase() {
                   <div>
                     <motion.p
                       variants={reduceMotion ? undefined : staggerItem}
-                      className="font-semibold text-[11px] tracking-[0.16em] text-[var(--text-muted)]"
+                      className="font-semibold text-[15px] tracking-[0.16em] text-[var(--text-muted)]"
                     >
                       Capabilități cheie
                     </motion.p>
@@ -377,7 +377,7 @@ export function ProjectsShowcase() {
                           variants={reduceMotion ? undefined : staggerItem}
                           className="border-b border-white/8 pb-5 last:border-b-0 last:pb-0"
                         >
-                          <p className="font-semibold text-[10px] tracking-[0.16em] text-[var(--text-muted)]">
+                          <p className="font-semibold text-[14px] tracking-[0.16em] text-[var(--text-muted)]">
                             {String(index + 1).padStart(2, "0")}
                           </p>
                           <p className="mt-1.5 text-base font-semibold text-white">
@@ -468,7 +468,7 @@ function ProductHighlights({ project }: { project: Project }) {
                     strokeWidth={2}
                     aria-hidden
                   />
-                  <p className="font-semibold text-[11px] tracking-[0.18em] text-[var(--text-muted)]">
+                  <p className="font-semibold text-[15px] tracking-[0.18em] text-[var(--text-muted)]">
                     {String(index + 1).padStart(2, "0")}
                   </p>
                 </RevealItem>

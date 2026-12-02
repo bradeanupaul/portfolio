@@ -144,12 +144,12 @@ export function EducationRoadmap() {
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="relative flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[11px] tracking-[0.14em] text-[var(--accent-hover)]">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[15px] tracking-[0.14em] text-[var(--accent-hover)]">
                     <CalendarDays className="h-3.5 w-3.5" aria-hidden />
                     {entry.period}
                   </span>
                   {isCurrent ? (
-                    <span className="text-[11px] font-medium text-[var(--accent-hover)]">
+                    <span className="text-[15px] font-medium text-[var(--accent-hover)]">
                       În curs
                     </span>
                   ) : null}

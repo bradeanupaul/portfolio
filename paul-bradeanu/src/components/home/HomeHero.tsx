@@ -88,7 +88,7 @@ export function HomeHero() {
       </h1>
 
       <motion.p
-        className="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--text-secondary)] md:mt-4 md:text-base lg:mt-5 lg:text-lg"
+        className="mt-3 max-w-lg text-[17px] leading-relaxed text-[var(--text-secondary)] md:mt-4 md:text-base lg:mt-5 lg:text-lg"
         {...item(0.72)}
       >
         Sunt Paul Brădeanu. Construiesc aplicații web în React, Next.js și
@@ -171,7 +171,7 @@ export function HomeHero() {
             transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
           />
         </span>
-        <span className="font-nav inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] sm:text-xs">
+        <span className="font-nav inline-flex items-center gap-1.5 text-[15px] tracking-[0.18em] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] sm:text-xs">
           Descoperă proiectele
           <ArrowDown className="h-3 w-3 opacity-65" strokeWidth={1.4} />
         </span>

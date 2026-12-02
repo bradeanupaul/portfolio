@@ -149,7 +149,7 @@ export function ContactCTA() {
           </RevealItem>
           <RevealItem
             as="p"
-            className="mt-2.5 max-w-lg text-[14px] text-[var(--text-secondary)] md:mt-4 md:text-lg"
+            className="mt-2.5 max-w-lg text-[16px] text-[var(--text-secondary)] md:mt-4 md:text-lg"
           >
             <BoldKeywords
               text="Spune ce vrei să construiești și discutăm o soluție potrivită."

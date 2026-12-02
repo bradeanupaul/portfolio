@@ -12,7 +12,7 @@ type BrandLockupProps = {
 
 const sizeMap = {
   sm: { mark: 28, word: "text-sm" },
-  md: { mark: 32, word: "text-[15px]" },
+  md: { mark: 32, word: "text-[17px]" },
   lg: { mark: 44, word: "text-lg" },
 };
 

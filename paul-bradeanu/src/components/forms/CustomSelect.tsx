@@ -58,7 +58,7 @@ export function CustomSelect({
         aria-label={ariaLabel}
         className={cn(
           "flex w-full items-center justify-between gap-2 border bg-white/[0.04] text-left text-[var(--ink-on-dark)] outline-none backdrop-blur-md transition",
-          compact ? "rounded-lg px-3 py-2.5 text-sm md:rounded-xl" : "rounded-2xl px-4 py-3.5 text-[15px]",
+          compact ? "rounded-lg px-3 py-2.5 text-sm md:rounded-xl" : "rounded-2xl px-4 py-3.5 text-[17px]",
           open
             ? "border-[var(--accent)] shadow-[0_0_0_2px_rgba(37,140,255,0.08)]"
             : "border-white/15 hover:border-[var(--accent)]/50",

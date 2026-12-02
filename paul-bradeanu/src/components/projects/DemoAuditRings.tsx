@@ -156,10 +156,10 @@ function SemiGauge({
       <p className="font-display mt-1 text-[1.7rem] font-semibold leading-none tracking-[-0.04em] text-[var(--text-primary)] md:text-[1.9rem]">
         {display}
       </p>
-      <p className="mt-1.5 max-w-[7.5rem] font-nav text-[8px] font-semibold uppercase leading-tight tracking-[0.08em] text-[var(--text-primary)] sm:text-[9px]">
+      <p className="mt-1.5 max-w-[7.5rem] font-nav text-[12px] font-semibold uppercase leading-tight tracking-[0.08em] text-[var(--text-primary)] sm:text-[13px]">
         {label}
       </p>
-      <p className="mt-1 max-w-[9rem] text-[10px] leading-snug text-[var(--text-muted)] sm:text-[11px]">
+      <p className="mt-1 max-w-[9rem] text-[14px] leading-snug text-[var(--text-muted)] sm:text-[15px]">
         {blurb}
       </p>
     </div>
@@ -175,7 +175,7 @@ export function DemoAuditRings({ audit }: { audit: ProjectAudit }) {
   return (
     <div className="border-t border-[var(--line-on-dark)] pt-5">
       <div className="flex items-center justify-between gap-3">
-        <p className="font-semibold text-[10px] tracking-[0.16em] text-[var(--accent-hover)]">
+        <p className="font-semibold text-[14px] tracking-[0.16em] text-[var(--accent-hover)]">
           {audit.label}
           <span className="ml-2 font-normal tracking-[0.08em] text-[var(--text-muted)]">
             · {formLabel}
@@ -202,7 +202,7 @@ export function DemoAuditRings({ audit }: { audit: ProjectAudit }) {
           className="mt-0.5 shrink-0 opacity-90"
           aria-hidden
         />
-        <p className="text-[11px] leading-relaxed text-[var(--text-muted)]">
+        <p className="text-[15px] leading-relaxed text-[var(--text-muted)]">
           {audit.attribution}
         </p>
       </div>

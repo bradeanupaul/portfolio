@@ -26,11 +26,11 @@ export function IconFeature({
         aria-hidden
       />
       <div className="min-w-0">
-        <p className="text-[15px] font-semibold leading-snug text-[var(--text-primary)] md:text-base">
+        <p className="text-[17px] font-semibold leading-snug text-[var(--text-primary)] md:text-base">
           {label}
         </p>
         {subtitle ? (
-          <p className="mt-0.5 text-[13px] leading-snug text-[var(--text-muted)]">
+          <p className="mt-0.5 text-[15px] leading-snug text-[var(--text-muted)]">
             {subtitle}
           </p>
         ) : null}
