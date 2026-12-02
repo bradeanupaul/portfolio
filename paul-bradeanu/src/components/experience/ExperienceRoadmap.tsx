@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BriefcaseBusiness, MessagesSquare, type LucideIcon } from "lucide-react";
 import {
   animate,
@@ -467,7 +467,7 @@ export function ExperienceRoadmap({
 
         <ol
           className="relative z-0 mt-2 grid grid-cols-1 gap-10 md:mt-10 md:gap-10 md:[grid-template-columns:var(--exp-cols)]"
-          style={{ ["--exp-cols" as `--exp-cols`]: gridTemplate }}
+          style={{ ["--exp-cols"]: gridTemplate } as CSSProperties}
         >
           {entries.map((entry, index) => {
             const open = revealed.has(index);
