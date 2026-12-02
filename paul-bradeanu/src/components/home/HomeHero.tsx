@@ -49,17 +49,17 @@ export function HomeHero() {
   const pinRef = useRef<HTMLElement>(null);
   const showLaptop = useIsDesktopLaptop();
 
-  const item = (delay: number, y = 22) => {
+  const item = (delay: number, _y = 22) => {
     const transition: Transition = {
-      duration: 0.55,
+      duration: 0.5,
       delay,
       ease: [0.22, 1, 0.36, 1],
     };
     if (reduceMotion) return { initial: false as const };
-    // Keep opacity at 1 so LCP text is visible before JS hydrates/animates.
+    // Fade only — never offset Y on first paint (opacity:1 + y caused a visible hydrate jump/"tremor").
     return {
-      initial: { opacity: 1, y },
-      animate: { opacity: 1, y: 0 },
+      initial: false as const,
+      animate: { opacity: 1 },
       transition,
     };
   };
