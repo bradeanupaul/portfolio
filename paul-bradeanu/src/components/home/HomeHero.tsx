@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowDown, BriefcaseBusiness, LayoutGrid, Mail } from "lucide-react";
 import { motion, useReducedMotion, type Transition } from "motion/react";
 import { HeroArt } from "@/components/hero/HeroArt";
@@ -48,18 +48,27 @@ export function HomeHero() {
   const reduceMotion = useReducedMotion();
   const pinRef = useRef<HTMLElement>(null);
   const showLaptop = useIsDesktopLaptop();
+  const [play, setPlay] = useState(false);
 
-  const item = (delay: number, _y = 22) => {
+  useEffect(() => {
+    if (reduceMotion) return;
+    // Double rAF: wait until after hydration paint, then run enter animations.
+    const id = requestAnimationFrame(() => {
+      requestAnimationFrame(() => setPlay(true));
+    });
+    return () => cancelAnimationFrame(id);
+  }, [reduceMotion]);
+
+  const item = (delay: number, y = 22) => {
     const transition: Transition = {
-      duration: 0.5,
+      duration: 0.6,
       delay,
       ease: [0.22, 1, 0.36, 1],
     };
     if (reduceMotion) return { initial: false as const };
-    // Fade only — never offset Y on first paint (opacity:1 + y caused a visible hydrate jump/"tremor").
     return {
-      initial: false as const,
-      animate: { opacity: 1 },
+      initial: { opacity: 0, y },
+      animate: play ? { opacity: 1, y: 0 } : { opacity: 0, y },
       transition,
     };
   };
@@ -82,7 +91,7 @@ export function HomeHero() {
             text={HAND_TEXT}
             reduceMotion={reduceMotion}
             relative
-            startDelay={700}
+            startDelay={play ? 900 : 99999}
           />
         </motion.span>
       </h1>
@@ -195,7 +204,22 @@ export function HomeHero() {
           {copy}
           <div className="relative -mr-4 hidden h-full min-h-0 items-center justify-center lg:flex xl:-mr-8">
             {showLaptop ? (
-              <HeroLaptopSequence pinRef={pinRef} className="w-full" />
+              <motion.div
+                className="w-full"
+                initial={reduceMotion ? false : { opacity: 0, x: 32, scale: 0.97 }}
+                animate={
+                  play
+                    ? { opacity: 1, x: 0, scale: 1 }
+                    : { opacity: 0, x: 32, scale: 0.97 }
+                }
+                transition={{
+                  duration: 0.8,
+                  delay: 0.28,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                <HeroLaptopSequence pinRef={pinRef} className="w-full" />
+              </motion.div>
             ) : null}
           </div>
         </div>
