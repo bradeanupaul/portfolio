@@ -228,6 +228,11 @@ function DeviceStage({
     amount: 0.05,
     margin: "80px 0px",
   });
+  const [latched, setLatched] = useState(false);
+
+  useEffect(() => {
+    if (appeared) setLatched(true);
+  }, [appeared]);
 
   const offset =
     appearFrom === "left"
@@ -236,7 +241,7 @@ function DeviceStage({
         ? { x: 40, y: 20 }
         : { x: 0, y: 32 };
 
-  const show = reduce || appeared;
+  const show = reduce || latched || appeared;
   const ox = screen.overscanX;
   const oy = screen.overscanY;
 

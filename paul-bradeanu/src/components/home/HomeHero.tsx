@@ -182,9 +182,9 @@ export function HomeHero() {
   return (
     <section
       ref={pinRef}
-      className="home-hero relative lg:h-[calc(100dvh-var(--header-h)+155vh)]"
+      className="home-hero relative lg:h-[calc(100svh-var(--header-h)+155vh)]"
     >
-      <div className="relative flex flex-col overflow-x-clip pt-2 md:min-h-[calc(100dvh-var(--header-h))] md:pt-6 lg:sticky lg:top-[var(--header-h)] lg:h-[calc(100dvh-var(--header-h))] lg:overflow-hidden lg:pt-8">
+      <div className="relative flex flex-col overflow-x-clip pt-2 md:min-h-[calc(100svh-var(--header-h))] md:pt-6 lg:sticky lg:top-[var(--header-h)] lg:h-[calc(100svh-var(--header-h))] lg:overflow-hidden lg:pt-8">
         <div
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_480px_at_78%_-8%,rgba(37,140,255,0.04),transparent_58%),radial-gradient(640px_380px_at_8%_30%,rgba(15,79,154,0.03),transparent_55%)]"
           aria-hidden

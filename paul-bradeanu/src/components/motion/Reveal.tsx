@@ -48,28 +48,28 @@ const presets: Record<
   { hidden: Record<string, number | string>; show: Record<string, number | string> }
 > = {
   fadeUp: {
-    hidden: { opacity: 0, y: 28, filter: "blur(6px)" },
-    show: { opacity: 1, y: 0, filter: "blur(0px)" },
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 },
   },
   fadeLeft: {
-    hidden: { opacity: 0, x: -22, filter: "blur(4px)" },
-    show: { opacity: 1, x: 0, filter: "blur(0px)" },
+    hidden: { opacity: 0, x: -16 },
+    show: { opacity: 1, x: 0 },
   },
   fadeRight: {
-    hidden: { opacity: 0, x: 22, filter: "blur(4px)" },
-    show: { opacity: 1, x: 0, filter: "blur(0px)" },
+    hidden: { opacity: 0, x: 16 },
+    show: { opacity: 1, x: 0 },
   },
   scaleIn: {
-    hidden: { opacity: 0, scale: 0.9, filter: "blur(6px)" },
-    show: { opacity: 1, scale: 1, filter: "blur(0px)" },
+    hidden: { opacity: 0, scale: 0.96 },
+    show: { opacity: 1, scale: 1 },
   },
   pop: {
-    hidden: { opacity: 0, scale: 0.72, y: 12 },
+    hidden: { opacity: 0, scale: 0.84, y: 10 },
     show: { opacity: 1, scale: 1, y: 0 },
   },
   maskUp: {
-    hidden: { opacity: 0, y: 24, clipPath: "inset(18% 0 0 0)" },
-    show: { opacity: 1, y: 0, clipPath: "inset(0% 0 0 0)" },
+    hidden: { opacity: 0, y: 18 },
+    show: { opacity: 1, y: 0 },
   },
   fade: {
     hidden: { opacity: 0 },
@@ -242,6 +242,11 @@ export function Reveal({
   const inView = useInView(ref, { ...viewOpts, once, amount });
   const show = ready && inView;
   const { armed, extra } = useRowCascadeDelay(ref, show);
+  const [latched, setLatched] = useState(false);
+
+  useEffect(() => {
+    if (show && armed) setLatched(true);
+  }, [show, armed]);
 
   if (reduceMotion) {
     const Tag = as;
@@ -249,7 +254,8 @@ export function Reveal({
   }
 
   const preset = presets[variant];
-  const visible = show && armed;
+  // Latch open — never bounce back to hidden (that was the homepage "tremor").
+  const visible = latched || (show && armed);
 
   return (
     <MotionTag
@@ -257,7 +263,7 @@ export function Reveal({
       className={cn(className)}
       initial={preset.hidden}
       animate={visible ? preset.show : preset.hidden}
-      transition={{ duration: 0.55, delay: delay + extra, ease }}
+      transition={{ duration: 0.5, delay: delay + extra, ease }}
     >
       {children}
     </MotionTag>
@@ -346,13 +352,18 @@ export function RevealItem({
   const inView = useInView(ref, viewOpts);
   const show = ready && inView;
   const { armed, extra } = useRowCascadeDelay(ref, show);
+  const [latched, setLatched] = useState(false);
+
+  useEffect(() => {
+    if (show && armed) setLatched(true);
+  }, [show, armed]);
 
   if (reduceMotion) {
     const Tag = as;
     return <Tag className={className}>{children}</Tag>;
   }
 
-  const visible = show && armed;
+  const visible = latched || (show && armed);
 
   return (
     <MotionTag
@@ -361,7 +372,7 @@ export function RevealItem({
       variants={itemVariants(variant)}
       initial="hidden"
       animate={visible ? "show" : "hidden"}
-      transition={{ duration: 0.55, delay: delay + extra, ease }}
+      transition={{ duration: 0.5, delay: delay + extra, ease }}
     >
       {children}
     </MotionTag>

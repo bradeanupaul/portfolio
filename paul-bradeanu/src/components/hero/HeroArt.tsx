@@ -10,19 +10,29 @@ import { useEffect, useState } from "react";
 export function HeroArt() {
   const reduceMotion = useReducedMotion();
   const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
     if (reduceMotion) return;
-    // Skip pointer tracking on coarse pointers / small screens (mobile PSI).
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    if (!fine.matches) return;
+    // Desktop pointer only — looping blurred orbs on mobile make the page feel like it shakes.
+    const fine = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (min-width: 1024px)",
+    );
+    const sync = () => setLive(fine.matches);
+    sync();
+    fine.addEventListener("change", sync);
+    if (!fine.matches) return () => fine.removeEventListener("change", sync);
+
     const onMove = (event: MouseEvent) => {
       const x = (event.clientX / window.innerWidth - 0.5) * 18;
       const y = (event.clientY / window.innerHeight - 0.5) * 10;
       setOffset({ x, y });
     };
     window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
+    return () => {
+      fine.removeEventListener("change", sync);
+      window.removeEventListener("mousemove", onMove);
+    };
   }, [reduceMotion]);
 
   return (
@@ -33,15 +43,12 @@ export function HeroArt() {
       {/* Deep vignette wash */}
       <div className="absolute inset-0 bg-[radial-gradient(1200px_700px_at_72%_18%,rgba(37,140,255,0.07),transparent_58%),radial-gradient(900px_560px_at_12%_70%,rgba(15,79,154,0.05),transparent_55%)]" />
 
-      <motion.div
+      <div
         className="absolute inset-0"
-        initial={reduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
         style={
-          reduceMotion
-            ? undefined
-            : { transform: `translate3d(${offset.x * 0.35}px, ${offset.y * 0.35}px, 0)` }
+          live
+            ? { transform: `translate3d(${offset.x * 0.35}px, ${offset.y * 0.35}px, 0)` }
+            : undefined
         }
       >
         {/* Primary aurora orb */}
@@ -53,13 +60,13 @@ export function HeroArt() {
             filter: "blur(8px)",
           }}
           animate={
-            reduceMotion
-              ? undefined
-              : {
+            live
+              ? {
                   x: [0, -28, 12, 0],
                   y: [0, 22, -14, 0],
                   scale: [1, 1.06, 0.97, 1],
                 }
+              : undefined
           }
           transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -73,13 +80,13 @@ export function HeroArt() {
             filter: "blur(10px)",
           }}
           animate={
-            reduceMotion
-              ? undefined
-              : {
+            live
+              ? {
                   x: [0, 24, -16, 0],
                   y: [0, -18, 10, 0],
                   scale: [1, 0.94, 1.05, 1],
                 }
+              : undefined
           }
           transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -93,9 +100,9 @@ export function HeroArt() {
             filter: "blur(6px)",
           }}
           animate={
-            reduceMotion
-              ? undefined
-              : { opacity: [0.45, 0.85, 0.5], scale: [0.92, 1.08, 0.95] }
+            live
+              ? { opacity: [0.45, 0.85, 0.5], scale: [0.92, 1.08, 0.95] }
+              : undefined
           }
           transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -108,7 +115,7 @@ export function HeroArt() {
               "conic-gradient(from 180deg at 55% 45%, transparent 0deg, rgba(37,140,255,0.12) 50deg, transparent 110deg, rgba(126,200,255,0.08) 200deg, transparent 280deg)",
             filter: "blur(20px)",
           }}
-          animate={reduceMotion ? undefined : { rotate: [0, 360] }}
+          animate={live ? { rotate: [0, 360] } : undefined}
           transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
         />
 
@@ -120,14 +127,13 @@ export function HeroArt() {
               "radial-gradient(circle, rgba(126,200,255,0.1) 0%, transparent 68%)",
           }}
           animate={
-            reduceMotion
-              ? undefined
-              : { scale: [1, 1.12, 1], opacity: [0.35, 0.7, 0.4] }
+            live
+              ? { scale: [1, 1.12, 1], opacity: [0.35, 0.7, 0.4] }
+              : undefined
           }
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
-
-      </motion.div>
+      </div>
     </div>
   );
 }
