@@ -50,14 +50,14 @@ export function ServicesList() {
           <RevealItem key={service.id} variant="scaleIn" className="h-full">
           <article
             id={service.id}
-            className="group relative h-full min-h-[480px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-black md:min-h-[460px] md:rounded-[28px] lg:min-h-[420px]"
+            className="group relative h-full min-h-[520px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-black md:min-h-[480px] md:rounded-[28px] lg:min-h-[420px]"
           >
             {/* Art zone — full panel + soft mask into text */}
             <div
               className={cn(
-                "pointer-events-none absolute inset-y-0 w-[min(100%,48%)] max-lg:inset-x-0 max-lg:bottom-auto max-lg:h-[46%] max-lg:w-full",
+                "pointer-events-none absolute inset-y-0 w-[min(100%,48%)] max-lg:inset-x-0 max-lg:bottom-auto max-lg:h-[58%] max-lg:w-full",
                 artOnRight ? "right-0" : "left-0",
-                "max-lg:[mask-image:linear-gradient(180deg,#000_0%,#000_55%,transparent_100%)] max-lg:[-webkit-mask-image:linear-gradient(180deg,#000_0%,#000_55%,transparent_100%)]",
+                "max-lg:[mask-image:linear-gradient(180deg,#000_0%,#000_62%,transparent_100%)] max-lg:[-webkit-mask-image:linear-gradient(180deg,#000_0%,#000_62%,transparent_100%)]",
                 artOnRight
                   ? "lg:[mask-image:linear-gradient(90deg,transparent_0%,#000_22%,#000_100%)] lg:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_22%,#000_100%)]"
                   : "lg:[mask-image:linear-gradient(270deg,transparent_0%,#000_22%,#000_100%)] lg:[-webkit-mask-image:linear-gradient(270deg,transparent_0%,#000_22%,#000_100%)]",
@@ -75,7 +75,7 @@ export function ServicesList() {
 
             <div
               className={cn(
-                "relative z-10 flex h-full min-h-[480px] flex-col justify-end p-5 sm:p-6 md:min-h-[460px] md:p-8 lg:min-h-[420px] lg:w-[min(100%,52%)] lg:justify-center",
+                "relative z-10 flex h-full min-h-[520px] flex-col justify-end p-5 pt-[min(48%,13.5rem)] sm:p-6 sm:pt-[min(48%,15rem)] md:min-h-[480px] md:p-8 md:pt-[min(46%,16rem)] lg:min-h-[420px] lg:w-[min(100%,52%)] lg:justify-center lg:pt-8",
                 artOnRight ? "lg:mr-auto" : "lg:ml-auto lg:items-end",
               )}
             >
@@ -108,7 +108,7 @@ export function ServicesList() {
                 as="p"
                 delay={0.12}
                 className={cn(
-                  "mt-2 max-w-xl text-sm text-white/75 md:mt-3 md:text-base",
+                  "mt-2 max-w-xl text-left text-sm text-white/75 md:mt-3 md:text-base",
                   !artOnRight && "lg:ml-auto lg:text-right",
                 )}
               >
@@ -117,7 +117,7 @@ export function ServicesList() {
 
               <ul
                 className={cn(
-                  "mt-5 grid w-full gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4",
+                  "mt-5 grid w-full gap-3 text-left sm:mt-6 sm:grid-cols-2 sm:gap-4",
                   !artOnRight && "lg:[&>li]:flex-row-reverse lg:[&>li]:text-right",
                 )}
               >
@@ -152,7 +152,7 @@ export function ServicesList() {
                 delay={0.42}
                 className={cn(
                   "mt-5 pt-1 sm:mt-6 sm:flex",
-                  !artOnRight && "sm:justify-end",
+                  !artOnRight && "lg:justify-end",
                 )}
               >
                 <ButtonLink

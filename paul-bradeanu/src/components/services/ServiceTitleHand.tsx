@@ -59,7 +59,7 @@ export function ServiceTitleHand({
       ref={ref}
       className={cn(
         "inline-flex max-w-full flex-wrap items-baseline gap-x-[0.35em]",
-        align === "end" ? "justify-end" : "justify-start",
+        align === "end" ? "justify-start lg:justify-end" : "justify-start",
       )}
     >
       <span className="min-w-0">{before}</span>
