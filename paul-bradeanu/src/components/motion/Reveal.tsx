@@ -48,28 +48,28 @@ const presets: Record<
   { hidden: Record<string, number | string>; show: Record<string, number | string> }
 > = {
   fadeUp: {
-    hidden: { opacity: 0, y: 28, filter: "blur(6px)" },
-    show: { opacity: 1, y: 0, filter: "blur(0px)" },
+    hidden: { opacity: 0, y: 22 },
+    show: { opacity: 1, y: 0 },
   },
   fadeLeft: {
-    hidden: { opacity: 0, x: -22, filter: "blur(4px)" },
-    show: { opacity: 1, x: 0, filter: "blur(0px)" },
+    hidden: { opacity: 0, x: -18 },
+    show: { opacity: 1, x: 0 },
   },
   fadeRight: {
-    hidden: { opacity: 0, x: 22, filter: "blur(4px)" },
-    show: { opacity: 1, x: 0, filter: "blur(0px)" },
+    hidden: { opacity: 0, x: 18 },
+    show: { opacity: 1, x: 0 },
   },
   scaleIn: {
-    hidden: { opacity: 0, scale: 0.9, filter: "blur(6px)" },
-    show: { opacity: 1, scale: 1, filter: "blur(0px)" },
+    hidden: { opacity: 0, scale: 0.94 },
+    show: { opacity: 1, scale: 1 },
   },
   pop: {
     hidden: { opacity: 0, scale: 0.72, y: 12 },
     show: { opacity: 1, scale: 1, y: 0 },
   },
   maskUp: {
-    hidden: { opacity: 0, y: 24, clipPath: "inset(18% 0 0 0)" },
-    show: { opacity: 1, y: 0, clipPath: "inset(0% 0 0 0)" },
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 },
   },
   fade: {
     hidden: { opacity: 0 },

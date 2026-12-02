@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUp,
@@ -41,13 +40,14 @@ export function Footer() {
       <div className="container-shell section-y-md relative grid gap-8 md:grid-cols-[1.25fr_1fr_1fr_1.1fr] md:gap-10">
         <div>
           <Link href="/" aria-label="Paul Brădeanu, pagina principală" className="inline-flex">
-            <Image
-              src="/branding/logo-pb-mark.png?v3"
+            <img
+              src="/branding/pb-mark.svg"
               alt=""
               width={56}
               height={56}
               className="footer-mark shrink-0 object-contain"
-              unoptimized
+              decoding="async"
+              loading="lazy"
             />
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">

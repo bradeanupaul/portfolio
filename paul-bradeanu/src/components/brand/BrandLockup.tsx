@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -16,9 +15,6 @@ const sizeMap = {
   lg: { mark: 44, word: "text-lg" },
 };
 
-/** Cache-bust when replacing the mark asset. */
-const MARK_VERSION = "v3";
-
 export function BrandLockup({
   className,
   variant = "light",
@@ -29,8 +25,8 @@ export function BrandLockup({
   const dims = sizeMap[size];
   const markSrc =
     variant === "light"
-      ? `/branding/logo-pb-mark.png?${MARK_VERSION}`
-      : `/branding/logo-pb-mark-dark.png?${MARK_VERSION}`;
+      ? "/branding/pb-mark.svg"
+      : "/branding/pb-mark-dark.svg";
 
   return (
     <Link
@@ -41,15 +37,15 @@ export function BrandLockup({
       )}
       aria-label="Paul Brădeanu, pagina principală"
     >
-      <Image
+      {/* SVG mark stays tiny on the wire (~0.5KB) vs the old 108KB PNG. */}
+      <img
         src={markSrc}
         alt=""
         width={dims.mark}
         height={dims.mark}
         className="shrink-0 object-contain"
         style={{ width: dims.mark, height: dims.mark, maxWidth: dims.mark }}
-        priority
-        unoptimized
+        decoding="async"
       />
       {!compact && showWordmark ? (
         <span
