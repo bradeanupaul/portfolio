@@ -201,9 +201,7 @@ function buildEntries(compact: boolean): RoadEntry[] {
     return {
       id: entry.id,
       company: entry.company,
-      role: entry.role
-        .replace("Full-Stack", "Full Stack")
-        .replace("R&D", "R și D"),
+      role: entry.role.replace("Full-Stack", "Full Stack"),
       location: entry.location,
       period: `${entry.start} · ${entry.end}`,
       current: entry.current,
