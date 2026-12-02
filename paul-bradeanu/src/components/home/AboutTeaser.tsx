@@ -80,13 +80,13 @@ export function AboutTeaser() {
               </RevealItem>
               <RevealItem
                 as="h2"
-                className="font-display mt-1 text-[1.65rem] font-semibold leading-tight tracking-tight text-[var(--text-on-light)] sm:text-3xl"
+                className="font-display mt-1 text-[1.35rem] font-semibold leading-tight tracking-tight text-[var(--text-on-light)] sm:text-2xl md:text-3xl"
               >
                 Paul Brădeanu
               </RevealItem>
               <RevealItem
                 as="p"
-                className="mt-2 text-[15px] leading-relaxed text-[var(--muted-on-light)] sm:text-[17px]"
+                className="mt-2 text-[13.5px] leading-relaxed text-[var(--muted-on-light)] md:text-[17px]"
               >
                 <BoldKeywords
                   tone="light"
@@ -124,7 +124,7 @@ export function AboutTeaser() {
 
             <RevealItem
               as="p"
-              className="max-w-xl text-[15px] leading-relaxed text-[var(--muted-on-light)] sm:text-[17px] lg:mt-4 lg:text-base"
+              className="max-w-xl text-[13.5px] leading-relaxed text-[var(--muted-on-light)] md:text-base lg:mt-4"
             >
               <BoldKeywords
                 tone="light"
@@ -135,7 +135,7 @@ export function AboutTeaser() {
 
             <RevealItem
               as="p"
-              className="mt-2 max-w-xl text-[15px] leading-relaxed text-[var(--muted-on-light)] lg:hidden"
+              className="mt-2 max-w-xl text-[13.5px] leading-relaxed text-[var(--muted-on-light)] lg:hidden"
             >
               <BoldKeywords
                 tone="light"
@@ -153,10 +153,10 @@ export function AboutTeaser() {
                       aria-hidden
                     />
                     <div>
-                      <p className="text-[15px] font-semibold text-[var(--text-on-light)] sm:text-[17px]">
+                      <p className="text-[13.5px] font-semibold text-[var(--text-on-light)] md:text-[17px]">
                         {item.title}
                       </p>
-                      <p className="mt-0.5 text-[14px] leading-snug text-[var(--muted-on-light)] sm:text-sm">
+                      <p className="mt-0.5 text-[12.5px] leading-snug text-[var(--muted-on-light)] sm:text-sm">
                         {item.subtitle}
                       </p>
                     </div>

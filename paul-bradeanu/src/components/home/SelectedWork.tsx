@@ -137,7 +137,7 @@ function ProjectWorkRow({
                     as="p"
                     variant="fadeLeft"
                     delay={0.04}
-                    className="font-semibold text-[15px] tracking-[0.18em] text-[var(--accent-hover)] md:text-xs md:tracking-[0.2em]"
+                    className="font-semibold text-[11px] tracking-[0.14em] text-[var(--accent-hover)] md:text-xs md:tracking-[0.2em]"
                   >
                     {String(index + 1).padStart(2, "0")} / 05 ·{" "}
                     {project.category.toUpperCase()}
@@ -145,14 +145,14 @@ function ProjectWorkRow({
                   <RevealItem
                     as="h3"
                     delay={0.1}
-                    className="font-display mt-2 text-[1.7rem] font-semibold tracking-tight text-[var(--text-primary)] md:mt-3 md:text-[2.1rem]"
+                    className="font-display mt-1.5 text-[1.35rem] font-semibold tracking-tight text-[var(--text-primary)] md:mt-3 md:text-[2.1rem]"
                   >
                     {project.name}
                   </RevealItem>
                   <RevealItem
                     as="p"
                     delay={0.16}
-                    className="mt-2 text-[17px] leading-relaxed text-[var(--text-secondary)] md:mt-3 md:text-base"
+                    className="mt-2 text-[13.5px] leading-relaxed text-[var(--text-secondary)] md:mt-3 md:text-base"
                   >
                     {project.tagline}
                   </RevealItem>
@@ -240,7 +240,7 @@ export function SelectedWork() {
           description="Branduri demonstrative, cu preview din site-urile reale. Nu sunt comenzi de client."
         />
 
-        <div className="mt-6 space-y-12 md:mt-14 md:space-y-40">
+        <div className="mt-4 space-y-10 md:mt-14 md:space-y-40">
           {projects.map((project, index) => (
             <ProjectWorkRow
               key={project.slug}

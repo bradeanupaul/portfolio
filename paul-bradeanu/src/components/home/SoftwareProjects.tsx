@@ -104,7 +104,7 @@ export function SoftwareProjects() {
                   </RevealItem>
                   <RevealItem
                     as="h3"
-                    className="mt-2 text-xl font-semibold text-white md:text-3xl"
+                    className="mt-2 text-[1.25rem] font-semibold text-white md:text-3xl"
                   >
                     {project.name}
                   </RevealItem>

@@ -151,7 +151,7 @@ export default function AboutPage() {
 
             <RevealItem
               as="p"
-              className="max-w-2xl text-[16px] leading-relaxed text-[var(--muted-on-dark)] md:text-base lg:mt-4"
+              className="max-w-2xl text-[13.5px] leading-relaxed text-[var(--muted-on-dark)] md:text-base lg:mt-4"
             >
               <BoldKeywords
                 keywords={aboutKeywords}
@@ -160,7 +160,7 @@ export default function AboutPage() {
             </RevealItem>
             <RevealItem
               as="p"
-              className="mt-2.5 max-w-2xl text-[16px] leading-relaxed text-[var(--muted-on-dark)] md:mt-3 md:text-base"
+              className="mt-2.5 max-w-2xl text-[13.5px] leading-relaxed text-[var(--muted-on-dark)] md:mt-3 md:text-base"
             >
               <BoldKeywords
                 keywords={aboutKeywords}

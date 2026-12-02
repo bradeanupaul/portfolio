@@ -94,7 +94,7 @@ export function Header() {
             </Link>
             <button
               type="button"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--line-on-dark)] text-[var(--text-primary)] sm:h-10 sm:w-10 lg:hidden"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--line-on-dark)] text-[var(--text-primary)] sm:h-9 sm:w-9 md:h-10 md:w-10 lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Închide meniul" : "Deschide meniul"}

@@ -23,7 +23,7 @@ export default function ProjectsPage() {
             <RevealItem
               as="h1"
               delay={0.08}
-              className="mt-1.5 max-w-none text-balance text-[clamp(1.65rem,3.5vw+0.5rem,2.85rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[var(--ink-on-dark)] md:mt-2.5 md:max-w-[16ch] xl:text-[clamp(2rem,3vw,3.1rem)]"
+              className="mt-1.5 max-w-none text-balance text-[clamp(1.4rem,5.2vw,1.85rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-[var(--ink-on-dark)] md:mt-2.5 md:max-w-[16ch] md:text-[clamp(1.65rem,3.5vw+0.5rem,2.85rem)] md:leading-[1.05] xl:text-[clamp(2rem,3vw,3.1rem)]"
             >
               Cinci site-uri construite ca produse complete.
             </RevealItem>
@@ -31,7 +31,7 @@ export default function ProjectsPage() {
           <RevealItem
             as="p"
             delay={0.14}
-            className="max-w-md text-[16px] text-[var(--muted-on-dark)] md:text-base lg:justify-self-end"
+            className="max-w-md text-[13.5px] text-[var(--muted-on-dark)] md:text-base lg:justify-self-end"
           >
             <BoldKeywords
               text="Branduri fictive, folosite ca să arăt designul, fluxurile și detaliile de produs. Pentru recrutare, poți sări direct la experiență."

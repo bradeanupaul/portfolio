@@ -75,7 +75,7 @@ export function CaseStudyView({
         {/* Hero */}
         <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
           <div>
-            <RevealItem as="h1" delay={0.08} className="font-display text-balance text-[clamp(1.85rem,7vw,4rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-[var(--ink-on-dark)]">
+            <RevealItem as="h1" delay={0.08} className="font-display text-balance text-[clamp(1.45rem,6vw,1.9rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-[var(--ink-on-dark)] md:text-[clamp(1.85rem,7vw,4rem)] md:leading-[1.02]">
               {project.name}
             </RevealItem>
 
@@ -152,11 +152,11 @@ export function CaseStudyView({
             <RevealItem
               as="h2"
               delay={0.08}
-              className="mt-3 max-w-xl text-[clamp(1.7rem,3vw,2.4rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
+              className="mt-3 max-w-xl text-[clamp(1.3rem,4.5vw,1.65rem)] md:text-[clamp(1.7rem,3vw,2.4rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
             >
               Context și direcție vizuală
             </RevealItem>
-            <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-[var(--muted-on-dark)] md:text-base">
+            <div className="mt-6 space-y-4 text-[13.5px] leading-relaxed text-[var(--muted-on-dark)] md:text-base">
               <RevealItem as="p" delay={0.14}>
                 <BoldKeywords text={project.context} keywords={caseKeywords} />
               </RevealItem>
@@ -177,7 +177,7 @@ export function CaseStudyView({
               as="h2"
               delay={0.1}
               variant="fadeLeft"
-              className="mt-3 text-[clamp(1.7rem,3vw,2.4rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
+              className="mt-3 text-[clamp(1.3rem,4.5vw,1.65rem)] md:text-[clamp(1.7rem,3vw,2.4rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
             >
               Ce am construit
             </RevealItem>
@@ -193,7 +193,7 @@ export function CaseStudyView({
                   <span className="font-display text-2xl font-semibold tracking-tight text-[var(--accent)]/70 transition group-hover:text-[var(--accent-hover)]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-[17px] leading-snug text-[var(--ink-on-dark)]/90">
+                  <span className="text-[13.5px] md:text-[17px] leading-snug text-[var(--ink-on-dark)]/90">
                     <BoldKeywords text={feature} keywords={caseKeywords} />
                   </span>
                 </RevealItem>
@@ -213,7 +213,7 @@ export function CaseStudyView({
             <RevealItem
               as="h2"
               delay={0.08}
-              className="mt-3 text-[clamp(1.7rem,3vw,2.35rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
+              className="mt-3 text-[clamp(1.3rem,4.5vw,1.65rem)] md:text-[clamp(1.7rem,3vw,2.35rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
             >
               Capabilități
             </RevealItem>
@@ -231,7 +231,7 @@ export function CaseStudyView({
                   <p className="mt-1.5 text-lg font-semibold text-[var(--ink-on-dark)]">
                     {item.title}
                   </p>
-                  <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[var(--muted-on-dark)] md:text-[17px]">
+                  <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[var(--muted-on-dark)] md:text-[13.5px]">
                     <BoldKeywords
                       text={item.subtitle}
                       keywords={caseKeywords}
@@ -250,7 +250,7 @@ export function CaseStudyView({
               as="h2"
               delay={0.1}
               variant="fadeLeft"
-              className="mt-3 text-[clamp(1.7rem,3vw,2.35rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
+              className="mt-3 text-[clamp(1.3rem,4.5vw,1.65rem)] md:text-[clamp(1.7rem,3vw,2.35rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
             >
               Arhitectură și stack
             </RevealItem>
@@ -261,7 +261,7 @@ export function CaseStudyView({
                   as="li"
                   delay={0.16 + i * 0.06}
                   variant="fadeLeft"
-                  className="text-[17px] leading-relaxed text-[var(--muted-on-dark)]"
+                  className="text-[13.5px] md:text-[17px] leading-relaxed text-[var(--muted-on-dark)]"
                 >
                   <BoldKeywords text={note} keywords={caseKeywords} />
                 </RevealItem>
@@ -293,7 +293,7 @@ export function CaseStudyView({
           <RevealItem
             as="h2"
             delay={0.08}
-            className="mt-3 max-w-xl text-[clamp(1.7rem,3vw,2.5rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
+            className="mt-3 max-w-xl text-[clamp(1.3rem,4.5vw,1.65rem)] md:text-[clamp(1.7rem,3vw,2.5rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
           >
             Provocări și soluții
           </RevealItem>
@@ -310,7 +310,7 @@ export function CaseStudyView({
                 <h3 className="mt-[-0.6em] text-xl font-semibold text-[var(--ink-on-dark)] md:text-2xl">
                   {item.title}
                 </h3>
-                <p className="mt-3 max-w-md text-[17px] leading-relaxed text-[var(--muted-on-dark)]">
+                <p className="mt-3 max-w-md text-[13.5px] md:text-[17px] leading-relaxed text-[var(--muted-on-dark)]">
                   <BoldKeywords text={item.solution} keywords={caseKeywords} />
                 </p>
               </RevealItem>
@@ -329,14 +329,14 @@ export function CaseStudyView({
             <RevealItem
               as="h2"
               delay={0.08}
-              className="mt-3 text-[clamp(1.7rem,3vw,2.4rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
+              className="mt-3 text-[clamp(1.3rem,4.5vw,1.65rem)] md:text-[clamp(1.7rem,3vw,2.4rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
             >
               SEO și calitate tehnică
             </RevealItem>
             <RevealItem
               as="p"
               delay={0.14}
-              className="mt-4 max-w-md text-[17px] leading-relaxed text-[var(--muted-on-dark)]"
+              className="mt-4 max-w-md text-[13.5px] md:text-[17px] leading-relaxed text-[var(--muted-on-dark)]"
             >
               {project.audit
                 ? `Audit măsurat pe ${project.audit.testedUrl} (${project.audit.device}).`
@@ -384,7 +384,7 @@ export function CaseStudyView({
           <RevealItem
             as="h2"
             delay={0.08}
-            className="mt-3 text-[clamp(1.7rem,3vw,2.4rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
+            className="mt-3 text-[clamp(1.3rem,4.5vw,1.65rem)] md:text-[clamp(1.7rem,3vw,2.4rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
           >
             Proiecte conexe
           </RevealItem>
@@ -467,7 +467,7 @@ export function CaseStudyView({
               <RevealItem
                 as="p"
                 delay={0.14}
-                className="mt-2 max-w-md text-sm text-[var(--muted-on-dark)] md:text-[17px]"
+                className="mt-2 max-w-md text-sm text-[var(--muted-on-dark)] md:text-[13.5px]"
               >
                 Spune-mi pe scurt despre proiect și îți răspund cu următorii
                 pași.

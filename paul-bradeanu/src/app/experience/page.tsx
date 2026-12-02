@@ -64,13 +64,13 @@ export default function ExperiencePage() {
           </RevealItem>
           <RevealItem
             as="h1"
-            className="mt-3 max-w-4xl text-balance text-[clamp(1.65rem,4.8vw,3.1rem)] font-semibold leading-[1.12] tracking-tight text-[var(--ink-on-dark)] md:mt-4"
+            className="mt-2 max-w-4xl text-balance text-[clamp(1.4rem,5.5vw,1.85rem)] font-semibold leading-[1.15] tracking-tight text-[var(--ink-on-dark)] md:mt-4 md:text-[clamp(1.65rem,4.8vw,3.1rem)] md:leading-[1.12]"
           >
             Roluri, stack și proiecte software.
           </RevealItem>
           <RevealItem
             as="p"
-            className="mt-3 max-w-2xl text-[17px] text-[var(--muted-on-dark)] md:mt-4 md:text-lg"
+            className="mt-3 max-w-2xl text-[13.5px] text-[var(--muted-on-dark)] md:mt-4 md:text-lg"
           >
             Pentru hiring managers: un rezumat clar al rolurilor, tehnologiilor
             și proiectelor software, fără metrici inventate.

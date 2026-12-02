@@ -79,14 +79,14 @@ export function HomeHero() {
         FULL STACK DEVELOPER · FRONTEND & AI
       </motion.p>
 
-      <h1 className="font-display mt-2.5 text-[clamp(1.85rem,4.2vw+0.4rem,3.35rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--text-primary)] md:mt-3 lg:mt-4">
-        <motion.span className="block" {...item(0.18, 28)}>
+      <h1 className="font-display mt-2 text-[clamp(1.45rem,5.5vw+0.2rem,1.85rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-[var(--text-primary)] md:mt-3 md:text-[clamp(1.85rem,4.2vw+0.4rem,3.35rem)] md:leading-[1.08] lg:mt-4">
+        <motion.span className="block" {...item(0.18, 16)}>
           Construiesc
         </motion.span>
-        <motion.span className="block" {...item(0.28, 28)}>
+        <motion.span className="block" {...item(0.28, 16)}>
           produse digitale
         </motion.span>
-        <motion.span className="mt-1 block" {...item(0.42, 12)}>
+        <motion.span className="mt-0.5 block md:mt-1" {...item(0.42, 8)}>
           <TypewriterHand
             text={HAND_TEXT}
             reduceMotion={reduceMotion}
@@ -97,7 +97,7 @@ export function HomeHero() {
       </h1>
 
       <motion.p
-        className="mt-3 max-w-lg text-[17px] leading-relaxed text-[var(--text-secondary)] md:mt-4 md:text-base lg:mt-5 lg:text-lg"
+        className="mt-2.5 max-w-lg text-[13.5px] leading-relaxed text-[var(--text-secondary)] md:mt-4 md:text-base lg:mt-5 lg:text-lg"
         {...item(0.72)}
       >
         Sunt Paul Brădeanu. Construiesc aplicații web în React, Next.js și
@@ -105,7 +105,7 @@ export function HomeHero() {
       </motion.p>
 
       <motion.div
-        className="mt-4 flex w-full flex-col gap-2 sm:flex-row sm:gap-3 md:mt-5 lg:mt-6"
+        className="mt-3 flex w-full flex-col gap-2 sm:flex-row sm:gap-3 md:mt-5 lg:mt-6"
         {...item(0.88)}
       >
         <ButtonLink
@@ -127,7 +127,7 @@ export function HomeHero() {
       </motion.div>
 
       <motion.div
-        className="mt-4 flex items-center gap-2 text-[var(--text-secondary)] md:mt-5 md:gap-3 lg:mt-6"
+        className="mt-3 flex items-center gap-1.5 text-[var(--text-secondary)] md:mt-5 md:gap-3 lg:mt-6"
         {...item(1.02)}
       >
         <a
@@ -135,28 +135,28 @@ export function HomeHero() {
           target="_blank"
           rel="noopener noreferrer"
           title="GitHub"
-          className="rounded-full p-2 transition hover:text-[var(--text-primary)] md:p-2.5"
+          className="rounded-full p-1.5 transition hover:text-[var(--text-primary)] md:p-2.5"
           aria-label="GitHub"
         >
-          <GitHubIcon className="h-5 w-5" />
+          <GitHubIcon className="h-4 w-4 md:h-5 md:w-5" />
         </a>
         <a
           href={siteConfig.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           title="LinkedIn"
-          className="rounded-full p-2 transition hover:text-[var(--text-primary)] md:p-2.5"
+          className="rounded-full p-1.5 transition hover:text-[var(--text-primary)] md:p-2.5"
           aria-label="LinkedIn"
         >
-          <LinkedInIcon className="h-5 w-5" />
+          <LinkedInIcon className="h-4 w-4 md:h-5 md:w-5" />
         </a>
         <a
           href={`mailto:${siteConfig.email}`}
           title="Email"
-          className="rounded-full p-2 transition hover:text-[var(--text-primary)] md:p-2.5"
+          className="rounded-full p-1.5 transition hover:text-[var(--text-primary)] md:p-2.5"
           aria-label="Email"
         >
-          <Mail className="h-5 w-5" />
+          <Mail className="h-4 w-4 md:h-5 md:w-5" />
         </a>
       </motion.div>
     </div>

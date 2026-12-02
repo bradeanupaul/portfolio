@@ -34,13 +34,13 @@ export default function ServicesPage() {
           </RevealItem>
           <RevealItem
             as="h1"
-            className="mt-3 max-w-3xl text-[clamp(1.85rem,7vw,3.6rem)] font-semibold tracking-tight text-[var(--ink-on-dark)] md:mt-4"
+            className="mt-2 max-w-3xl text-[clamp(1.4rem,5.5vw,1.85rem)] font-semibold tracking-tight text-[var(--ink-on-dark)] md:mt-4 md:text-[clamp(1.85rem,7vw,3.6rem)]"
           >
             Colaborări clare, de la brief la lansare.
           </RevealItem>
           <RevealItem
             as="p"
-            className="mt-4 max-w-2xl text-base text-[var(--muted-on-dark)] md:mt-5 md:text-lg"
+            className="mt-3 max-w-2xl text-[13.5px] text-[var(--muted-on-dark)] md:mt-5 md:text-base lg:text-lg"
           >
             Pentru clienți și proiecte PFA. Fără prețuri inventate, fără
             garanții de ranking și fără testimoniale fabricate. Doar ce pot
@@ -146,7 +146,7 @@ export default function ServicesPage() {
             </RevealItem>
             <RevealItem
               as="p"
-              className="max-w-xl text-[17px] text-[var(--muted-on-dark)] md:text-base sm:basis-full"
+              className="max-w-xl text-[13.5px] text-[var(--muted-on-dark)] md:text-base sm:basis-full"
             >
               Patru etape vizibile, cu feedback scurt și livrabile clare la
               fiecare pas.

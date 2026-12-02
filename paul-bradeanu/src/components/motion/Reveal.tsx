@@ -48,27 +48,27 @@ const presets: Record<
   { hidden: Record<string, number | string>; show: Record<string, number | string> }
 > = {
   fadeUp: {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 12 },
     show: { opacity: 1, y: 0 },
   },
   fadeLeft: {
-    hidden: { opacity: 0, x: -16 },
+    hidden: { opacity: 0, x: -10 },
     show: { opacity: 1, x: 0 },
   },
   fadeRight: {
-    hidden: { opacity: 0, x: 16 },
+    hidden: { opacity: 0, x: 10 },
     show: { opacity: 1, x: 0 },
   },
   scaleIn: {
-    hidden: { opacity: 0, scale: 0.96 },
+    hidden: { opacity: 0, scale: 0.97 },
     show: { opacity: 1, scale: 1 },
   },
   pop: {
-    hidden: { opacity: 0, scale: 0.84, y: 10 },
+    hidden: { opacity: 0, scale: 0.9, y: 6 },
     show: { opacity: 1, scale: 1, y: 0 },
   },
   maskUp: {
-    hidden: { opacity: 0, y: 18 },
+    hidden: { opacity: 0, y: 10 },
     show: { opacity: 1, y: 0 },
   },
   fade: {

@@ -61,7 +61,7 @@ export function SectionHeading({
           as="p"
           variant="fadeUp"
           className={cn(
-            "mt-3 max-w-2xl text-[17px] leading-relaxed md:mt-3.5 md:text-base lg:mt-4 lg:text-lg",
+            "mt-2 max-w-2xl text-[13.5px] leading-relaxed md:mt-3.5 md:text-base lg:mt-4 lg:text-lg",
             tone === "light"
               ? "text-[var(--muted-on-light)]"
               : "text-[var(--text-secondary)]",

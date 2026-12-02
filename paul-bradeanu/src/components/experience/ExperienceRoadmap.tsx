@@ -521,7 +521,7 @@ export function ExperienceRoadmap({
                   </div>
 
                   <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 md:mt-0">
-                    <h3 className="text-lg font-semibold tracking-tight text-white md:text-xl">
+                    <h3 className="text-[15px] font-semibold tracking-tight text-white md:text-xl">
                       {entry.role}
                     </h3>
                     {entry.current ? (
@@ -534,7 +534,7 @@ export function ExperienceRoadmap({
                     {entry.location}
                   </p>
 
-                  <div className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] md:text-[17px]">
+                  <div className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] md:text-[13.5px]">
                     {open ? (
                       <TypeLine
                         text={entry.summary}

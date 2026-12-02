@@ -79,7 +79,7 @@ export function ContactIntro() {
         Contact
       </motion.p>
 
-      <h1 className="font-display mt-2 text-[clamp(1.7rem,6.5vw,2.85rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[var(--ink-on-dark)]">
+      <h1 className="font-display mt-2 text-[clamp(1.4rem,5.5vw,1.85rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-[var(--ink-on-dark)] md:text-[clamp(1.7rem,6.5vw,2.85rem)] md:leading-[1.08]">
         <motion.span className="block" {...item(0.1, 18)}>
           Proiect sau angajare.
         </motion.span>

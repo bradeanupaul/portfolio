@@ -329,7 +329,7 @@ export function ProjectsShowcase() {
 
                     <motion.h2
                       variants={reduceMotion ? undefined : staggerItem}
-                      className="mt-4 text-[clamp(1.9rem,3.2vw,2.7rem)] font-semibold leading-[1.08] tracking-tight text-white"
+                      className="mt-3 text-[clamp(1.4rem,5vw,1.75rem)] font-semibold leading-[1.1] tracking-tight text-white md:mt-4 md:text-[clamp(1.9rem,3.2vw,2.7rem)] md:leading-[1.08]"
                     >
                       {current.name}
                     </motion.h2>
