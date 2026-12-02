@@ -128,7 +128,7 @@ export default function ServicesPage() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,0.82) 42%, rgba(0,0,0,0.96) 62%, #000 100%)",
+                        "linear-gradient(180deg, transparent 0%, transparent 38%, rgba(0,0,0,0.28) 62%, rgba(0,0,0,0.78) 84%, #000 100%)",
                     }}
                     aria-hidden
                   />
@@ -139,7 +139,7 @@ export default function ServicesPage() {
                 >
                   {step.step}
                 </span>
-                <div className="relative z-10 mt-auto flex flex-1 flex-col justify-end bg-gradient-to-t from-black from-35% via-black/95 via-65% to-transparent p-5 pt-32 sm:p-6 sm:pt-36">
+                <div className="relative z-10 mt-auto flex flex-1 flex-col justify-end bg-gradient-to-t from-black via-black/70 to-transparent p-5 pt-16 sm:p-6 sm:pt-20">
                   <RevealItem
                     delay={0.06}
                     className="flex items-start justify-between gap-3"

@@ -75,7 +75,7 @@ export function EngineeringApproach() {
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.35) 28%, rgba(0,0,0,0.78) 52%, rgba(0,0,0,0.96) 72%, #000 100%)",
+                      "linear-gradient(180deg, transparent 0%, transparent 38%, rgba(0,0,0,0.28) 62%, rgba(0,0,0,0.78) 84%, #000 100%)",
                   }}
                   aria-hidden
                 />
@@ -89,7 +89,7 @@ export function EngineeringApproach() {
               </span>
 
               <Stagger
-                className="relative z-10 mt-auto flex min-h-[160px] flex-1 flex-col justify-end bg-gradient-to-t from-black via-black/90 to-transparent p-5 pt-24 sm:p-6 sm:pt-28"
+                className="relative z-10 mt-auto flex min-h-[160px] flex-1 flex-col justify-end bg-gradient-to-t from-black via-black/70 to-transparent p-5 pt-16 sm:p-6 sm:pt-20"
                 stagger={0.055}
                 delay={0.05}
                 wrap={false}

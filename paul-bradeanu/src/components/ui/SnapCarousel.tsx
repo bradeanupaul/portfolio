@@ -141,10 +141,16 @@ export function SnapCarousel({
       }
     });
 
-    // At the end of the rail, force the last slide sharp even if focus bias
-    // still prefers the previous card.
+    // At the end of the rail, force the last slide sharp when it sits flush
+    // left (or scroll is maxed) — focus bias alone can keep preferring n-1.
     const maxScroll = track.scrollWidth - track.clientWidth;
-    if (maxScroll > 0 && track.scrollLeft >= maxScroll - 8) {
+    const lastRect = slides[slides.length - 1]?.getBoundingClientRect();
+    const lastFlush =
+      !!lastRect && lastRect.left <= trackRect.left + 28;
+    if (
+      lastFlush ||
+      (maxScroll > 0 && track.scrollLeft >= maxScroll - 8)
+    ) {
       best = slides.length - 1;
     }
 
@@ -186,10 +192,13 @@ export function SnapCarousel({
     const slides = getSlides();
     const slide = slides[index];
     if (!track || !slide) return;
-    track.scrollTo({
-      left: slide.offsetLeft,
-      behavior: "smooth",
-    });
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    // offsetLeft is relative to the track padding edge — correct snap target.
+    const left =
+      index >= slides.length - 1
+        ? maxScroll
+        : Math.min(Math.max(0, slide.offsetLeft), maxScroll);
+    track.scrollTo({ left, behavior: "smooth" });
   };
 
   const dotsHidden =
@@ -252,7 +261,8 @@ export function SnapCarousel({
                 style={peekSlideStyle}
                 className={cn(
                   "mobile-snap-slide shrink-0 origin-center transition-[filter,opacity,transform] duration-200 will-change-[filter,opacity,transform] [&>*]:h-full [&>*]:min-w-0 [&>*]:max-w-full",
-                  peekOn ? "snap-start" : "snap-none",
+                  // snap-always = one card per swipe; spacer below lets the last snap flush left
+                  peekOn ? "snap-start snap-always" : "snap-none",
                   slideClassName,
                 )}
               >
@@ -260,10 +270,10 @@ export function SnapCarousel({
               </div>
             </SnapSlideContext.Provider>
           ))}
-          {/* Spacer so the last 70% slide can scroll flush to the left. */}
           {peekOn ? (
             <div
               aria-hidden
+              data-snap-spacer
               className="pointer-events-none shrink-0 snap-none"
               style={{
                 flex: `0 0 ${100 - SLIDE_PCT}%`,

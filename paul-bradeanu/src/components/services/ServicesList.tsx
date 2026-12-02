@@ -73,13 +73,13 @@ export function ServicesList() {
               />
             </div>
             <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black via-black/95 to-transparent lg:hidden"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[88%] bg-gradient-to-t from-black from-30% via-black via-58% to-black/20 lg:hidden"
               aria-hidden
             />
 
             <div
               className={cn(
-                "relative z-10 flex h-full min-h-[520px] flex-col justify-end p-5 pt-[min(48%,13.5rem)] sm:p-6 sm:pt-[min(48%,15rem)] md:min-h-[480px] md:p-8 md:pt-[min(46%,16rem)] lg:min-h-[420px] lg:w-[min(100%,52%)] lg:justify-center lg:pt-8",
+                "relative z-10 flex h-full min-h-[520px] flex-col justify-end p-5 pt-[min(42%,12rem)] sm:p-6 sm:pt-[min(42%,13.5rem)] md:min-h-[480px] md:p-8 md:pt-[min(40%,14.5rem)] lg:min-h-[420px] lg:w-[min(100%,52%)] lg:justify-center lg:pt-8",
                 artOnRight ? "lg:mr-auto" : "lg:ml-auto lg:items-end",
               )}
             >
