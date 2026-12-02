@@ -45,12 +45,12 @@ export default function ServicesPage() {
             Pentru clienți și PFA. Scope, stack și livrabile stabilite înainte
             de implementare.
           </RevealItem>
-          <RevealItem className="mt-6 flex w-full flex-col gap-2 sm:mt-7 sm:flex-row sm:gap-3">
+          <RevealItem className="mt-6 flex w-full flex-row gap-2 sm:mt-7 sm:gap-3">
             <ButtonLink
               href="/contact?intent=project"
               icon={MessageCircle}
               showArrow
-              className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
+              className="min-w-0 flex-1 justify-center sm:flex-none"
             >
               Contact
             </ButtonLink>
@@ -58,7 +58,7 @@ export default function ServicesPage() {
               href="/projects"
               variant="secondary"
               icon={LayoutGrid}
-              className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
+              className="min-w-0 flex-1 justify-center sm:flex-none"
             >
               Proiecte
             </ButtonLink>
@@ -128,7 +128,7 @@ export default function ServicesPage() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.35) 28%, rgba(0,0,0,0.78) 52%, rgba(0,0,0,0.96) 72%, #000 100%)",
+                        "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.5) 22%, rgba(0,0,0,0.82) 42%, rgba(0,0,0,0.96) 62%, #000 100%)",
                     }}
                     aria-hidden
                   />
@@ -139,7 +139,7 @@ export default function ServicesPage() {
                 >
                   {step.step}
                 </span>
-                <div className="relative z-10 mt-auto flex flex-1 flex-col justify-end bg-gradient-to-t from-black via-black/90 to-transparent p-5 pt-24 sm:p-6 sm:pt-28">
+                <div className="relative z-10 mt-auto flex flex-1 flex-col justify-end bg-gradient-to-t from-black from-35% via-black/95 via-65% to-transparent p-5 pt-32 sm:p-6 sm:pt-36">
                   <RevealItem
                     delay={0.06}
                     className="flex items-start justify-between gap-3"

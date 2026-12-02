@@ -574,30 +574,33 @@ h3,
   }
 }
 
-/* Hard peek: next carousel card always visible on mobile (survives utility overrides). */
+/* Hard peek: next carousel card always visible (survives utility overrides). */
 @media (max-width: 767px) {
   .mobile-snap-track[data-peek="md"] > [data-snap-slide],
   .mobile-snap-track[data-peek="lg"] > [data-snap-slide],
   .mobile-snap-track[data-peek="xl"] > [data-snap-slide] {
-    flex: 0 0 78% !important;
-    width: 78% !important;
-    max-width: 78% !important;
+    flex: 0 0 70% !important;
+    width: 70% !important;
+    max-width: 70% !important;
+    min-width: 70% !important;
   }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .mobile-snap-track[data-peek="lg"] > [data-snap-slide],
   .mobile-snap-track[data-peek="xl"] > [data-snap-slide] {
-    flex: 0 0 78% !important;
-    width: 78% !important;
-    max-width: 78% !important;
+    flex: 0 0 70% !important;
+    width: 70% !important;
+    max-width: 70% !important;
+    min-width: 70% !important;
   }
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
   .mobile-snap-track[data-peek="xl"] > [data-snap-slide] {
-    flex: 0 0 78% !important;
-    width: 78% !important;
-    max-width: 78% !important;
+    flex: 0 0 70% !important;
+    width: 70% !important;
+    max-width: 70% !important;
+    min-width: 70% !important;
   }
 }

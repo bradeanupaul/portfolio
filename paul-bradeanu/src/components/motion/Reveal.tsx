@@ -22,6 +22,7 @@ import {
   type Variants,
 } from "motion/react";
 import { scrollWindowToTop } from "@/components/motion/SmoothScroll";
+import { useSnapCarousel } from "@/components/ui/SnapCarousel";
 import { cn } from "@/lib/utils";
 
 type RevealVariant =
@@ -237,10 +238,16 @@ export function Reveal({
 }: RevealProps) {
   const reduceMotion = useReducedMotion();
   const ready = useMotionReady();
+  const carousel = useSnapCarousel();
   const MotionTag = motion[as];
   const ref = useRef<HTMLElement | null>(null);
-  const inView = useInView(ref, { ...viewOpts, once, amount });
-  const show = ready && inView;
+  // Peek slides are only partly on-screen — gate on the track, not 35% self-visibility.
+  const inView = useInView(ref, {
+    ...viewOpts,
+    once,
+    amount: carousel.peek ? 0.01 : amount,
+  });
+  const show = ready && (carousel.peek ? carousel.trackInView || inView : inView);
   const { armed, extra } = useRowCascadeDelay(ref, show);
   const [latched, setLatched] = useState(false);
 
@@ -347,10 +354,14 @@ export function RevealItem({
 }) {
   const reduceMotion = useReducedMotion();
   const ready = useMotionReady();
+  const carousel = useSnapCarousel();
   const MotionTag = motion[as];
   const ref = useRef<HTMLElement | null>(null);
-  const inView = useInView(ref, viewOpts);
-  const show = ready && inView;
+  const inView = useInView(ref, {
+    ...viewOpts,
+    amount: carousel.peek ? 0.01 : viewOpts.amount,
+  });
+  const show = ready && (carousel.peek ? carousel.trackInView || inView : inView);
   const { armed, extra } = useRowCascadeDelay(ref, show);
   const [latched, setLatched] = useState(false);
 

@@ -73,7 +73,7 @@ export default function ExperiencePage() {
           >
             Rezumat pentru recrutare: roluri, tehnologii, proiecte software.
           </RevealItem>
-          <RevealItem className="mt-5 flex w-full flex-col gap-2 sm:mt-6 sm:flex-row sm:flex-wrap">
+          <RevealItem className="mt-5 flex w-full flex-col gap-2 sm:mt-6">
             <ButtonLink
               href={siteConfig.linkedin}
               external
@@ -83,24 +83,26 @@ export default function ExperiencePage() {
             >
               LinkedIn
             </ButtonLink>
-            <ButtonLink
-              href={siteConfig.github}
-              variant="secondary"
-              external
-              icon={FolderGit2}
-              showArrow
-              className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
-            >
-              GitHub
-            </ButtonLink>
-            <a
-              href={siteConfig.cvUrl}
-              download
-              className="btn btn-secondary min-w-0 w-full justify-center sm:w-auto sm:flex-none"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden />
-              <span>Descarcă CV</span>
-            </a>
+            <div className="flex w-full gap-2 sm:w-auto sm:flex-wrap">
+              <ButtonLink
+                href={siteConfig.github}
+                variant="secondary"
+                external
+                icon={FolderGit2}
+                showArrow
+                className="min-w-0 flex-1 justify-center sm:flex-none"
+              >
+                GitHub
+              </ButtonLink>
+              <a
+                href={siteConfig.cvUrl}
+                download
+                className="btn btn-secondary min-w-0 flex-1 justify-center sm:flex-none"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden />
+                <span>Descarcă CV</span>
+              </a>
+            </div>
           </RevealItem>
         </Stagger>
 

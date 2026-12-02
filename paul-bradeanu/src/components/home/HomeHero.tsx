@@ -105,14 +105,14 @@ export function HomeHero() {
       </motion.p>
 
       <motion.div
-        className="mt-3 flex w-full flex-col gap-2 sm:flex-row sm:gap-3 md:mt-5 lg:mt-6"
+        className="mt-3 flex w-full flex-row gap-2 sm:gap-3 md:mt-5 lg:mt-6"
         {...item(0.88)}
       >
         <ButtonLink
           href="/#selected-work"
           icon={LayoutGrid}
           showArrow
-          className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
+          className="min-w-0 flex-1 justify-center sm:flex-none"
         >
           Proiecte
         </ButtonLink>
@@ -120,7 +120,7 @@ export function HomeHero() {
           href="/experience"
           variant="secondary"
           icon={BriefcaseBusiness}
-          className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
+          className="min-w-0 flex-1 justify-center sm:flex-none"
         >
           Experiență
         </ButtonLink>
