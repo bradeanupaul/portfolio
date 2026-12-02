@@ -19,7 +19,7 @@ export const metadata = buildMetadata({
   title: "Despre",
   path: "/about",
   description:
-    "Despre Paul Brădeanu: full-stack developer cu focus frontend, interesat de UX, arhitectură menținabilă și integrări AI pragmatice.",
+    "Despre Paul Brădeanu: full-stack developer cu focus pe frontend, UX, arhitectură menținabilă și integrări AI.",
 });
 
 const aboutKeywords = [
@@ -31,20 +31,17 @@ const aboutKeywords = [
   "Spring Boot",
   "PostgreSQL",
   "AI",
-  "design",
-  "engineering",
   "interfață",
   "arhitectură",
   "backend",
-  "experiență",
+  "utilizator",
   "automatizarea",
 ];
 
 const focusKeywords = [
   "Fluxuri",
   "tipografie",
-  "mobile",
-  "experiență",
+  "mobil",
   "Componente",
   "tipizate",
   "API-uri",
@@ -59,17 +56,20 @@ const focusAreas = [
   {
     icon: Code2,
     title: "Calitate UX",
-    text: "Fluxuri clare, tipografie îngrijită, stări vizibile și mobile gândit ca experiență, nu ca versiune redusă.",
+    text: "Fluxuri clare, tipografie lizibilă, stări vizibile și layout pe mobil gândit de la început.",
+    image: "/images/about/about-ux-v2.jpg",
   },
   {
     icon: Layers3,
     title: "Arhitectură menținabilă",
     text: "Componente, date tipizate, API-uri explicite și decizii care rămân ușor de citit după câteva luni.",
+    image: "/images/about/about-architecture-v2.jpg",
   },
   {
     icon: Sparkles,
     title: "AI pragmatic",
     text: "Integrez modele doar unde scurtează muncă reală: documente, analiză, validare asistată, automatizări.",
+    image: "/images/about/about-ai-v2.jpg",
   },
 ] as const;
 
@@ -84,12 +84,12 @@ export default function AboutPage() {
       <div className="container-shell relative">
         <div
           id="profile"
-          className="scroll-mt-24 lg:grid lg:grid-cols-[240px_1fr] lg:items-start lg:gap-12"
+          className="scroll-mt-24 lg:grid lg:grid-cols-[220px_1fr] lg:items-stretch lg:gap-10"
         >
           <div className="flex items-start gap-4 sm:gap-5 lg:contents">
             <Reveal
               variant="scaleIn"
-              className="relative w-[128px] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:w-[160px] lg:mx-0 lg:h-full lg:min-h-[420px] lg:w-full lg:max-w-none lg:rounded-2xl"
+              className="relative w-[128px] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:w-[160px] lg:mx-0 lg:h-auto lg:min-h-0 lg:w-full lg:max-w-none lg:self-stretch lg:rounded-2xl"
             >
               <div className="relative aspect-[4/5] w-full lg:absolute lg:inset-0 lg:aspect-auto">
                 <Image
@@ -98,7 +98,7 @@ export default function AboutPage() {
                   fill
                   priority
                   className="object-cover object-[50%_18%]"
-                  sizes="(max-width: 1024px) 160px, 240px"
+                  sizes="(max-width: 1024px) 160px, 220px"
                 />
               </div>
             </Reveal>
@@ -155,7 +155,7 @@ export default function AboutPage() {
             >
               <BoldKeywords
                 keywords={aboutKeywords}
-                text="Lucrez pe aplicații web moderne, cu un accent clar pe frontend: React, Next.js și TypeScript. Completez asta cu backend NestJS / Spring Boot, PostgreSQL și integrări AI acolo unde automatizarea chiar reduce fricțiunea."
+                text="Lucrez pe aplicații web, cu accent pe frontend: React, Next.js și TypeScript. Adaug backend în NestJS sau Spring Boot, PostgreSQL și integrări AI acolo unde automatizarea scurtează o operațiune."
               />
             </RevealItem>
             <RevealItem
@@ -164,7 +164,7 @@ export default function AboutPage() {
             >
               <BoldKeywords
                 keywords={aboutKeywords}
-                text="Filosofia mea este simplă: design meets engineering. O interfață frumoasă fără arhitectură solidă nu ține. Un backend puternic fără grijă pentru experiență nici atât. Încerc să țin ambele părți la același standard."
+                text="Interfața și arhitectura stau la același standard. Un ecran frumos fără structură clară nu ține. Un backend solid fără grijă pentru utilizator, nici atât."
               />
             </RevealItem>
             <RevealItem className="mt-4 flex w-full flex-wrap gap-2 sm:mt-5">
@@ -205,15 +205,36 @@ export default function AboutPage() {
             dotsHideFrom="md"
           >
             {focusAreas.map((item) => (
+              <RevealItem key={item.title} variant="scaleIn" className="h-full">
               <article
-                key={item.title}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/15 glass-card p-5 shadow-[0_14px_32px_rgba(4,10,18,0.28)] transition hover:-translate-y-0.5 hover:border-[var(--accent)]/35 md:rounded-[22px] md:p-6"
+                className="group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-2xl border border-white/15 bg-black shadow-[0_14px_32px_rgba(4,10,18,0.28)] transition hover:-translate-y-0.5 hover:border-[var(--accent)]/35 md:min-h-[320px] md:rounded-[22px]"
               >
-                <div
-                  className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(37,140,255,0.05),transparent_70%)] blur-xl"
-                  aria-hidden
-                />
-                <Stagger className="relative" stagger={0.06} delay={0.04} wrap={false}>
+                {/* Full-bleed art, pushed low so it sits behind the copy */}
+                <div className="pointer-events-none absolute inset-0">
+                  <Image
+                    src={item.image}
+                    alt=""
+                    fill
+                    className="object-cover object-[center_78%] scale-[1.08] transition duration-700 group-hover:scale-[1.12]"
+                    sizes="(max-width: 768px) 80vw, 33vw"
+                    unoptimized
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.22) 32%, rgba(0,0,0,0.35) 58%, rgba(0,0,0,0.78) 100%)",
+                    }}
+                    aria-hidden
+                  />
+                </div>
+
+                <Stagger
+                  className="relative z-10 mt-auto flex flex-1 flex-col justify-end p-5 md:p-6"
+                  stagger={0.06}
+                  delay={0.04}
+                  wrap={false}
+                >
                   <RevealItem
                     variant="pop"
                     className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[linear-gradient(145deg,#1476ef_0%,#258cff_55%,#3ea0ff_100%)] text-white shadow-[0_10px_24px_rgba(37,140,255,0.35)]"
@@ -222,30 +243,24 @@ export default function AboutPage() {
                   </RevealItem>
                   <RevealItem
                     as="h2"
-                    className="mt-4 text-lg font-semibold text-[var(--ink-on-dark)] md:mt-5 md:text-xl"
+                    className="mt-4 text-lg font-semibold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] md:text-xl"
                   >
                     {item.title}
                   </RevealItem>
                   <RevealItem
                     as="p"
-                    className="mt-2 text-sm leading-relaxed text-[var(--muted-on-dark)] md:mt-3"
+                    className="mt-2 text-sm leading-relaxed text-white/80 drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]"
                   >
                     <BoldKeywords keywords={focusKeywords} text={item.text} />
                   </RevealItem>
                 </Stagger>
               </article>
+              </RevealItem>
             ))}
           </SnapCarousel>
         </div>
 
-        <section
-          id="cv"
-          className="relative mt-8 scroll-mt-24 overflow-hidden rounded-2xl glass-card border border-white/15 p-5 md:mt-14 md:rounded-[24px] md:p-8"
-        >
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(37,140,255,0.7),transparent)]"
-            aria-hidden
-          />
+        <section id="cv" className="relative mt-10 scroll-mt-24 md:mt-16">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <RevealItem as="p" variant="fadeLeft" className="eyebrow">
@@ -263,7 +278,7 @@ export default function AboutPage() {
               <a
                 href={siteConfig.cvUrl}
                 download
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-3.5 py-2 text-sm text-[var(--accent-hover)] transition hover:bg-[var(--accent)]/18"
+                className="inline-flex items-center gap-2 text-sm text-[var(--accent-hover)] transition hover:text-white"
               >
                 <Download className="h-4 w-4" aria-hidden />
                 CV PDF
@@ -271,16 +286,16 @@ export default function AboutPage() {
             </RevealItem>
           </div>
 
-          <div className="mt-5 space-y-0 md:mt-8">
+          <div className="mt-6 space-y-0 md:mt-8">
             {educationEntries.map((entry, i) => (
               <RevealItem
                 key={entry.id}
                 variant="fadeLeft"
                 delay={0.08 + i * 0.08}
-                className="relative grid gap-1.5 border-l border-white/12 py-4 pl-5 first:pt-0 last:pb-0 md:grid-cols-[140px_1fr] md:gap-6 md:py-5 md:pl-6"
+                className="relative grid gap-1.5 border-l border-white/12 py-4 pl-5 first:pt-1 last:pb-1 md:grid-cols-[140px_1fr] md:gap-6 md:py-5 md:pl-6"
               >
                 <span
-                  className="absolute -left-[5px] top-5 h-2.5 w-2.5 rounded-full bg-[var(--accent)] shadow-[0_0_0_4px_rgba(37,140,255,0.04)] md:top-6"
+                  className="absolute -left-[5px] top-5 h-2.5 w-2.5 rounded-full bg-[var(--accent)] shadow-[0_0_0_4px_rgba(37,140,255,0.08)] md:top-6"
                   aria-hidden
                 />
                 <p className="font-semibold text-[11px] tracking-[0.14em] text-[var(--accent-hover)] md:pt-1 md:text-xs">

@@ -3,16 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { useMotionReady } from "@/components/motion/Reveal";
+import { cn } from "@/lib/utils";
 
 export function ServiceTitleHand({
   before,
   handWord,
   delay = 120,
+  align = "start",
 }: {
   before: string;
   handWord: string;
   after?: string;
   delay?: number;
+  /** Match card text side so typewriter never fights text-align/justify. */
+  align?: "start" | "end";
 }) {
   const reduceMotion = useReducedMotion();
   const ready = useMotionReady();
@@ -53,20 +57,21 @@ export function ServiceTitleHand({
   return (
     <span
       ref={ref}
-      className="inline-grid max-w-full grid-cols-1 grid-rows-1 align-top"
+      className={cn(
+        "inline-flex max-w-full flex-wrap items-baseline gap-x-[0.35em]",
+        align === "end" ? "justify-end" : "justify-start",
+      )}
     >
-      {/* Final title locks the grid cell size — typing cannot reflow the line */}
-      <span className="invisible col-start-1 row-start-1 whitespace-normal" aria-hidden>
-        {before}{" "}
-        <span className="font-hand hand-inline text-[var(--accent-hover)]">
+      <span className="min-w-0">{before}</span>
+      {/* CSS grid stack locks the full word box from frame 0 — no text-align reflow */}
+      <span
+        className="font-hand hand-inline inline-grid text-[var(--accent-hover)]"
+        aria-hidden
+      >
+        <span className="invisible col-start-1 row-start-1 whitespace-nowrap">
           {handWord}
         </span>
-      </span>
-      <span className="col-start-1 row-start-1 whitespace-normal" aria-hidden>
-        {before}{" "}
-        <span className="font-hand hand-inline text-[var(--accent-hover)]">
-          {shown}
-        </span>
+        <span className="col-start-1 row-start-1 whitespace-nowrap">{shown}</span>
       </span>
       <span className="sr-only">
         {before} {handWord}

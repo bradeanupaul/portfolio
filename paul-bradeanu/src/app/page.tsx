@@ -12,7 +12,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   path: "/",
   description:
-    "Portofoliu Paul Brădeanu: proiecte web complete, experiență full-stack cu focus frontend și integrări AI, plus servicii pentru colaborări.",
+    "Portofoliu Paul Brădeanu: aplicații web, experiență full stack cu focus pe frontend și integrări AI.",
 });
 
 export default function HomePage() {

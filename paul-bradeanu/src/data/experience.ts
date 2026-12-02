@@ -46,7 +46,7 @@ export const experienceEntries = [
     end: "Octombrie 2024",
     current: false,
     summary:
-      "Rol orientat pe comunicare, ascultare activă și înțelegerea nevoilor clienților într-un mediu comercial dinamic.",
+      "Rol de vânzări: explicarea ofertelor și clarificarea opțiunilor pentru clienți.",
     highlights: [
       {
         title: "Comunicare clară",
@@ -54,9 +54,9 @@ export const experienceEntries = [
           "Explicarea ofertelor pe limba clientului și clarificarea opțiunilor.",
       },
       {
-        title: "Ritm comercial",
+        title: "Obiective de vânzare",
         subtitle:
-          "Lucru cu obiective, ritm intens și feedback rapid din teren.",
+          "Obiective zilnice și feedback rapid din teren.",
       },
     ],
   },
@@ -130,10 +130,10 @@ export const skillGroups = [
       "CSS",
     ],
     context:
-      "Construiesc interfețe pe care le poți folosi imediat: fluxuri în mai mulți pași, editori, stare clară și atenție la tipografie pe mobil.",
+      "Interfețe folosibile: fluxuri în mai mulți pași, editori, stare clară și tipografie lizibilă pe mobil.",
     detail:
-      "În proiecte reale am livrat cataloguri, rezervări, panouri admin și experiențe cu motion controlat, fără să sacrific accesibilitatea.",
-    image: "/images/toolkit/frontend-soft-v5.jpg",
+      "În proiecte reale am livrat cataloage, rezervări și panouri admin, cu animație controlată și accesibilitate păstrată.",
+    image: "/images/toolkit/frontend-soft-v14.jpg",
   },
   {
     id: "backend",
@@ -148,10 +148,10 @@ export const skillGroups = [
       "C#",
     ],
     context:
-      "Servicii API tipizate, autentificare, autorizare și izolare pe tenant. Backendul rămâne predictibil când produsul crește.",
+      "API-uri tipizate, autentificare, autorizare și izolare pe tenant. Structura rămâne clară când produsul crește.",
     detail:
       "Lucrez cu NestJS și Spring Boot pentru servicii REST, plus Python când e nevoie de calcul sau fluxuri de date.",
-    image: "/images/toolkit/backend-soft-v5.jpg",
+    image: "/images/toolkit/backend-soft-v14.jpg",
   },
   {
     id: "data",
@@ -170,7 +170,7 @@ export const skillGroups = [
       "Modelare date, izolare pe tenant, deploy pe VPS și fluxuri de livrare pentru aplicații web complete.",
     detail:
       "De la schema Prisma și PostgreSQL până la Docker, PM2 și Vercel, țin mediul de producție simplu de operat.",
-    image: "/images/toolkit/data-soft-v5.jpg",
+    image: "/images/toolkit/data-soft-v14.jpg",
   },
   {
     id: "ai",
@@ -184,9 +184,9 @@ export const skillGroups = [
       "Stripe",
     ],
     context:
-      "Integrări LLM pentru planuri sau documente, procesare asincronă și fluxuri cu review uman. Nu demonstrații goale.",
+      "Integrări LLM pentru planuri și documente, procesare asincronă și review uman înainte de rezultat.",
     detail:
-      "Gemini și OpenAI apar unde extrag date sau accelerează un pas. Stripe și automatizările închid fluxul de business.",
-    image: "/images/toolkit/ai-soft-v5.jpg",
+      "Gemini și OpenAI extrag date sau scurtează un pas. Stripe acoperă plata, iar automatizările acoperă pașii repetitivi.",
+    image: "/images/toolkit/ai-soft-v14.jpg",
   },
 ] as const;

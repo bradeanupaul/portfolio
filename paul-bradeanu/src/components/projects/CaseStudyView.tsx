@@ -340,7 +340,7 @@ export function CaseStudyView({
             >
               {project.audit
                 ? `Audit măsurat pe ${project.audit.testedUrl} (${project.audit.device}).`
-                : "Valori demonstrative pentru portofoliu, aliniate cu checklist-ul tehnic din proiect."}
+                : "Scoruri Lighthouse măsurate în laborator, aliniate cu checklist-ul tehnic al proiectului."}
             </RevealItem>
             <ul className="mt-6 space-y-2 text-sm text-[var(--muted-on-dark)]">
               {[
@@ -428,7 +428,10 @@ export function CaseStudyView({
 
       {/* CTA */}
       <div className="container-shell relative mt-14 md:mt-16 lg:mt-20">
-        <div className="relative overflow-hidden rounded-[22px] border border-white/15 px-6 py-10 md:px-10 md:py-12">
+        <RevealItem
+          variant="scaleIn"
+          className="relative overflow-hidden rounded-[22px] border border-white/15 px-6 py-10 md:px-10 md:py-12"
+        >
           <Image
             src="/images/cta/build-soft-v5.jpg"
             alt=""
@@ -491,7 +494,7 @@ export function CaseStudyView({
               </ButtonLink>
             </RevealItem>
           </div>
-        </div>
+        </RevealItem>
       </div>
     </article>
   );

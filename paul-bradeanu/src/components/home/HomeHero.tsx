@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRef } from "react";
 import { ArrowDown, BriefcaseBusiness, LayoutGrid, Mail } from "lucide-react";
 import { motion, useReducedMotion, type Transition } from "motion/react";
 import { HeroArt } from "@/components/hero/HeroArt";
+import { HeroLaptopSequence } from "@/components/hero/HeroLaptopSequence";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TypewriterHand } from "@/components/ui/TypewriterHand";
 import { siteConfig } from "@/lib/site";
@@ -29,6 +31,7 @@ function LinkedInIcon({ className }: { className?: string }) {
 
 export function HomeHero() {
   const reduceMotion = useReducedMotion();
+  const pinRef = useRef<HTMLElement>(null);
 
   const item = (delay: number, y = 22) => {
     const transition: Transition = {
@@ -44,127 +47,142 @@ export function HomeHero() {
     };
   };
 
-  return (
-    <section className="home-hero relative flex flex-col overflow-hidden pt-2 md:min-h-[calc(100dvh-var(--header-h))] md:pt-6 lg:pt-8">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_480px_at_78%_-8%,rgba(37,140,255,0.04),transparent_58%),radial-gradient(640px_380px_at_8%_30%,rgba(15,79,154,0.03),transparent_55%)]"
-        aria-hidden
-      />
-      <HeroArt />
+  const copy = (
+    <div className="max-w-xl text-left xl:max-w-[36rem]">
+      <motion.p className="eyebrow" {...item(0.08)}>
+        FULL STACK DEVELOPER · FRONTEND & AI
+      </motion.p>
 
-      <div className="container-shell relative z-10 flex min-h-0 flex-1 items-center py-4 pb-5 md:py-6 lg:py-8">
-        <div className="max-w-xl text-left xl:max-w-[36rem]">
-          <motion.p className="eyebrow" {...item(0.08)}>
-            FULL STACK DEVELOPER · FRONTEND & AI
-          </motion.p>
+      <h1 className="font-display mt-2.5 text-[clamp(1.85rem,4.2vw+0.4rem,3.35rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--text-primary)] md:mt-3 lg:mt-4">
+        <motion.span className="block" {...item(0.18, 28)}>
+          Construiesc
+        </motion.span>
+        <motion.span className="block" {...item(0.28, 28)}>
+          produse digitale
+        </motion.span>
+        <motion.span className="mt-1 block" {...item(0.42, 12)}>
+          <TypewriterHand
+            text={HAND_TEXT}
+            reduceMotion={reduceMotion}
+            relative
+            startDelay={700}
+          />
+        </motion.span>
+      </h1>
 
-          <h1 className="font-display mt-2.5 text-[clamp(1.85rem,4.2vw+0.4rem,3.35rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--text-primary)] md:mt-3 lg:mt-4">
-            <motion.span className="block" {...item(0.18, 28)}>
-              Construiesc
-            </motion.span>
-            <motion.span className="block" {...item(0.28, 28)}>
-              produse digitale
-            </motion.span>
-            <motion.span className="mt-1 block" {...item(0.42, 12)}>
-              <TypewriterHand
-                text={HAND_TEXT}
-                reduceMotion={reduceMotion}
-                relative
-                startDelay={700}
-              />
-            </motion.span>
-          </h1>
-
-          <motion.p
-            className="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--text-secondary)] md:mt-4 md:text-base lg:mt-5 lg:text-lg"
-            {...item(0.72)}
-          >
-            Sunt Paul Brădeanu, dezvoltator software specializat în React, Next.js,
-            TypeScript și integrarea sistemelor AI. Construiesc interfețe clare și
-            aplicații complete, de la experiența utilizatorului până la backend.
-          </motion.p>
-
-          <motion.div
-            className="mt-4 flex w-full flex-col gap-2 sm:flex-row sm:gap-3 md:mt-5 lg:mt-6"
-            {...item(0.88)}
-          >
-            <ButtonLink
-              href="/#selected-work"
-              icon={LayoutGrid}
-              showArrow
-              className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
-            >
-              Explorează proiectele
-            </ButtonLink>
-            <ButtonLink
-              href="/experience"
-              variant="secondary"
-              icon={BriefcaseBusiness}
-              className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
-            >
-              Experiența profesională
-            </ButtonLink>
-          </motion.div>
-
-          <motion.div
-            className="mt-4 flex items-center gap-2 text-[var(--text-secondary)] md:mt-5 md:gap-3 lg:mt-6"
-            {...item(1.02)}
-          >
-            <a
-              href={siteConfig.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="GitHub"
-              className="rounded-full p-2 transition hover:text-[var(--text-primary)] md:p-2.5"
-              aria-label="GitHub"
-            >
-              <GitHubIcon className="h-5 w-5" />
-            </a>
-            <a
-              href={siteConfig.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="LinkedIn"
-              className="rounded-full p-2 transition hover:text-[var(--text-primary)] md:p-2.5"
-              aria-label="LinkedIn"
-            >
-              <LinkedInIcon className="h-5 w-5" />
-            </a>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              title="Email"
-              className="rounded-full p-2 transition hover:text-[var(--text-primary)] md:p-2.5"
-              aria-label="Email"
-            >
-              <Mail className="h-5 w-5" />
-            </a>
-          </motion.div>
-        </div>
-      </div>
+      <motion.p
+        className="mt-3 max-w-lg text-[15px] leading-relaxed text-[var(--text-secondary)] md:mt-4 md:text-base lg:mt-5 lg:text-lg"
+        {...item(0.72)}
+      >
+        Sunt Paul Brădeanu. Construiesc aplicații web în React, Next.js și
+        TypeScript, de la interfață până la backend și integrări AI.
+      </motion.p>
 
       <motion.div
-        className="home-hero-scroll relative z-10 hidden shrink-0 justify-center pb-6 pt-4 md:flex lg:pb-10 lg:pt-6"
-        {...item(1.15, 16)}
+        className="mt-4 flex w-full flex-col gap-2 sm:flex-row sm:gap-3 md:mt-5 lg:mt-6"
+        {...item(0.88)}
       >
-        <Link
-          href="#selected-work"
-          className="group inline-flex flex-col items-center gap-2 text-[var(--text-muted)] transition hover:text-[var(--text-secondary)]"
+        <ButtonLink
+          href="/#selected-work"
+          icon={LayoutGrid}
+          showArrow
+          className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
         >
-          <span className="relative flex h-8 w-[16px] items-start justify-center rounded-full border border-[var(--accent)]/40 pt-1.5">
-            <motion.span
-              className="block h-1.5 w-px rounded-full bg-[var(--accent-hover)]"
-              animate={
-                reduceMotion ? undefined : { y: [0, 8, 0], opacity: [1, 0.35, 1] }
-              }
-              transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </span>
-          <span className="font-nav inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] sm:text-xs">
-            Descoperă proiectele
-            <ArrowDown className="h-3 w-3 opacity-65" strokeWidth={1.4} />
-          </span>
-        </Link>
+          Explorează proiectele
+        </ButtonLink>
+        <ButtonLink
+          href="/experience"
+          variant="secondary"
+          icon={BriefcaseBusiness}
+          className="min-w-0 w-full justify-center sm:w-auto sm:flex-none"
+        >
+          Experiența profesională
+        </ButtonLink>
       </motion.div>
+
+      <motion.div
+        className="mt-4 flex items-center gap-2 text-[var(--text-secondary)] md:mt-5 md:gap-3 lg:mt-6"
+        {...item(1.02)}
+      >
+        <a
+          href={siteConfig.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="GitHub"
+          className="rounded-full p-2 transition hover:text-[var(--text-primary)] md:p-2.5"
+          aria-label="GitHub"
+        >
+          <GitHubIcon className="h-5 w-5" />
+        </a>
+        <a
+          href={siteConfig.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="LinkedIn"
+          className="rounded-full p-2 transition hover:text-[var(--text-primary)] md:p-2.5"
+          aria-label="LinkedIn"
+        >
+          <LinkedInIcon className="h-5 w-5" />
+        </a>
+        <a
+          href={`mailto:${siteConfig.email}`}
+          title="Email"
+          className="rounded-full p-2 transition hover:text-[var(--text-primary)] md:p-2.5"
+          aria-label="Email"
+        >
+          <Mail className="h-5 w-5" />
+        </a>
+      </motion.div>
+    </div>
+  );
+
+  const scrollHint = (
+    <motion.div
+      className="home-hero-scroll relative z-10 hidden shrink-0 justify-center pb-6 pt-4 md:flex lg:pb-8 lg:pt-4"
+      {...item(1.15, 16)}
+    >
+      <Link
+        href="#selected-work"
+        className="group inline-flex flex-col items-center gap-2 text-[var(--text-muted)] transition hover:text-[var(--text-secondary)]"
+      >
+        <span className="relative flex h-8 w-[16px] items-start justify-center rounded-full border border-[var(--accent)]/40 pt-1.5">
+          <motion.span
+            className="block h-1.5 w-px rounded-full bg-[var(--accent-hover)]"
+            animate={
+              reduceMotion ? undefined : { y: [0, 8, 0], opacity: [1, 0.35, 1] }
+            }
+            transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </span>
+        <span className="font-nav inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] sm:text-xs">
+          Descoperă proiectele
+          <ArrowDown className="h-3 w-3 opacity-65" strokeWidth={1.4} />
+        </span>
+      </Link>
+    </motion.div>
+  );
+
+  return (
+    <section
+      ref={pinRef}
+      className="home-hero relative lg:h-[calc(100dvh-var(--header-h)+155vh)]"
+    >
+      <div className="relative flex flex-col overflow-x-clip pt-2 md:min-h-[calc(100dvh-var(--header-h))] md:pt-6 lg:sticky lg:top-[var(--header-h)] lg:h-[calc(100dvh-var(--header-h))] lg:overflow-hidden lg:pt-8">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_480px_at_78%_-8%,rgba(37,140,255,0.04),transparent_58%),radial-gradient(640px_380px_at_8%_30%,rgba(15,79,154,0.03),transparent_55%)]"
+          aria-hidden
+        />
+        <HeroArt />
+
+        <div className="container-shell relative z-10 flex min-h-0 flex-1 items-center py-4 pb-5 md:py-6 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(380px,1.2fr)] lg:items-center lg:gap-2 lg:py-4 xl:gap-4">
+          {copy}
+          <div className="relative -mr-4 hidden h-full min-h-0 items-center justify-center lg:flex xl:-mr-8">
+            <HeroLaptopSequence pinRef={pinRef} className="w-full" />
+          </div>
+        </div>
+
+        {scrollHint}
+      </div>
     </section>
   );
 }

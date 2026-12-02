@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { serviceWorkflow } from "@/data/services";
 import { ServicesList } from "@/components/services/ServicesList";
-import { RevealItem, Stagger } from "@/components/motion/Reveal";
+import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SnapCarousel } from "@/components/ui/SnapCarousel";
 import { buildMetadata } from "@/lib/seo";
@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
   title: "Servicii",
   path: "/services",
   description:
-    "Servicii pentru site-uri premium, platforme web, e-commerce, UI motion și integrări API / AI.",
+    "Servicii pentru site-uri, platforme web, e-commerce, animații UI și integrări API / AI.",
 });
 
 export default function ServicesPage() {
@@ -70,37 +70,38 @@ export default function ServicesPage() {
           <ServicesList />
         </div>
 
+        <RevealItem variant="scaleIn" className="mt-8 md:mt-10">
         <article
           id="custom"
-          className="group relative mt-8 min-h-[420px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-[var(--bg-ink)] md:mt-10 md:min-h-[400px] md:rounded-[28px]"
+          className="group relative min-h-[400px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-black md:min-h-[380px] md:rounded-[28px]"
         >
-          <div className="pointer-events-none absolute inset-0">
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-[min(100%,420px)] max-lg:inset-x-0 max-lg:bottom-auto max-lg:h-[46%] max-lg:w-full">
             <Image
-              src="/images/services/custom-soft-v5.jpg"
+              src="/images/services/custom-soft-v8.jpg"
               alt=""
               fill
-              className="object-cover object-right transition duration-700 group-hover:scale-[1.02]"
-              sizes="(max-width: 1024px) 100vw, 55vw"
+              className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
+              sizes="(max-width: 1024px) 100vw, 420px"
               unoptimized
             />
+            <div
+              className="absolute inset-0 max-lg:hidden"
+              style={{
+                background:
+                  "linear-gradient(90deg, #000 0%, rgba(0,0,0,0.72) 22%, rgba(0,0,0,0.2) 55%, transparent 78%)",
+              }}
+              aria-hidden
+            />
+            <div
+              className="absolute inset-0 lg:hidden"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.45) 45%, #000 100%)",
+              }}
+              aria-hidden
+            />
           </div>
-          <div
-            className="absolute inset-0 lg:hidden"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.55) 38%, rgba(0,0,0,0.92) 68%, #000 100%)",
-            }}
-            aria-hidden
-          />
-          <div
-            className="absolute inset-0 hidden lg:block"
-            style={{
-              background:
-                "linear-gradient(90deg, #000 0%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0.55) 58%, rgba(0,0,0,0.08) 80%)",
-            }}
-            aria-hidden
-          />
-          <div className="relative z-10 flex min-h-[420px] flex-col justify-end p-5 sm:p-6 md:min-h-[400px] md:p-8 lg:w-[min(100%,48%)] lg:justify-center">
+          <div className="relative z-10 flex min-h-[400px] flex-col justify-end p-5 sm:p-6 md:min-h-[380px] md:p-8 lg:w-[min(100%,52%)] lg:justify-center">
             <RevealItem as="p" variant="fadeLeft" delay={0.04} className="eyebrow text-white/70">
               Proiect custom
             </RevealItem>
@@ -112,8 +113,8 @@ export default function ServicesPage() {
               Ai altceva în minte?
             </RevealItem>
             <RevealItem as="p" delay={0.16} className="mt-4 max-w-xl text-white/75">
-              Putem crea orice tip de produs digital: de la un tool intern la o
-              experiență web complet personalizată, pe măsura ideii tale.
+              Putem construi și altceva: un tool intern, o platformă sau un site
+              cu fluxuri specifice proiectului.
             </RevealItem>
             <RevealItem delay={0.28} className="mt-6">
               <ButtonLink
@@ -126,6 +127,7 @@ export default function ServicesPage() {
             </RevealItem>
           </div>
         </article>
+        </RevealItem>
 
         <div id="process" className="mt-14 scroll-mt-24 md:mt-20">
           <Stagger
@@ -168,8 +170,10 @@ export default function ServicesPage() {
             slideClassName="h-full max-lg:w-[min(calc(100vw-2.5rem),300px)] lg:w-auto lg:min-w-0 lg:shrink lg:snap-none"
           >
             {serviceWorkflow.map((step) => (
-              <article
+              <Reveal
                 key={step.step}
+                as="article"
+                variant="scaleIn"
                 className="group relative flex min-h-[360px] h-full flex-col overflow-visible rounded-[20px] border border-white/12 md:min-h-[400px]"
               >
                 <div className="absolute inset-0 overflow-hidden rounded-[20px] bg-[var(--bg-ink)]">
@@ -177,7 +181,7 @@ export default function ServicesPage() {
                     src={step.image}
                     alt=""
                     fill
-                    className="object-cover object-[center_30%] transition duration-700 group-hover:scale-[1.02]"
+                    className={`object-cover transition duration-700 group-hover:scale-[1.16] ${step.imageClass}`}
                     sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
                     unoptimized
                   />
@@ -217,7 +221,7 @@ export default function ServicesPage() {
                     {step.text}
                   </RevealItem>
                 </div>
-              </article>
+              </Reveal>
             ))}
           </SnapCarousel>
         </div>

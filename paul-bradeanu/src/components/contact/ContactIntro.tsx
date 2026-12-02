@@ -81,10 +81,10 @@ export function ContactIntro() {
 
       <h1 className="font-display mt-2 text-[clamp(1.7rem,6.5vw,2.85rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[var(--ink-on-dark)]">
         <motion.span className="block" {...item(0.1, 18)}>
-          Două drumuri clare.
+          Proiect sau angajare.
         </motion.span>
         <motion.span className="block" {...item(0.16, 18)}>
-          Un răspuns uman.
+          Îți răspund direct.
         </motion.span>
         <motion.span className="mt-1 block" {...item(0.26, 8)}>
           <TypewriterHand
@@ -100,9 +100,8 @@ export function ContactIntro() {
         className="mt-2.5 max-w-md text-[13px] leading-relaxed text-[var(--muted-on-dark)] sm:mt-3 sm:text-sm"
         {...item(0.4)}
       >
-        Alege dacă scrii despre un proiect sau despre o oportunitate de
-        angajare. Dacă trimiterea automată nu este configurată pe server,
-        formularul îți oferă un fallback mailto.
+        Scrie despre un proiect sau despre o oportunitate de angajare. Dacă
+        trimiterea automată nu e configurată, formularul deschide un email.
       </motion.p>
 
       <motion.ul

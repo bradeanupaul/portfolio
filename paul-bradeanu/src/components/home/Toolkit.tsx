@@ -64,10 +64,10 @@ export function Toolkit() {
         <SectionHeading
           eyebrow="Toolkit"
           title="Tehnologii pe care le folosesc în practică"
-          description="Grupate pe rol, cu context din proiecte reale. Nu o listă goală de branduri."
+          description="Grupate pe rol, cu context din proiecte reale."
         />
 
-        {/* Mobile: horizontal card carousel */}
+        {/* Mobile */}
         <div className="mt-8 lg:hidden">
           <SnapCarousel
             ariaLabel="Toolkit"
@@ -78,31 +78,43 @@ export function Toolkit() {
             {skillGroups.map((group) => {
               const Icon = groupIcons[group.id];
               return (
-                <article
+                <Reveal
                   key={group.id}
-                  className="flex h-full flex-col overflow-hidden rounded-[22px] border border-white/15 glass-card"
+                  as="article"
+                  variant="scaleIn"
+                  className="relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-[22px] border border-white/15 bg-black"
                 >
-                  <div className="relative aspect-[2.15/1]">
+                  <div className="relative h-[160px] w-full shrink-0 overflow-hidden">
                     <Image
                       src={group.image}
                       alt=""
                       fill
                       className="object-cover object-center"
-                      sizes="(max-width: 768px) 90vw, 360px"
+                      sizes="340px"
                       unoptimized
                     />
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(0,0,0,0.86)_100%)]" />
-                    <div className="absolute bottom-3 left-4 z-10 flex items-center gap-2">
-                      <Icon className="h-4 w-4 text-[var(--accent-hover)]" aria-hidden />
-                      <h3 className="text-lg font-semibold text-[var(--text-primary)]">
-                        {group.label}
-                      </h3>
-                    </div>
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(180deg, transparent 35%, rgba(0,0,0,0.5) 75%, #000 100%)",
+                      }}
+                      aria-hidden
+                    />
                   </div>
-                  <Stagger className="flex flex-1 flex-col p-5" stagger={0.05} delay={0.04} wrap={false}>
+                  <Stagger
+                    className="relative z-10 flex flex-1 flex-col p-5"
+                    stagger={0.05}
+                    delay={0.04}
+                    wrap={false}
+                  >
+                    <RevealItem className="flex items-center gap-2">
+                      <Icon className="h-4 w-4 text-[var(--accent-hover)]" aria-hidden />
+                      <h3 className="text-lg font-semibold text-white">{group.label}</h3>
+                    </RevealItem>
                     <RevealItem
                       as="p"
-                      className="text-sm leading-relaxed text-[var(--text-secondary)]"
+                      className="mt-3 text-sm leading-relaxed text-white/75"
                     >
                       <BoldKeywords text={group.context} keywords={toolkitKeywords} />
                     </RevealItem>
@@ -114,110 +126,133 @@ export function Toolkit() {
                         itemVariant="pop"
                       >
                         {group.items.slice(0, 6).map((item) => (
-                          <TechBadge key={item} name={item} />
+                          <TechBadge
+                            key={item}
+                            name={item}
+                            className="border-white/15 bg-white/[0.04]"
+                          />
                         ))}
                       </Stagger>
                     </RevealItem>
                   </Stagger>
-                </article>
+                </Reveal>
               );
             })}
           </SnapCarousel>
         </div>
 
-        {/* Desktop: tabs + panel */}
+        {/* Desktop: text ~65% + rectangle art ~35% flush */}
         <div className="mt-10 hidden lg:block">
           <div role="tablist" aria-label="Categorii tehnice">
-          <Stagger
-            className="flex flex-wrap gap-2.5"
-            stagger={0.045}
-            itemVariant="pop"
-          >
-            {skillGroups.map((group) => {
-              const selected = group.id === active;
-              const Icon = groupIcons[group.id];
-              return (
-                <button
-                  key={group.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  className={cn(
-                    "inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition",
-                    selected
-                      ? "border-transparent bg-[var(--accent)] text-white shadow-[0_10px_28px_rgba(37,140,255,0.28)]"
-                      : "border-white/15 bg-white/[0.04] text-[var(--text-secondary)] backdrop-blur-md hover:border-[var(--accent)]/40 hover:text-[var(--text-primary)]",
-                  )}
-                  onClick={() => setActive(group.id)}
-                >
-                  <Icon className="h-4 w-4" aria-hidden />
-                  {group.label}
-                </button>
-              );
-            })}
-          </Stagger>
+            <Stagger
+              className="flex flex-wrap gap-2.5"
+              stagger={0.045}
+              itemVariant="pop"
+            >
+              {skillGroups.map((group) => {
+                const selected = group.id === active;
+                const Icon = groupIcons[group.id];
+                return (
+                  <button
+                    key={group.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    className={cn(
+                      "inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition",
+                      selected
+                        ? "border-transparent bg-[var(--accent)] text-white shadow-[0_10px_28px_rgba(37,140,255,0.28)]"
+                        : "border-white/15 bg-white/[0.04] text-[var(--text-secondary)] backdrop-blur-md hover:border-[var(--accent)]/40 hover:text-[var(--text-primary)]",
+                    )}
+                    onClick={() => setActive(group.id)}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden />
+                    {group.label}
+                  </button>
+                );
+              })}
+            </Stagger>
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-[24px] border border-white/15 glass-card">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.28 }}
-                role="tabpanel"
-                className="grid min-h-[320px] md:grid-cols-[1.15fr_0.85fr] md:min-h-[360px]"
-              >
-                <div className="flex flex-col p-6 md:p-8">
-                  <div className="flex items-center gap-3">
-                    <ActiveIcon
-                      className="h-5 w-5 text-[var(--accent-hover)]"
-                      aria-hidden
-                    />
-                    <h3 className="text-xl font-semibold text-[var(--text-primary)]">
-                      {current.label}
-                    </h3>
-                  </div>
-                  <p className="mt-3 min-h-[4.5rem] max-w-2xl text-[var(--text-secondary)]">
-                    <BoldKeywords text={current.context} keywords={toolkitKeywords} />
-                  </p>
-                  <p className="mt-3 min-h-[3.75rem] max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
-                    <BoldKeywords text={current.detail} keywords={toolkitKeywords} />
-                  </p>
-                  <Stagger
-                    className="mt-auto flex flex-wrap gap-2 pt-6"
-                    stagger={0.03}
-                    delay={0.05}
-                    itemVariant="pop"
-                  >
-                    {current.items.map((item) => (
-                      <TechBadge key={item} name={item} />
-                    ))}
-                  </Stagger>
-                </div>
-
-                <div className="relative min-h-[220px] overflow-hidden md:min-h-full">
+          <Reveal
+            variant="scaleIn"
+            delay={0.08}
+            className="relative mt-6 min-h-[340px] overflow-hidden rounded-[24px] border border-white/15 bg-black"
+          >
+            {/* Art = exact card height (inset-y-0), never taller */}
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-[min(38%,420px)] overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${current.id}-art`}
+                  className="absolute inset-0"
+                  initial={reduceMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={reduceMotion ? undefined : { opacity: 0 }}
+                  transition={{ duration: 0.28 }}
+                >
                   <Image
                     src={current.image}
                     alt=""
                     fill
                     className="object-cover object-center"
-                    sizes="40vw"
+                    sizes="420px"
                     unoptimized
                   />
                   <div
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(90deg, #000 0%, rgba(0,0,0,0.72) 22%, rgba(0,0,0,0.2) 52%, rgba(0,0,0,0) 72%)",
+                        "linear-gradient(90deg, #000 0%, rgba(0,0,0,0.8) 16%, rgba(0,0,0,0.28) 46%, transparent 70%)",
                     }}
                     aria-hidden
                   />
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <div className="relative z-10 flex min-h-[340px] w-full max-w-[62%] flex-col justify-center px-8 py-8 pr-10">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
+                  transition={{ duration: 0.28 }}
+                  role="tabpanel"
+                >
+                  <div className="flex items-center gap-3">
+                    <ActiveIcon
+                      className="h-5 w-5 text-[var(--accent-hover)]"
+                      aria-hidden
+                    />
+                    <h3 className="text-xl font-semibold text-white">
+                      {current.label}
+                    </h3>
+                  </div>
+                  <p className="mt-3 max-w-xl text-white/80">
+                    <BoldKeywords text={current.context} keywords={toolkitKeywords} />
+                  </p>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/65">
+                    <BoldKeywords text={current.detail} keywords={toolkitKeywords} />
+                  </p>
+                  <Stagger
+                    className="mt-5 flex flex-wrap gap-2"
+                    stagger={0.03}
+                    delay={0.05}
+                    itemVariant="pop"
+                  >
+                    {current.items.map((item) => (
+                      <TechBadge
+                        key={item}
+                        name={item}
+                        className="border-white/15 bg-white/[0.04]"
+                      />
+                    ))}
+                  </Stagger>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -17,7 +17,7 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
   "bella-notte": [
     {
       title: "Meniu interactiv",
-      body: "Meniul e centrul produsului: categorii clare, căutare rapidă și pagini detaliu pentru fiecare fel, fără să piardă atmosfera italiană.",
+      body: "Meniul e pagina principală: categorii, căutare și o pagină de detaliu pentru fiecare fel.",
       icon: "UtensilsCrossed",
       image: "/projects/bella-notte/highlight-menu.png",
       imageAlt: "Bella Notte: pagina Meniu cu categorii, căutare și listă de preparate",
@@ -34,7 +34,7 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
         },
         {
           title: "Pagină dedicată pe fel",
-          subtitle: "cu preț, poveste și navigare spre rezervare",
+          subtitle: "cu preț, descriere și link spre rezervare",
           icon: "UtensilsCrossed",
         },
       ],
@@ -65,14 +65,14 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
     },
     {
       title: "Galerie culinară",
-      body: "Galeria ține atmosfera restaurantului și duce vizitatorul spre meniu sau rezervare, fără să blocheze fluxul principal.",
+      body: "Galeria arată restaurantul și duce spre meniu sau rezervare, fără să blocheze navigarea.",
       icon: "GalleryVertical",
       image: "/projects/bella-notte/highlight-gallery.png",
-      imageAlt: "Bella Notte: pagina Galerie cu cadre din restaurant",
+      imageAlt: "Bella Notte: galerie culinară cu filtre și cadre pe preparate",
       points: [
         {
-          title: "Filtre pe Restaurant",
-          subtitle: "Preparate, Atmosferă, Bucătărie, Evenimente",
+          title: "Filtre pe categorii",
+          subtitle: "Preparate, Restaurant, Atmosferă, Bucătărie, Evenimente",
           icon: "Filter",
         },
         {
@@ -81,8 +81,8 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
           icon: "GalleryVertical",
         },
         {
-          title: "Ritm cinematic care susține brandul",
-          subtitle: "nu doar ornamentul",
+          title: "Fotografie care susține brandul",
+          subtitle: "fără să acopere meniul",
           icon: "Sparkles",
         },
       ],
@@ -91,7 +91,7 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
   veltra: [
     {
       title: "Camere și spa",
-      body: "Camerele sunt prezentate ca produs premium: spațiu, lumină, tarif orientativ și drum clar spre rezervare, completat de ritualul Spa.",
+      body: "Fiecare cameră are suprafață, capacitate, tarif orientativ și link spre rezervare. Spa-ul completează oferta.",
       icon: "Building2",
       image: "/projects/veltra/highlight-rooms.png",
       imageAlt: "VELTRA: detaliu Mountain View Suite cu informații și rezervare",
@@ -102,20 +102,20 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
           icon: "Building2",
         },
         {
-          title: "CTA clar de",
-          subtitle: "rezervare din pagina camerei",
+          title: "Link de rezervare",
+          subtitle: "direct din pagina camerei",
           icon: "CalendarDays",
         },
         {
           title: "Spa cu saună",
-          subtitle: "răcire, ciubăr și ritm de recovery",
+          subtitle: "răcire și ciubăr",
           icon: "Leaf",
         },
       ],
     },
     {
       title: "Rezervări și calendar",
-      body: "Calendarul e inima platformei: oaspetele verifică disponibilitatea pe date și vede confirmarea demonstrativă, fără plată reală.",
+      body: "Oaspetele verifică disponibilitatea pe date și vede o confirmare demonstrativă, fără plată reală.",
       icon: "CalendarDays",
       image: "/projects/veltra/highlight-booking.png",
       imageAlt: "VELTRA: pagina de rezervări cu verificare de disponibilitate",
@@ -181,7 +181,7 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
           icon: "LayoutGrid",
         },
         {
-          title: "Mărește deschide detaliul",
+          title: "Detaliu la mărire",
           subtitle: "fără să pierzi filtrarea",
           icon: "Search",
         },
@@ -189,7 +189,7 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
     },
     {
       title: "Pagini artiști",
-      body: "Fiecare artist are spațiu propriu: portret editorial, biografie și lucrări asociate, fără să rupă identitatea After Dark.",
+      body: "Fiecare artist are pagină proprie: portret, biografie și lucrări asociate, în aceeași identitate After Dark.",
       icon: "Users",
       image: "/projects/vanta-ink/highlight-artist.png",
       imageAlt: "VANTA INK: pagina artist Alex Mureșan",
@@ -239,7 +239,7 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
   "aurelia-estates": [
     {
       title: "Catalog imobiliar",
-      body: "Catalogul e inima produsului: inventar editorial, badge-uri de stare și comutare între grid, listă și hartă.",
+      body: "Catalogul e pagina principală: proprietăți, badge-uri de stare și comutare între grid, listă și hartă.",
       icon: "Building2",
       image: "/projects/aurelia-estates/highlight-catalog.png",
       imageAlt: "Aurelia Estates: catalogul de proprietăți în vedere grid",
@@ -313,7 +313,7 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
   "elan-skin": [
     {
       title: "Magazin și catalog",
-      body: "Magazinul e nucleul brandului: raft digital calm, filtre pe tip de produs și focus pe packshot-uri consistente.",
+      body: "Magazinul listează produsele pe categorii, cu filtre pe tip de ten și packshot-uri consistente.",
       icon: "Store",
       image: "/projects/elan-skin/highlight-shop.png",
       imageAlt: "ÉLAN SKIN: pagina Magazin cu catalogul de produse",
@@ -330,14 +330,14 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
         },
         {
           title: "Pagini de produs",
-          subtitle: "cu tipografie calmă și navigare de retail",
+          subtitle: "cu detalii de produs și link spre coș",
           icon: "Store",
         },
       ],
     },
     {
       title: "Coș și wishlist",
-      body: "Coșul și favoritele rămân fluide: cantitate, rezumat, transport și persistare locală, fără cont obligatoriu.",
+      body: "Coșul ține cantitatea, rezumatul și transportul. Favoritele se salvează în browser, fără cont.",
       icon: "ShoppingBag",
       image: "/projects/elan-skin/highlight-cart.png",
       imageAlt: "ÉLAN SKIN: coș cu produs, rezumat și transport",
@@ -361,7 +361,7 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
     },
     {
       title: "Checkout și rutină",
-      body: "Checkout-ul închide cumpărarea demonstrativ, iar Rutina mea construiește un flux util pe tip de piele.",
+      body: "Checkout-ul închide comanda demonstrativ. Rutina mea propune pași pe tip de piele.",
       icon: "Sparkles",
       image: "/projects/elan-skin/highlight-checkout.png",
       imageAlt: "ÉLAN SKIN: checkout demonstrativ cu rezumat comandă",
@@ -377,8 +377,8 @@ export const projectHighlights: Record<string, ProjectHighlight[]> = {
           icon: "BadgeCheck",
         },
         {
-          title: "Builder de rutină",
-          subtitle: "pe tip de piele în Rutina mea",
+          title: "Constructor de rutină",
+          subtitle: "pași pe tip de piele în Rutina mea",
           icon: "Sparkles",
         },
       ],

@@ -94,7 +94,11 @@ export function ContactCTA() {
   return (
     <section className="relative overflow-hidden border-t border-white/5 bg-black">
       {/* Mobile background with vignette + fade to pure black */}
-      <div className="pointer-events-none absolute inset-0 md:hidden" aria-hidden>
+      <RevealItem
+        variant="scaleIn"
+        className="pointer-events-none absolute inset-0 md:hidden"
+      >
+      <div className="absolute inset-0" aria-hidden>
         <Image
           src="/images/contact/cta-soft-v5.jpg"
           alt=""
@@ -109,12 +113,15 @@ export function ContactCTA() {
         <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black via-black/90 to-transparent" />
         <div className="absolute inset-x-0 top-0 h-[28%] bg-gradient-to-b from-black/80 to-transparent" />
       </div>
+      </RevealItem>
 
       {/* Desktop side image */}
-      <div
+      <RevealItem
+        variant="scaleIn"
+        delay={0.06}
         className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] md:block"
-        aria-hidden
       >
+      <div className="absolute inset-0" aria-hidden>
         <Image
           src="/images/contact/cta-soft-v5.jpg"
           alt=""
@@ -127,6 +134,7 @@ export function ContactCTA() {
         <div className="absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-black via-black/80 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black via-black/70 to-transparent" />
       </div>
+      </RevealItem>
 
       <div className="container-shell section-y-md relative z-10">
         <Stagger stagger={0.06} delay={0.04} wrap={false}>

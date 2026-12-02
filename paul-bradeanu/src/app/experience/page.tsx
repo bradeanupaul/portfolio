@@ -1,34 +1,21 @@
 import {
   Bot,
   BriefcaseBusiness,
-  Building2,
-  CalendarDays,
-  CheckCircle2,
-  Code2,
   Database,
   GraduationCap,
   LayoutTemplate,
   Download,
   FolderGit2,
-  MapPin,
   UsersRound,
-  MessagesSquare,
   Server,
-  Sparkles,
-  Target,
-  Users,
 } from "lucide-react";
 import Image from "next/image";
-import {
-  experienceEntries,
-  skillGroups,
-  softwareProjects,
-} from "@/data/experience";
+import { skillGroups, softwareProjects } from "@/data/experience";
 import { EducationRoadmap } from "@/components/experience/EducationRoadmap";
-import { RevealItem, Stagger } from "@/components/motion/Reveal";
+import { ExperienceRoadmap } from "@/components/experience/ExperienceRoadmap";
+import { Reveal, RevealItem, Stagger } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TechBadge } from "@/components/ui/TechBadge";
-import { BoldKeywords } from "@/components/ui/BoldKeywords";
 import { SnapCarousel } from "@/components/ui/SnapCarousel";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -40,32 +27,6 @@ export const metadata = buildMetadata({
   description:
     "Experiență profesională, studii și proiecte software ale lui Paul Brădeanu.",
 });
-
-const experienceMeta: Record<
-  string,
-  {
-    icon: typeof Code2;
-    accent: string;
-    glow: string;
-    label: string;
-    highlightIcons: (typeof Code2)[];
-  }
-> = {
-  "sr-solutions": {
-    icon: Code2,
-    accent: "#258cff",
-    glow: "rgba(37,140,255,0.05)",
-    label: "Full stack · AI",
-    highlightIcons: [Code2, Server, Sparkles, Target, Database],
-  },
-  vodafone: {
-    icon: MessagesSquare,
-    accent: "#55b6ff",
-    glow: "rgba(85,182,255,0.05)",
-    label: "Comunicare · Vânzări",
-    highlightIcons: [Users, MessagesSquare],
-  },
-};
 
 const skillMeta: Record<
   string,
@@ -93,24 +54,6 @@ const skillMeta: Record<
   },
 };
 
-const experienceKeywords = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "NestJS",
-  "PostgreSQL",
-  "Supabase",
-  "Python",
-  "Google Gemini",
-  "SaaS",
-  "REST",
-  "Stripe",
-  "DACH",
-  "AI",
-  "multi-tenant",
-  "comunicare",
-];
-
 export default function ExperiencePage() {
   return (
     <div className="pb-10 pt-5 md:pb-14 md:pt-8 lg:pb-16 lg:pt-10">
@@ -123,7 +66,7 @@ export default function ExperiencePage() {
             as="h1"
             className="mt-3 max-w-4xl text-balance text-[clamp(1.65rem,4.8vw,3.1rem)] font-semibold leading-[1.12] tracking-tight text-[var(--ink-on-dark)] md:mt-4"
           >
-            Construiesc produse. Înțeleg sistemele din spatele lor.
+            Roluri, stack și proiecte software.
           </RevealItem>
           <RevealItem
             as="p"
@@ -163,146 +106,8 @@ export default function ExperiencePage() {
           </RevealItem>
         </Stagger>
 
-        <div id="work" className="mt-8 scroll-mt-24 space-y-4 md:mt-14 md:space-y-6">
-          {experienceEntries.map((entry) => {
-            const meta = experienceMeta[entry.id] ?? experienceMeta["sr-solutions"];
-            const RoleIcon = meta.icon;
-
-            return (
-              <article
-                key={entry.id}
-                className="relative overflow-hidden rounded-2xl border border-white/15 glass-card p-4 shadow-[0_18px_44px_rgba(4,10,18,0.32)] sm:p-5 md:rounded-[24px] md:p-8"
-              >
-                <div
-                  className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full blur-3xl"
-                  style={{ background: meta.glow }}
-                  aria-hidden
-                />
-                <div
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px"
-                  style={{
-                    background: `linear-gradient(90deg, transparent, ${meta.accent}, transparent)`,
-                  }}
-                  aria-hidden
-                />
-
-                <div className="relative">
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="flex min-w-0 items-start gap-4">
-                      <RevealItem variant="pop" delay={0.02}>
-                        <span
-                          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_12px_28px_rgba(37,140,255,0.28)]"
-                          style={{
-                            background: `linear-gradient(145deg, ${meta.accent} 0%, #1476ef 100%)`,
-                          }}
-                        >
-                          <RoleIcon className="h-5 w-5" aria-hidden />
-                        </span>
-                      </RevealItem>
-                      <div className="min-w-0">
-                        <RevealItem
-                          as="p"
-                          variant="fadeLeft"
-                          delay={0.06}
-                          className="font-semibold text-[11px] tracking-[0.16em] text-[var(--accent-hover)]"
-                        >
-                          {meta.label}
-                        </RevealItem>
-                        <RevealItem
-                          as="h2"
-                          delay={0.1}
-                          className="mt-1.5 text-xl font-semibold tracking-tight text-white md:text-2xl"
-                        >
-                          {entry.role}
-                        </RevealItem>
-                        <RevealItem
-                          delay={0.14}
-                          className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-[var(--text-secondary)]"
-                        >
-                          <span className="inline-flex items-center gap-1.5">
-                            <Building2
-                              className="h-3.5 w-3.5 text-[var(--accent-hover)]"
-                              aria-hidden
-                            />
-                            {entry.company}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5">
-                            <MapPin
-                              className="h-3.5 w-3.5 text-[var(--accent-hover)]"
-                              aria-hidden
-                            />
-                            {entry.location}
-                          </span>
-                        </RevealItem>
-                      </div>
-                    </div>
-
-                    <RevealItem
-                      variant="fadeRight"
-                      delay={0.12}
-                      className="flex flex-wrap items-center gap-2"
-                    >
-                      {entry.current ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/35 bg-[rgba(37,140,255,0.03)] px-3 py-1.5 text-xs font-medium text-[var(--accent-hover)]">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-hover)]" />
-                          Rol actual
-                        </span>
-                      ) : null}
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.015] px-3 py-1.5 font-semibold text-[11px] tracking-[0.12em] text-[var(--text-secondary)]">
-                        <CalendarDays className="h-3.5 w-3.5" aria-hidden />
-                        {entry.start} · {entry.end}
-                      </span>
-                    </RevealItem>
-                  </div>
-
-                  <RevealItem
-                    as="p"
-                    delay={0.16}
-                    className="mt-5 max-w-3xl text-[var(--text-secondary)]"
-                  >
-                    <BoldKeywords
-                      text={entry.summary}
-                      keywords={experienceKeywords}
-                    />
-                  </RevealItem>
-
-                  <div className="mt-6 space-y-3">
-                    {entry.highlights.map((item, i) => {
-                      const PointIcon =
-                        meta.highlightIcons[i] ?? CheckCircle2;
-                      return (
-                        <RevealItem
-                          key={item.title}
-                          variant="fadeLeft"
-                          delay={0.08 + i * 0.07}
-                          className="flex items-start gap-2.5 md:gap-3"
-                        >
-                          <PointIcon
-                            className="mt-1 h-4 w-4 shrink-0 text-[var(--accent-hover)]"
-                            aria-hidden
-                          />
-                          <div className="min-w-0">
-                            <p className="text-sm font-semibold text-white">
-                              <BoldKeywords
-                                text={item.title}
-                                keywords={experienceKeywords}
-                              />
-                            </p>
-                            <p className="mt-0.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                              <BoldKeywords
-                                text={item.subtitle}
-                                keywords={experienceKeywords}
-                              />
-                            </p>
-                          </div>
-                        </RevealItem>
-                      );
-                    })}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+        <div id="work" className="mt-8 scroll-mt-24 md:mt-14">
+          <ExperienceRoadmap />
         </div>
 
         <div id="stack" className="mt-10 scroll-mt-24 md:mt-16">
@@ -323,8 +128,7 @@ export default function ExperiencePage() {
                 delay={0.12}
                 className="mt-2 max-w-xl text-sm text-[var(--text-secondary)] md:mt-3 md:text-base"
               >
-                Grupate pe zona în care le folosesc zilnic, cu iconuri pe fiecare
-                tehnologie.
+                Grupate pe rol, cu fiecare tehnologie vizibilă.
               </RevealItem>
             </div>
           </div>
@@ -341,8 +145,9 @@ export default function ExperiencePage() {
               const GroupIcon = meta.icon;
 
               return (
-                <div
+                <Reveal
                   key={group.id}
+                  variant="scaleIn"
                   className={cn(
                     "glass-card relative h-full overflow-hidden rounded-2xl border border-white/15 p-4 md:rounded-[22px] md:p-6",
                   )}
@@ -415,7 +220,7 @@ export default function ExperiencePage() {
                       ))}
                     </div>
                   </div>
-                </div>
+                </Reveal>
               );
             })}
           </SnapCarousel>
@@ -441,7 +246,7 @@ export default function ExperiencePage() {
                 delay={0.12}
                 className="mt-1 text-sm text-[var(--text-secondary)]"
               >
-                Traiectorie academică, de la liceu la master.
+                De la liceu la master.
               </RevealItem>
             </div>
           </div>
@@ -473,20 +278,20 @@ export default function ExperiencePage() {
             {softwareProjects.map((project) => {
               const image =
                 project.id === "invoice-extractor"
-                  ? "/images/software/invoice-soft-v5.jpg"
-                  : "/images/software/finance-soft-v5.jpg";
+                  ? "/images/software/invoice-card-v7.jpg"
+                  : "/images/software/finance-card-v7.jpg";
               return (
-                <article
+                <Reveal
                   key={project.id}
-                  className="relative flex min-h-[320px] h-full flex-col overflow-hidden rounded-2xl border border-white/15 md:min-h-[340px] md:rounded-[22px]"
+                  as="article"
+                  variant="scaleIn"
+                  className="relative flex min-h-[320px] h-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0a121c] md:min-h-[340px] md:rounded-[22px]"
                 >
                   <Image
                     src={image}
                     alt=""
                     fill
-                    className={`object-cover ${
-                      project.id === "finance-advisor" ? "object-left" : "object-right"
-                    }`}
+                    className="object-cover object-top"
                     sizes="(max-width: 1024px) 90vw, 50vw"
                     unoptimized
                   />
@@ -494,7 +299,7 @@ export default function ExperiencePage() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.72) 45%, rgba(0,0,0,0.92) 100%)",
+                        "linear-gradient(180deg, rgba(10,18,28,0.15) 0%, rgba(10,18,28,0.4) 34%, rgba(10,18,28,0.88) 70%, #0a121c 100%)",
                     }}
                     aria-hidden
                   />
@@ -536,7 +341,7 @@ export default function ExperiencePage() {
                       ))}
                     </div>
                   </div>
-                </article>
+                </Reveal>
               );
             })}
           </SnapCarousel>

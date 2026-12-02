@@ -10,25 +10,30 @@ const phases = [
     step: "01",
     title: "Descoperire",
     text: "Clarific obiectivul, audiența și constrângerile. Separ ce trebuie livrat acum de ce poate aștepta.",
-    image: "/images/process/discovery-soft-v5.jpg",
+    image: "/images/process/discovery-soft-v8.jpg",
+    // Subject sits lower in source — nudge up
+    imageClass: "object-[center_64%] scale-[1.16] -translate-y-[6%]",
   },
   {
     step: "02",
     title: "Design și arhitectură",
-    text: "Stabilesc ritmul vizual, fluxurile și stările. Interfața trebuie să fie clară înainte să crească complexitatea.",
-    image: "/images/process/design-soft-v5.jpg",
+    text: "Stabilesc layout-ul, fluxurile și stările. Interfața trebuie să fie clară înainte să crească complexitatea.",
+    image: "/images/process/design-soft-v8.jpg",
+    imageClass: "object-[center_62%] scale-[1.16] -translate-y-[5%]",
   },
   {
     step: "03",
     title: "Implementare",
     text: "Construiesc frontend și servicii API cu tipuri, validare și structură menținabilă. Integrez AI doar unde reduce muncă reală.",
-    image: "/images/process/engineering-soft-v5.jpg",
+    image: "/images/process/engineering-soft-v8.jpg",
+    imageClass: "object-[center_60%] scale-[1.14] -translate-y-[3%]",
   },
   {
     step: "04",
     title: "Testare și lansare",
     text: "Verific responsive, accesibilitate, formulare și deploy. Documentez ce rămâne de urmat.",
-    image: "/images/process/qa-soft-v5.jpg",
+    image: "/images/process/qa-soft-v8.jpg",
+    imageClass: "object-[center_46%] scale-[1.12] translate-y-[4%]",
   },
 ];
 
@@ -49,8 +54,12 @@ export function EngineeringApproach() {
           slideClassName="h-full max-lg:w-[min(calc(100vw-2.5rem),300px)] lg:w-auto lg:min-w-0 lg:shrink lg:snap-none"
         >
           {phases.map((phase) => (
-            <article
+            <RevealItem
               key={phase.step}
+              variant="scaleIn"
+              className="h-full overflow-visible"
+            >
+            <article
               className="group relative flex h-full min-h-[400px] flex-col overflow-visible rounded-[22px] border border-white/15 shadow-[0_18px_44px_rgba(4,10,18,0.3)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:min-h-[440px] md:rounded-[24px]"
             >
               <div className="absolute inset-0 overflow-hidden rounded-[22px] md:rounded-[24px]">
@@ -58,7 +67,7 @@ export function EngineeringApproach() {
                   src={phase.image}
                   alt=""
                   fill
-                  className="object-cover object-[center_26%] transition duration-700 group-hover:scale-[1.04]"
+                  className={`object-cover transition duration-700 group-hover:scale-[1.16] ${phase.imageClass}`}
                   sizes="(max-width: 1024px) 82vw, (max-width: 1280px) 50vw, 25vw"
                   unoptimized
                 />
@@ -99,6 +108,7 @@ export function EngineeringApproach() {
                 </RevealItem>
               </Stagger>
             </article>
+            </RevealItem>
           ))}
         </SnapCarousel>
       </div>

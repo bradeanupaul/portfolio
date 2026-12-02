@@ -416,15 +416,15 @@ function ProductHighlights({ project }: { project: Project }) {
           delay={0.08}
           className="mt-2 text-xl font-semibold leading-tight tracking-tight text-white sm:mt-3 sm:text-2xl md:text-3xl"
         >
-          Ce contează cu adevărat în {shortProjectName(project.name)}
+          Secțiunile principale din {shortProjectName(project.name)}
         </RevealItem>
         <RevealItem
           as="p"
           delay={0.14}
           className="mt-2 text-sm text-[var(--text-secondary)] md:mt-3 md:text-lg"
         >
-          Fluxurile centrale ale produsului, capturate din navigarea reală.
-          Screenshot complet pe o parte, explicație pe cealaltă.
+          Părțile centrale ale produsului, din navigarea reală. Screenshot pe o
+          parte, explicație pe cealaltă.
         </RevealItem>
       </div>
 
@@ -437,13 +437,13 @@ function ProductHighlights({ project }: { project: Project }) {
           return (
             <div
               key={`${project.slug}-${item.title}`}
-              className="grid items-center gap-4 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 xl:gap-16"
+              className="grid items-center gap-4 lg:grid-cols-2 lg:gap-12 xl:gap-16"
             >
               <RevealItem
                 delay={0.04}
                 variant="scaleIn"
                 className={cn(
-                  "relative aspect-[16/10] min-h-[240px] overflow-hidden rounded-xl border border-white/15 bg-black sm:min-h-[280px] md:rounded-[20px] lg:min-h-[340px]",
+                  "relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/15 bg-black md:rounded-[20px]",
                   !imageLeft && "lg:order-2",
                 )}
               >
@@ -451,7 +451,7 @@ function ProductHighlights({ project }: { project: Project }) {
                   src={item.image}
                   alt={item.imageAlt}
                   fill
-                  className="object-contain object-center p-1.5"
+                  className="object-cover object-top"
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   unoptimized
                 />

@@ -62,15 +62,15 @@ export const projects: Project[] = [
     filterLabel: "Hospitality",
     order: 1,
     tagline:
-      "Restaurant italian cu meniu interactiv, galerie și un flux demonstrativ de rezervare, livrat ca produs digital complet.",
+      "Restaurant italian cu meniu interactiv, galerie și rezervare demonstrativă.",
     summary:
-      "Restaurant italian cu meniu interactiv, galerie și un flux demonstrativ de rezervare, livrat ca produs digital complet.",
+      "Restaurant italian cu meniu interactiv, galerie și rezervare demonstrativă.",
     context:
-      "Proiect de portofoliu pentru hospitality: branding culinar, storytelling vizual și un flux de rezervare care arată cum poate arăta o experiență digitală completă pentru un restaurant.",
+      "Proiect de portofoliu pentru un restaurant: identitate vizuală, meniu și rezervare, de la alegerea orei până la confirmare.",
     visualDirection:
-      "Paletă dark cu accente aurii discrete, tipografie editorială, fotografie culinară și ritm cinematic. Interfața privilegiază atmosfera, fără a sacrifica claritatea meniului sau a rezervării.",
+      "Paletă închisă, accente aurii și fotografie culinară. Meniul și rezervarea rămân clare, inclusiv pe mobil.",
     features: [
-      "Homepage cinematic cu narativă de brand",
+      "Homepage cu prezentare de brand",
       "Meniu pe categorii, filtre, căutare și pagini detaliu",
       "Galerie cu lightbox accesibil din tastatură",
       "Rezervări demo cu validare, capacitate pe slot și anulare pe token",
@@ -88,12 +88,12 @@ export const projects: Project[] = [
       {
         title: "Rezervări credibile fără backend comercial",
         solution:
-          "Am modelat sloturi, capacitate și anulare pe token în SQLite, cu validare Zod pe ambele părți, ca să rămână un flux complet, dar clar demonstrativ.",
+          "Sloturi, capacitate și anulare pe token în SQLite, cu validare Zod pe client și server. Datele rămân locale.",
       },
       {
-        title: "Atmosferă cinematică fără a îngreuna navigarea",
+        title: "Atmosferă vizuală fără să îngreuneze navigarea",
         solution:
-          "Fotografia și motion-ul rămân subordinare conținutului: meniul, rezervarea și contactul sunt imediat accesibile pe mobil.",
+          "Fotografia și animațiile nu acoperă conținutul. Meniul, rezervarea și contactul rămân accesibile pe mobil.",
       },
     ],
     stack: [
@@ -155,7 +155,7 @@ export const projects: Project[] = [
       },
       {
         title: "Galerie foto",
-        subtitle: "Lightbox accesibil, ritm vizual cinematic.",
+        subtitle: "Lightbox accesibil din tastatură.",
       },
       {
         title: "Metadata și sitemap",
@@ -170,13 +170,13 @@ export const projects: Project[] = [
     filterLabel: "Hospitality",
     order: 2,
     tagline:
-      "Retreat montan cu prezentarea camerelor, disponibilitate și administrare demonstrativă, într-un ritm premium de rezervare.",
+      "Retreat montan cu camere, verificare de disponibilitate și panou admin demonstrativ.",
     summary:
-      "Retreat montan cu prezentarea camerelor, disponibilitate și administrare demonstrativă, într-un ritm premium de rezervare.",
+      "Retreat montan cu camere, verificare de disponibilitate și panou admin demonstrativ.",
     context:
-      "Concept pentru un hideaway & spa alpin. Scopul: arăta cum se construiește un site de hospitality cu identitate puternică, prezentare a camerelor și un sistem de rezervare demonstrativ.",
+      "Concept pentru un hideaway & spa alpin: prezentare a camerelor, rezervare demonstrativă și administrare.",
     visualDirection:
-      "Lumină caldă de munte, materiale naturale, tipografie calmă și o secvență de construcție pe scroll. Identitatea rămâne premium, fără zgomot vizual.",
+      "Lumină caldă, materiale naturale și tipografie clară, plus o animație de construcție pe scroll.",
     features: [
       "Homepage cu animație de construcție sincronizată pe scroll",
       "Catalog camere cu pagini detaliu",
@@ -269,7 +269,7 @@ export const projects: Project[] = [
       },
       {
         title: "Animație pe scroll",
-        subtitle: "Construcție cinematică sincronizată pe scroll.",
+        subtitle: "Animație de construcție sincronizată pe scroll.",
       },
     ],
   },
@@ -284,9 +284,9 @@ export const projects: Project[] = [
     summary:
       "Studio de tatuaje cu portofoliu interactiv, galerii pe stiluri și solicitări de programare, într-o identitate vizuală dark.",
     context:
-      "Explorare de brand creativ pentru un atelier de tatuaje. Accent pe prezentarea lucrărilor, pe claritatea procesului și pe un flux de consultation care rămâne demonstrativ.",
+      "Site pentru un studio de tatuaje: portofoliu pe stiluri, pagini de artiști și programare de consultație demonstrativă.",
     visualDirection:
-      "Dark mode premium, tipografie expresivă, contraste puternice și galerii dense. Atmosfera After Dark rămâne coerentă pe toate rutele.",
+      "Interfață întunecată, contraste puternice și galerii dense. Identitatea After Dark e aceeași pe toate paginile.",
     features: [
       "Portofoliu pe stiluri și lucrări individuale",
       "Pagini artiști cu biografii de proiect",
@@ -311,7 +311,7 @@ export const projects: Project[] = [
       {
         title: "Consultație credibilă, dar clar demo",
         solution:
-          "Sloturile și consultațiile persistă local; UI-ul comunică natura demonstrativă fără a rupe fluxul.",
+          "Sloturile și consultațiile se salvează local. Interfața spune clar că este un demo.",
       },
     ],
     stack: [
@@ -388,17 +388,17 @@ export const projects: Project[] = [
     filterLabel: "Real Estate",
     order: 4,
     tagline:
-      "Catalog imobiliar cu filtre avansate, pagini de proprietăți, favorite și explorare pe hartă, gândit editorial.",
+      "Catalog imobiliar cu filtre avansate, pagini de proprietăți, favorite și hartă.",
     summary:
-      "Catalog imobiliar cu filtre avansate, pagini de proprietăți, favorite și explorare pe hartă, gândit editorial.",
+      "Catalog imobiliar cu filtre avansate, pagini de proprietăți, favorite și hartă.",
     context:
-      "Concept pentru o agenție editorială de proprietăți. Accent pe navigarea inventarului, pe detaliul proprietății și pe fluxurile de interes (vizionare, vânzare, contact).",
+      "Concept pentru o agenție imobiliară. Accent pe catalog, pagina proprietății și formularele de interes: vizionare, vânzare, contact.",
     visualDirection:
-      "Architectural modernism cu fundaluri reci, navy profund și accent cobalt. Layout editorial, spațiu generos și fotografie de arhitectură.",
+      "Fundaluri reci, navy și accent cobalt. Spațiu generos și fotografie de arhitectură.",
     features: [
       "Catalog proprietăți cu filtre persistente în URL",
       "Vizualizări grid, listă și hartă Leaflet",
-      "Pagini detaliu cu galerie editorială",
+      "Pagini detaliu cu galerie foto",
       "Favorite locale în browser",
       "Colecții, echipă, servicii și lead forms",
       "Programare vizionare și flux vinde cu noi",
@@ -413,7 +413,7 @@ export const projects: Project[] = [
     ],
     challenges: [
       {
-        title: "Filtre utile pe un inventar editorial",
+        title: "Filtre utile pe un catalog mare",
         solution:
           "Filtrele trăiesc în URL, iar vizualizările grid/listă/hartă păstrează același set de date, ca navigarea să fie predictibilă.",
       },
@@ -497,25 +497,25 @@ export const projects: Project[] = [
     filterLabel: "E-commerce",
     order: 5,
     tagline:
-      "Magazin online cu catalog, pagini de produs, wishlist, coș și checkout demonstrativ, plus un builder de rutină.",
+      "Magazin online cu catalog, pagini de produs, wishlist, coș, checkout demonstrativ și constructor de rutină.",
     summary:
-      "Magazin online cu catalog, pagini de produs, wishlist, coș și checkout demonstrativ, plus un builder de rutină.",
+      "Magazin online cu catalog, pagini de produs, wishlist, coș, checkout demonstrativ și constructor de rutină.",
     context:
-      "Brand fictiv de îngrijire a pielii. Scopul: demonstra un e-commerce premium cu structură de catalog clară, fluxuri de cos/checkout și un builder de rutină util.",
+      "Brand fictiv de îngrijire a pielii: catalog, coș, checkout demonstrativ și un constructor de rutină pe tip de piele.",
     visualDirection:
-      "Estetică pearl/cream, packshot-uri consistente, tipografie calmă și UI de retail premium. Imaginea de produs este tratată ca asset de sistem, nu ca ornament.",
+      "Fundaluri pearl și cream, packshot-uri consistente și tipografie clară. Fotografia de produs e un element de sistem.",
     features: [
       "Magazin, colecții și pagini produs",
-      "Wishlist și cos cu stare locală Zustand",
+      "Wishlist și coș cu stare locală Zustand",
       "Checkout demo: ramburs sau transfer, fără câmpuri de card",
-      "Builder de rutină personalizată",
-      "Jurnal editorial și pagină ingrediente",
+      "Constructor de rutină pe tip de piele",
+      "Jurnal și pagină de ingrediente",
       "Confirmare comandă cu cod local",
     ],
     engineeringNotes: [
       "Next.js 16 App Router, React 19, TypeScript",
       "Tailwind CSS 4, Motion, Lucide",
-      "Zustand pentru cos, wishlist și profil local",
+      "Zustand pentru coș, wishlist și profil local",
       "Zod + React Hook Form pentru checkout și contact",
       "Prisma + SQLite pentru comenzi demo",
       "Vitest pentru catalog, rutină, pricing și schema checkout",
@@ -588,7 +588,7 @@ export const projects: Project[] = [
       },
       {
         title: "Coș și wishlist",
-        subtitle: "Stare locală pentru cos și favorite.",
+        subtitle: "Stare locală pentru coș și favorite.",
       },
       {
         title: "Checkout demonstrativ",
@@ -596,7 +596,7 @@ export const projects: Project[] = [
       },
       {
         title: "Constructor de rutină",
-        subtitle: "Builder personalizat pe tip de piele.",
+        subtitle: "Pași de îngrijire pe tip de piele.",
       },
     ],
   },

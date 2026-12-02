@@ -5,14 +5,6 @@ import {
   MessageCircle,
   ShoppingBag,
   type LucideIcon,
-} from "lucide-react";
-import { services } from "@/data/services";
-import { Reveal } from "@/components/motion/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import { BoldKeywords } from "@/components/ui/BoldKeywords";
-import { SnapCarousel } from "@/components/ui/SnapCarousel";
-import {
   Boxes,
   Database,
   Filter,
@@ -23,6 +15,12 @@ import {
   ShoppingCart,
   Sparkles,
 } from "lucide-react";
+import { services } from "@/data/services";
+import { Reveal, RevealItem } from "@/components/motion/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { BoldKeywords } from "@/components/ui/BoldKeywords";
+import { SnapCarousel } from "@/components/ui/SnapCarousel";
 
 const cardIcons: LucideIcon[] = [Globe2, Layers3, ShoppingBag, MessageCircle];
 
@@ -44,36 +42,33 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 const serviceKeywords = [
-  "brandului",
-  "conversiei",
-  "frontend",
-  "API",
+  "brandul",
   "autentificare",
   "business",
   "catalog",
   "checkout",
   "coș",
   "wishlist",
-  "tipografie",
-  "SEO",
-  "metadata",
-  "sitemap",
-  "performanță",
-  "panouri admin",
-  "orice",
-  "personalizat",
-  "idee",
+  "platformă",
+  "proiectului",
 ];
+
+const teaserImages: Record<string, string> = {
+  presentation: "/images/services/svc-presentation-v14.jpg",
+  platforms: "/images/services/svc-platforms-v14.jpg",
+  ecommerce: "/images/services/svc-ecommerce-v14.jpg",
+  custom: "/images/services/svc-custom-v14.jpg",
+};
 
 const customCard = {
   id: "custom",
   title: "Ai altceva în minte?",
   summary:
-    "Putem crea orice tip de produs digital: de la un tool intern la o experiență web complet personalizată, pe măsura ideii tale.",
+    "Putem construi și altceva: un tool intern, o platformă sau un site cu fluxuri specifice proiectului.",
   deliverables: [
     {
       title: "Brief liber",
-      subtitle: "Pornim de la ce vrei tu, fără să forțăm un șablon.",
+      subtitle: "Pornim de la obiectivul tău, fără un șablon fix.",
       icon: "idea",
     },
     {
@@ -87,7 +82,6 @@ const customCard = {
       icon: "talk",
     },
   ],
-  image: "/images/services/custom-soft-v5.jpg",
 } as const;
 
 export function ServicesTeaser() {
@@ -98,16 +92,11 @@ export function ServicesTeaser() {
       id="services"
       className="section-y-lg relative scroll-mt-24 overflow-hidden border-y border-[var(--line-on-dark)] bg-[var(--bg-ink)]"
     >
-      <div
-        className="pointer-events-none absolute -right-20 top-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(37,140,255,0.03),transparent_65%)] blur-2xl"
-        aria-hidden
-      />
-
       <div className="container-shell relative">
         <SectionHeading
           eyebrow="Servicii"
           title="Ce pot livra pentru un proiect"
-          description="Siteuri, platforme și magazine online, cu același standard ca demonstrațiile din portofoliu."
+          description="Site-uri, platforme și magazine online, la același standard ca proiectele din portofoliu."
         />
 
         <SnapCarousel
@@ -122,88 +111,83 @@ export function ServicesTeaser() {
             const title = isCustom
               ? service.title
               : `${(service as (typeof services)[number]).titleBefore} ${(service as (typeof services)[number]).handWord}`;
+            const image =
+              teaserImages[service.id] ??
+              (service as { image?: string }).image ??
+              teaserImages.presentation;
 
             return (
+              <RevealItem key={service.id} variant="scaleIn" className="h-full">
               <article
-                key={service.id}
-                className="group relative flex h-full min-h-[560px] flex-col overflow-hidden rounded-[22px] border border-white/15 bg-black shadow-[0_18px_50px_rgba(4,10,18,0.32)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:min-h-[600px] md:rounded-[24px]"
+                className="group relative flex h-full min-h-[520px] flex-col overflow-hidden rounded-[22px] border border-white/15 bg-black shadow-[0_18px_50px_rgba(4,10,18,0.32)] transition hover:-translate-y-1 hover:border-[var(--accent)]/35 md:min-h-[540px] md:rounded-[24px]"
               >
-                {/* Art band under title — subjects already have padding in the asset */}
-                <div className="pointer-events-none absolute inset-x-0 top-[18%] h-[42%]">
+                <div className="relative h-[160px] w-full shrink-0 overflow-hidden sm:h-[180px]">
                   <Image
-                    src={service.image}
+                    src={image}
                     alt=""
                     fill
-                    className="object-cover object-[center_30%] transition duration-700 group-hover:scale-[1.03]"
+                    className="object-cover object-center transition duration-700 group-hover:scale-[1.04]"
                     sizes="(max-width: 1024px) 80vw, 22vw"
                     unoptimized
                   />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.45) 72%, #000 100%)",
+                    }}
+                    aria-hidden
+                  />
                 </div>
 
-                {/* Soft top read + hard bottom black for copy */}
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 14%, rgba(0,0,0,0.08) 28%, rgba(0,0,0,0.45) 48%, rgba(0,0,0,0.92) 62%, #000 74%, #000 100%)",
-                  }}
-                  aria-hidden
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-black" aria-hidden />
-
-                <div className="relative z-10 flex h-full flex-1 flex-col p-5 md:p-6">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[linear-gradient(145deg,#1476ef_0%,#258cff_55%,#3ea0ff_100%)] text-white shadow-[0_10px_24px_rgba(37,140,255,0.35)]">
-                    <Icon className="h-6 w-6" strokeWidth={2.1} aria-hidden />
+                <div className="relative z-10 flex min-h-0 flex-1 flex-col px-4 pb-4 pt-3 md:px-5 md:pb-5 md:pt-3.5">
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[linear-gradient(145deg,#1476ef_0%,#258cff_55%,#3ea0ff_100%)] text-white shadow-[0_10px_24px_rgba(37,140,255,0.35)]">
+                    <Icon className="h-4 w-4" strokeWidth={2.1} aria-hidden />
                   </div>
-                  <h3 className="mt-4 min-h-[3.5rem] text-lg font-semibold leading-snug text-white md:text-xl">
+                  <h3 className="mt-2.5 text-base font-semibold leading-snug text-white md:text-lg">
                     {title}
                   </h3>
-
-                  {/* Spacer for art between title and copy */}
-                  <div className="min-h-[8rem] flex-1 sm:min-h-[9rem]" aria-hidden />
-
-                  <div className="mt-auto">
-                    <p className="min-h-[4.25rem] text-sm text-white/80">
-                      <BoldKeywords
-                        tone="dark"
-                        text={service.summary}
-                        keywords={serviceKeywords}
-                      />
-                    </p>
-                    <ul className="mt-4 min-h-[7.5rem] space-y-2.5 text-sm text-white/75">
-                      {service.deliverables.slice(0, 3).map((item) => {
-                        const Bullet = iconMap[item.icon] ?? Sparkles;
-                        return (
-                          <li key={item.title} className="flex items-start gap-2.5">
-                            <Bullet
-                              className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
-                              aria-hidden
-                            />
-                            <span>
-                              <span className="font-semibold text-white">
-                                {item.title}
-                              </span>
-                              <span className="block text-[13px] leading-snug text-white/70">
-                                {item.subtitle}
-                              </span>
+                  <p className="mt-1.5 line-clamp-3 text-sm leading-snug text-white/80">
+                    <BoldKeywords
+                      tone="dark"
+                      text={service.summary}
+                      keywords={serviceKeywords}
+                    />
+                  </p>
+                  <ul className="mt-3 space-y-2 text-sm text-white/75">
+                    {service.deliverables.slice(0, 3).map((item) => {
+                      const Bullet = iconMap[item.icon] ?? Sparkles;
+                      return (
+                        <li key={item.title} className="flex items-start gap-2">
+                          <Bullet
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+                            aria-hidden
+                          />
+                          <span className="min-w-0">
+                            <span className="font-semibold text-white">
+                              {item.title}
                             </span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                    <div className="mt-5">
-                      <ButtonLink
-                        href="/contact?intent=project"
-                        icon={MessageCircle}
-                        showArrow
-                        className="w-full justify-center sm:w-auto"
-                      >
-                        {isCustom ? "Hai să discutăm" : "Discută proiectul"}
-                      </ButtonLink>
-                    </div>
+                            <span className="mt-0.5 block line-clamp-2 text-[12px] leading-snug text-white/65">
+                              {item.subtitle}
+                            </span>
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <div className="mt-auto shrink-0 pt-3">
+                    <ButtonLink
+                      href="/contact?intent=project"
+                      icon={MessageCircle}
+                      showArrow
+                      className="w-full justify-center sm:w-auto"
+                    >
+                      {isCustom ? "Hai să discutăm" : "Discută proiectul"}
+                    </ButtonLink>
                   </div>
                 </div>
               </article>
+              </RevealItem>
             );
           })}
         </SnapCarousel>

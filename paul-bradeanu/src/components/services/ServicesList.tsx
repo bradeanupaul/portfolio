@@ -20,6 +20,7 @@ import { RevealItem } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ServiceTitleHand } from "@/components/services/ServiceTitleHand";
 import { SnapCarousel } from "@/components/ui/SnapCarousel";
+import { cn } from "@/lib/utils";
 
 const iconMap: Record<string, LucideIcon> = {
   palette: Palette,
@@ -43,51 +44,46 @@ export function ServicesList() {
       slideClassName="max-lg:w-[min(calc(100vw-2.5rem),400px)] lg:w-full lg:shrink lg:snap-none"
     >
       {services.map((service, index) => {
-        const textOnRight = index % 2 === 1;
-        const gradient = textOnRight
-          ? "linear-gradient(270deg, #000 0%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0.55) 58%, rgba(0,0,0,0.08) 80%)"
-          : "linear-gradient(90deg, #000 0%, rgba(0,0,0,0.94) 36%, rgba(0,0,0,0.55) 58%, rgba(0,0,0,0.08) 80%)";
-        const mobileGradient =
-          "linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.55) 38%, rgba(0,0,0,0.92) 68%, #000 100%)";
+        const artOnRight = index % 2 === 0;
 
         return (
+          <RevealItem key={service.id} variant="scaleIn" className="h-full">
           <article
-            key={service.id}
             id={service.id}
-            className="group relative min-h-[520px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-[var(--bg-ink)] md:min-h-[500px] md:rounded-[28px] lg:min-h-[480px]"
+            className="group relative h-full min-h-[480px] scroll-mt-24 overflow-hidden rounded-[22px] border border-white/12 bg-black md:min-h-[460px] md:rounded-[28px] lg:min-h-[420px]"
           >
-            <div className="pointer-events-none absolute inset-0">
+            {/* Art zone — full panel + soft mask into text */}
+            <div
+              className={cn(
+                "pointer-events-none absolute inset-y-0 w-[min(100%,48%)] max-lg:inset-x-0 max-lg:bottom-auto max-lg:h-[46%] max-lg:w-full",
+                artOnRight ? "right-0" : "left-0",
+                "max-lg:[mask-image:linear-gradient(180deg,#000_0%,#000_55%,transparent_100%)] max-lg:[-webkit-mask-image:linear-gradient(180deg,#000_0%,#000_55%,transparent_100%)]",
+                artOnRight
+                  ? "lg:[mask-image:linear-gradient(90deg,transparent_0%,#000_22%,#000_100%)] lg:[-webkit-mask-image:linear-gradient(90deg,transparent_0%,#000_22%,#000_100%)]"
+                  : "lg:[mask-image:linear-gradient(270deg,transparent_0%,#000_22%,#000_100%)] lg:[-webkit-mask-image:linear-gradient(270deg,transparent_0%,#000_22%,#000_100%)]",
+              )}
+            >
               <Image
                 src={service.image}
                 alt=""
                 fill
-                className={`object-cover transition duration-700 group-hover:scale-[1.02] ${
-                  textOnRight
-                    ? "object-[30%_30%] lg:object-left"
-                    : "object-[70%_30%] lg:object-right"
-                }`}
-                sizes="(max-width: 1024px) 92vw, 55vw"
+                className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
+                sizes="(max-width: 1024px) 92vw, 48vw"
                 unoptimized
               />
             </div>
-            <div
-              className="absolute inset-0 lg:hidden"
-              style={{ background: mobileGradient }}
-              aria-hidden
-            />
-            <div
-              className="absolute inset-0 hidden lg:block"
-              style={{ background: gradient }}
-              aria-hidden
-            />
 
             <div
-              className={`relative z-10 flex h-full min-h-[520px] flex-col justify-end p-5 sm:p-6 md:min-h-[500px] md:p-8 lg:min-h-[480px] lg:justify-center ${
-                textOnRight ? "lg:ml-auto lg:items-end lg:text-right" : "lg:mr-auto"
-              } lg:w-[min(100%,48%)]`}
+              className={cn(
+                "relative z-10 flex h-full min-h-[480px] flex-col justify-end p-5 sm:p-6 md:min-h-[460px] md:p-8 lg:min-h-[420px] lg:w-[min(100%,52%)] lg:justify-center",
+                artOnRight ? "lg:mr-auto" : "lg:ml-auto lg:items-end",
+              )}
             >
               <span
-                className="mb-3 font-semibold text-[11px] tracking-[0.18em]"
+                className={cn(
+                  "mb-3 font-semibold text-[11px] tracking-[0.18em]",
+                  !artOnRight && "lg:text-right",
+                )}
                 style={{ color: service.accent }}
               >
                 {String(index + 1).padStart(2, "0")}
@@ -96,28 +92,34 @@ export function ServicesList() {
               <RevealItem
                 as="h2"
                 delay={0.06}
-                className="text-xl font-semibold tracking-tight text-white md:text-2xl lg:text-[1.75rem]"
+                className={cn(
+                  "w-full text-xl font-semibold tracking-tight text-white md:text-2xl lg:text-[1.75rem]",
+                  !artOnRight && "lg:flex lg:justify-end",
+                )}
               >
                 <ServiceTitleHand
                   before={service.titleBefore}
                   handWord={service.handWord}
                   delay={100}
+                  align={artOnRight ? "start" : "end"}
                 />
               </RevealItem>
               <RevealItem
                 as="p"
                 delay={0.12}
-                className={`mt-2 text-sm text-white/75 md:mt-3 md:text-base ${
-                  textOnRight ? "lg:ml-auto" : ""
-                } max-w-xl`}
+                className={cn(
+                  "mt-2 max-w-xl text-sm text-white/75 md:mt-3 md:text-base",
+                  !artOnRight && "lg:ml-auto lg:text-right",
+                )}
               >
                 {service.summary}
               </RevealItem>
 
               <ul
-                className={`mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 ${
-                  textOnRight ? "lg:[&>li]:flex-row-reverse lg:[&>li]:text-right" : ""
-                }`}
+                className={cn(
+                  "mt-5 grid w-full gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4",
+                  !artOnRight && "lg:[&>li]:flex-row-reverse lg:[&>li]:text-right",
+                )}
               >
                 {service.deliverables.slice(0, 4).map((item, i) => {
                   const Icon = iconMap[item.icon] ?? Sparkles;
@@ -148,9 +150,10 @@ export function ServicesList() {
 
               <RevealItem
                 delay={0.42}
-                className={`mt-5 pt-1 sm:mt-6 sm:flex ${
-                  textOnRight ? "sm:justify-end" : ""
-                }`}
+                className={cn(
+                  "mt-5 pt-1 sm:mt-6 sm:flex",
+                  !artOnRight && "sm:justify-end",
+                )}
               >
                 <ButtonLink
                   href="/contact?intent=project"
@@ -163,6 +166,7 @@ export function ServicesList() {
               </RevealItem>
             </div>
           </article>
+          </RevealItem>
         );
       })}
     </SnapCarousel>

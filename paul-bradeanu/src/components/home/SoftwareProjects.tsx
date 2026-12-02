@@ -37,7 +37,7 @@ export function SoftwareProjects() {
         <SectionHeading
           eyebrow="Software"
           title="Proiecte de inginerie"
-          description="Platforme cu backend, AI și logică de business, distincte de site-urile demo vizuale."
+          description="Platforme cu backend, AI și logică de business, separate de site-urile demo."
         />
 
         <SnapCarousel
@@ -50,17 +50,19 @@ export function SoftwareProjects() {
             const image =
               project.id === "invoice-extractor"
                 ? "/images/software/invoice-soft-v5.jpg"
-                : "/images/software/finance-soft-v5.jpg";
+                : "/images/software/finance-soft-v6.jpg";
             const features = featureSets[project.id] ?? [];
             const textOnRight = index % 2 === 1;
             const gradient = textOnRight
-              ? "linear-gradient(270deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.9) 42%, rgba(0,0,0,0) 72%)"
-              : "linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.9) 42%, rgba(0,0,0,0) 72%)";
+              ? "linear-gradient(270deg, rgba(7,14,24,0.96) 0%, rgba(7,14,24,0.9) 40%, rgba(7,14,24,0.35) 68%, transparent 88%)"
+              : "linear-gradient(90deg, rgba(7,14,24,0.96) 0%, rgba(7,14,24,0.9) 40%, rgba(7,14,24,0.35) 68%, transparent 88%)";
 
             return (
-              <article
+              <Reveal
                 key={project.id}
-                className="group relative min-h-[440px] overflow-hidden rounded-[22px] border border-white/15 md:min-h-[420px] md:rounded-[28px]"
+                as="article"
+                variant="scaleIn"
+                className="group relative min-h-[440px] overflow-hidden rounded-[22px] border border-white/15 bg-[#070e18] md:min-h-[420px] md:rounded-[28px]"
               >
                 <Image
                   src={image}
@@ -76,7 +78,7 @@ export function SoftwareProjects() {
                   className="absolute inset-0 lg:hidden"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.9) 48%, rgba(0,0,0,0.92) 100%)",
+                      "linear-gradient(180deg, rgba(7,14,24,0.35) 0%, rgba(7,14,24,0.82) 48%, rgba(7,14,24,0.96) 100%)",
                   }}
                   aria-hidden
                 />
@@ -147,7 +149,7 @@ export function SoftwareProjects() {
                     </Stagger>
                   </RevealItem>
                 </Stagger>
-              </article>
+              </Reveal>
             );
           })}
         </SnapCarousel>

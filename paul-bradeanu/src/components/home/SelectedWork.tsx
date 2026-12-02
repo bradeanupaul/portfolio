@@ -236,8 +236,8 @@ export function SelectedWork() {
       <div className="container-shell relative max-md:overflow-x-clip md:overflow-visible">
         <SectionHeading
           eyebrow="Proiecte selectate"
-          title="Cinci experiențe web construite integral"
-          description="Branduri demonstrative, cu preview-uri din site-urile locale reale. Nu reprezintă comenzi de client."
+          title="Cinci site-uri construite cap-coadă"
+          description="Branduri demonstrative, cu preview din site-urile reale. Nu sunt comenzi de client."
         />
 
         <div className="mt-6 space-y-12 md:mt-14 md:space-y-40">

@@ -25,7 +25,7 @@ export default function ProjectsPage() {
               delay={0.08}
               className="mt-1.5 max-w-none text-balance text-[clamp(1.65rem,3.5vw+0.5rem,2.85rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[var(--ink-on-dark)] md:mt-2.5 md:max-w-[16ch] xl:text-[clamp(2rem,3vw,3.1rem)]"
             >
-              Cinci experiențe web, gândite ca produse reale.
+              Cinci site-uri construite ca produse complete.
             </RevealItem>
           </div>
           <RevealItem
@@ -34,7 +34,7 @@ export default function ProjectsPage() {
             className="max-w-md text-[14px] text-[var(--muted-on-dark)] md:text-base lg:justify-self-end"
           >
             <BoldKeywords
-              text="Branduri fictive folosite ca teren de antrenament pentru design, fluxuri și detalii de produs. Pentru recrutare, poți sări direct la experiență."
+              text="Branduri fictive, folosite ca să arăt designul, fluxurile și detaliile de produs. Pentru recrutare, poți sări direct la experiență."
               keywords={[
                 "Branduri",
                 "design",

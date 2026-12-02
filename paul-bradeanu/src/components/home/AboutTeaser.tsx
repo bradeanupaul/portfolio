@@ -16,7 +16,7 @@ const aboutKeywords = [
   "obiective",
   "interfață",
   "cod tipizat",
-  "fluxuri",
+  "livrare",
 ];
 
 const focusAreas = [
@@ -36,7 +36,7 @@ const focusAreas = [
     icon: Sparkles,
     title: "Integrări AI pe fluxuri concrete",
     subtitle:
-      "Modele LLM, procesare documente și automatizări doar unde reduc muncă reală.",
+      "LLM-uri, procesare de documente și automatizări doar unde reduc muncă reală.",
   },
 ] as const;
 
@@ -51,7 +51,7 @@ export function AboutTeaser() {
         <div className="lg:grid lg:grid-cols-[minmax(260px,34%)_1fr] lg:items-start lg:gap-14">
           <div className="flex items-start gap-3.5 sm:gap-5 lg:contents">
             <Reveal
-              variant="fade"
+              variant="scaleIn"
               className="relative w-[132px] shrink-0 sm:w-[168px] lg:mx-0 lg:w-auto"
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--line-on-light)] sm:rounded-2xl lg:rounded-[18px]">
@@ -91,7 +91,7 @@ export function AboutTeaser() {
                 <BoldKeywords
                   tone="light"
                   keywords={aboutKeywords}
-                  text="Full stack developer cu focus pe frontend. Lucrez pe aplicații web moderne în React, Next.js și TypeScript."
+                  text="Full stack developer cu focus pe frontend. Lucrez în React, Next.js și TypeScript."
                 />
               </RevealItem>
             </Stagger>
@@ -118,7 +118,7 @@ export function AboutTeaser() {
               <BoldKeywords
                 tone="light"
                 keywords={aboutKeywords}
-                text="Full stack developer cu focus pe frontend. Lucrez pe aplicații web moderne în React, Next.js și TypeScript, cu backend și integrări AI acolo unde aduc valoare reală."
+                text="Full stack developer cu focus pe frontend. Lucrez în React, Next.js și TypeScript, cu backend și integrări AI acolo unde scurtează o operațiune."
               />
             </RevealItem>
 
@@ -129,7 +129,7 @@ export function AboutTeaser() {
               <BoldKeywords
                 tone="light"
                 keywords={aboutKeywords}
-                text="Îmi place să țin produsul clar de la prima versiune: obiective limpede, interfață curată, cod tipizat și livrare pe care o poți menține. Nu construiesc demonstrații goale. Construiesc fluxuri care se pot folosi."
+                text="De la prima versiune: obiective clare, interfață curată, cod tipizat și o livrare pe care o poți menține."
               />
             </RevealItem>
 
@@ -140,7 +140,7 @@ export function AboutTeaser() {
               <BoldKeywords
                 tone="light"
                 keywords={aboutKeywords}
-                text="Backend și integrări AI acolo unde aduc valoare reală."
+                text="Backend și integrări AI acolo unde scurtează o operațiune."
               />
             </RevealItem>
 

@@ -124,18 +124,6 @@ export function HeroArt() {
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         />
 
-        {/* Soft light shard */}
-        <motion.div
-          className="absolute right-0 top-[44%] h-[2px] w-[50%] origin-right rounded-full"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent, rgba(126,200,255,0.35), rgba(37,140,255,0.12), transparent)",
-            boxShadow: "0 0 28px rgba(37,140,255,0.2)",
-          }}
-          initial={reduceMotion ? false : { scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 1.4, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        />
       </motion.div>
     </div>
   );

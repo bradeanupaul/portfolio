@@ -5,11 +5,11 @@ export const services = [
     handWord: "premium",
     titleAfter: "",
     summary:
-      "Prezențe digitale clare, memorabile și rapide, construite în jurul brandului și al conversiei reale.",
+      "Site-uri clare și rapide, aliniate cu brandul și cu acțiunea dorită: contact, programare sau vânzare.",
     deliverables: [
       {
         title: "Direcție vizuală",
-        subtitle: "Tipografie atentă și un limbaj coerent pe tot site-ul.",
+        subtitle: "Tipografie și un stil vizual coerent pe tot site-ul.",
         icon: "palette",
       },
       {
@@ -28,7 +28,7 @@ export const services = [
         icon: "search",
       },
     ],
-    image: "/images/services/presentation-soft-v5.jpg",
+    image: "/images/services/presentation-page-v14.jpg",
     accent: "#258cff",
   },
   {
@@ -37,7 +37,7 @@ export const services = [
     handWord: "personalizate",
     titleAfter: "",
     summary:
-      "Produse cu fluxuri complexe: autentificare, date, roluri și interfețe care țin pasul cu logica de business.",
+      "Produse cu autentificare, date, roluri și interfețe aliniate cu logica de business.",
     deliverables: [
       {
         title: "Arhitectură frontend",
@@ -56,11 +56,11 @@ export const services = [
       },
       {
         title: "Integrări externe",
-        subtitle: "Servicii terțe conectate fără fricțiune.",
+        subtitle: "Servicii terțe conectate prin API.",
         icon: "boxes",
       },
     ],
-    image: "/images/services/platforms-soft-v5.jpg",
+    image: "/images/services/platforms-page-v14.jpg",
     accent: "#55b6ff",
   },
   {
@@ -69,7 +69,7 @@ export const services = [
     handWord: "e-commerce",
     titleAfter: "",
     summary:
-      "Catalog, produs, cos, wishlist și checkout gândite ca sistem, nu ca pagini izolate.",
+      "Catalog, produs, coș, wishlist și checkout legate între ele, cu aceeași stare.",
     deliverables: [
       {
         title: "Catalog și filtrare",
@@ -83,7 +83,7 @@ export const services = [
       },
       {
         title: "Checkout",
-        subtitle: "Flux demonstrativ sau integrat, fără surprize.",
+        subtitle: "Flux demonstrativ sau integrat, cu pași clari.",
         icon: "bag",
       },
       {
@@ -92,7 +92,7 @@ export const services = [
         icon: "sparkles",
       },
     ],
-    image: "/images/services/ecommerce-soft-v5.jpg",
+    image: "/images/services/ecommerce-page-v14.jpg",
     accent: "#3ea0ff",
   },
   {
@@ -101,7 +101,7 @@ export const services = [
     handWord: "interactive",
     titleAfter: "",
     summary:
-      "Interfețe cu prezență vizuală, fără a sacrifica claritatea, performanța sau accesibilitatea.",
+      "Interfețe cu animație controlată, fără să scadă claritatea, performanța sau accesibilitatea.",
     deliverables: [
       {
         title: "Sistem de componente",
@@ -114,8 +114,8 @@ export const services = [
         icon: "sparkles",
       },
       {
-        title: "Art direction mobil",
-        subtitle: "Responsive gândit ca experiență, nu ca reducere.",
+        title: "Versiune mobilă",
+        subtitle: "Layout pe mobil gândit de la început, nu doar micșorat.",
         icon: "palette",
       },
       {
@@ -124,7 +124,7 @@ export const services = [
         icon: "shield",
       },
     ],
-    image: "/images/services/motion-soft-v5.jpg",
+    image: "/images/services/motion-page-v14.jpg",
     accent: "#7eb8ff",
   },
   {
@@ -133,7 +133,7 @@ export const services = [
     handWord: "automatizare",
     titleAfter: "",
     summary:
-      "Conectez interfața cu backend-uri, LLM-uri și fluxuri de procesare acolo unde aduc valoare reală.",
+      "Conectez interfața la backend, LLM-uri și procesare acolo unde scurtează o operațiune.",
     deliverables: [
       {
         title: "API-uri clare",
@@ -152,11 +152,11 @@ export const services = [
       },
       {
         title: "Automatizări practice",
-        subtitle: "Exporturi, rapoarte și fluxuri care economisesc timp.",
+        subtitle: "Exporturi, rapoarte și automatizări care reduc munca manuală.",
         icon: "boxes",
       },
     ],
-    image: "/images/services/integrations-soft-v5.jpg",
+    image: "/images/services/integrations-page-v14.jpg",
     accent: "#258cff",
   },
   {
@@ -165,7 +165,7 @@ export const services = [
     handWord: "mentenanță",
     titleAfter: "",
     summary:
-      "Audituri oneste, îmbunătățiri de performanță și mentenanță pentru produse care trebuie să rămână stabile.",
+      "Audituri concrete, îmbunătățiri de performanță și mentenanță pentru produse care trebuie să rămână stabile.",
     deliverables: [
       {
         title: "Audit tehnic",
@@ -188,7 +188,7 @@ export const services = [
         icon: "layout",
       },
     ],
-    image: "/images/services/optimization-soft-v5.jpg",
+    image: "/images/services/optimization-page-v14.jpg",
     accent: "#55b6ff",
   },
 ] as const;
@@ -198,24 +198,28 @@ export const serviceWorkflow = [
     step: "01",
     title: "Discovery",
     text: "Înțelegem obiectivul, audiența, constrângerile și ce trebuie să fie gata în prima versiune.",
-    image: "/images/process/discovery-soft-v5.jpg",
+    image: "/images/process/discovery-soft-v8.jpg",
+    imageClass: "object-[center_64%] scale-[1.16] -translate-y-[6%]",
   },
   {
     step: "02",
     title: "Scope",
-    text: "Definim rutele, fluxurile și livrabilele. Separăm esențialul de nice-to-have.",
-    image: "/images/process/design-soft-v5.jpg",
+    text: "Definim rutele, fluxurile și livrabilele. Separăm ce e necesar acum de ce poate aștepta.",
+    image: "/images/process/design-soft-v8.jpg",
+    imageClass: "object-[center_62%] scale-[1.16] -translate-y-[5%]",
   },
   {
     step: "03",
     title: "Design & implementare",
     text: "Construim interfața și logica împreună, cu feedback scurt și iterații vizibile.",
-    image: "/images/process/engineering-soft-v5.jpg",
+    image: "/images/process/engineering-soft-v8.jpg",
+    imageClass: "object-[center_60%] scale-[1.14] -translate-y-[3%]",
   },
   {
     step: "04",
     title: "QA & lansare",
     text: "Verificăm responsive, formulare, accesibilitate și pregătim deploy-ul.",
-    image: "/images/process/qa-soft-v5.jpg",
+    image: "/images/process/qa-soft-v8.jpg",
+    imageClass: "object-[center_46%] scale-[1.12] translate-y-[4%]",
   },
 ] as const;

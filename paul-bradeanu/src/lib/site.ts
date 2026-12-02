@@ -13,7 +13,7 @@ export const siteConfig = {
   domain: "paulbradeanu.com",
   locale: "ro_RO",
   description:
-    "Paul Brădeanu dezvoltă aplicații web moderne, interfețe interactive și soluții software complete, de la experiența vizuală până la backend și integrări AI.",
+    "Paul Brădeanu dezvoltă aplicații web în React și Next.js, cu backend și integrări AI.",
   get url() {
     return (
       process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||

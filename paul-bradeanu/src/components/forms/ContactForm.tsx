@@ -299,14 +299,22 @@ export function ContactForm() {
                 icon={Building2}
                 error={"company" in errors ? errors.company?.message : undefined}
               >
-                <input className={fieldClass} {...register("company")} />
+                <input
+                  className={fieldClass}
+                  placeholder="Numele companiei"
+                  {...register("company")}
+                />
               </FieldShell>
               <FieldShell
                 label="Rol / oportunitate"
                 icon={BriefcaseBusiness}
                 error={"role" in errors ? errors.role?.message : undefined}
               >
-                <input className={fieldClass} {...register("role")} />
+                <input
+                  className={fieldClass}
+                  placeholder="ex. Frontend Developer"
+                  {...register("role")}
+                />
               </FieldShell>
             </div>
             <FieldShell
@@ -317,6 +325,7 @@ export function ContactForm() {
             >
               <textarea
                 className={cn(fieldClass, "min-h-[88px] resize-y !py-2.5")}
+                placeholder="Descrie pe scurt oportunitatea"
                 {...register("message")}
               />
             </FieldShell>
@@ -325,7 +334,11 @@ export function ContactForm() {
               icon={Link2}
               error={"link" in errors ? errors.link?.message : undefined}
             >
-              <input className={fieldClass} {...register("link")} />
+              <input
+                className={fieldClass}
+                placeholder="https://…"
+                {...register("link")}
+              />
             </FieldShell>
           </>
         )}

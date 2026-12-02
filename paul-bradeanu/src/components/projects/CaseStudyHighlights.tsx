@@ -31,14 +31,14 @@ export function CaseStudyHighlights({
         delay={0.08}
         className="mt-3 max-w-2xl text-[clamp(1.85rem,3.4vw,2.85rem)] font-semibold tracking-tight text-[var(--ink-on-dark)]"
       >
-        Ce contează cu adevărat în {shortName}
+        Secțiunile principale din {shortName}
       </RevealItem>
       <RevealItem
         as="p"
         delay={0.14}
         className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--muted-on-dark)] md:text-base"
       >
-        Fluxurile centrale, capturate din navigarea reală. Screenshot pe o
+        Părțile centrale ale produsului, din navigarea reală. Screenshot pe o
         parte, explicație pe cealaltă.
       </RevealItem>
 
@@ -50,7 +50,7 @@ export function CaseStudyHighlights({
           return (
             <div
               key={`${slug}-${item.title}`}
-              className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 xl:gap-16"
+              className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14 xl:gap-16"
             >
               <RevealItem
                 delay={0.04}
@@ -65,12 +65,12 @@ export function CaseStudyHighlights({
                   }}
                   aria-hidden
                 />
-                <div className="relative aspect-[16/10] min-h-[240px] overflow-hidden rounded-[16px] border border-white/15 bg-black sm:min-h-[280px] lg:min-h-[340px]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-white/15 bg-black">
                   <Image
                     src={item.image}
                     alt={item.imageAlt}
                     fill
-                    className="object-contain object-center p-1 sm:p-1.5"
+                    className="object-cover object-top"
                     sizes="(max-width: 1024px) 100vw, 56vw"
                     unoptimized
                   />

@@ -4,6 +4,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") || "";
 const isStatic = process.env.STATIC_EXPORT === "1";
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion", "motion"],
   },
