@@ -86,10 +86,10 @@ export default function AboutPage() {
           id="profile"
           className="scroll-mt-24 lg:grid lg:grid-cols-[220px_1fr] lg:items-stretch lg:gap-10"
         >
-          <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-start sm:gap-5 sm:text-left lg:contents">
+          <div className="flex items-start gap-3.5 text-left sm:gap-5 lg:contents">
             <Reveal
               variant="scaleIn"
-              className="relative mx-auto w-[148px] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:mx-0 sm:w-[148px] lg:mx-0 lg:h-auto lg:min-h-0 lg:w-full lg:max-w-none lg:self-stretch lg:rounded-2xl"
+              className="relative w-[112px] shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:w-[148px] lg:mx-0 lg:h-auto lg:min-h-0 lg:w-full lg:max-w-none lg:self-stretch lg:rounded-2xl"
             >
               <div className="relative aspect-[4/5] w-full lg:absolute lg:inset-0 lg:aspect-auto">
                 <Image
@@ -98,13 +98,13 @@ export default function AboutPage() {
                   fill
                   priority
                   className="object-cover object-[50%_18%]"
-                  sizes="(max-width: 1024px) 148px, 220px"
+                  sizes="(max-width: 640px) 112px, (max-width: 1024px) 148px, 220px"
                 />
               </div>
             </Reveal>
 
             <Stagger
-              className="min-w-0 w-full flex-1 lg:hidden"
+              className="min-w-0 flex-1 lg:hidden"
               stagger={0.05}
               wrap={false}
             >

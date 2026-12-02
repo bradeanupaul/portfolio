@@ -49,25 +49,25 @@ export function AboutTeaser() {
       />
       <div className="container-shell relative">
         <div className="lg:grid lg:grid-cols-[minmax(260px,34%)_1fr] lg:items-start lg:gap-14">
-          <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-start sm:gap-5 sm:text-left lg:contents">
+          <div className="flex items-start gap-3.5 sm:gap-5 lg:contents">
             <Reveal
               variant="scaleIn"
-              className="relative mx-auto w-[148px] shrink-0 sm:mx-0 sm:w-[148px] sm:max-w-none lg:mx-0 lg:w-auto lg:max-w-none"
+              className="relative w-[112px] shrink-0 sm:w-[148px] lg:mx-0 lg:w-auto"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--line-on-light)] sm:rounded-2xl lg:rounded-[18px]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--line-on-light)] lg:rounded-[18px]">
                 <Image
                   src="/images/paul/portrait.jpg"
                   alt="Portret Paul Brădeanu"
                   fill
                   className="object-cover object-[50%_18%]"
-                  sizes="(max-width: 640px) 200px, (max-width: 1024px) 148px, 34vw"
+                  sizes="(max-width: 640px) 112px, (max-width: 1024px) 148px, 34vw"
                   priority
                 />
               </div>
             </Reveal>
 
             <Stagger
-              className="flex min-w-0 w-full flex-1 flex-col justify-center lg:hidden"
+              className="flex min-w-0 flex-1 flex-col justify-center text-left lg:hidden"
               stagger={0.06}
               wrap={false}
             >
