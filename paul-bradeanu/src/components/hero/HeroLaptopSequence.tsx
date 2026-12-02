@@ -190,18 +190,36 @@ export function HeroLaptopSequence({
     return () => cancelAnimationFrame(rafRef.current);
   }, [drawFrame, phase, ready, reduceMotion]);
 
-  // Lock scroll during intro
+  // Block scroll during intro without toggling overflow (overflow:hidden hides the
+  // scrollbar and shifts the whole page sideways — felt like the screen "jumping").
   useEffect(() => {
     if (reduceMotion || phase !== "intro") return;
-    const html = document.documentElement;
-    const body = document.body;
-    const prevHtml = html.style.overflow;
-    const prevBody = body.style.overflow;
-    html.style.overflow = "hidden";
-    body.style.overflow = "hidden";
+
+    const block = (event: Event) => {
+      event.preventDefault();
+    };
+    const blockKey = (event: KeyboardEvent) => {
+      const keys = [
+        " ",
+        "ArrowUp",
+        "ArrowDown",
+        "PageUp",
+        "PageDown",
+        "Home",
+        "End",
+      ];
+      if (keys.includes(event.key)) event.preventDefault();
+    };
+
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" as ScrollBehavior : "auto" });
+    window.addEventListener("wheel", block, { passive: false });
+    window.addEventListener("touchmove", block, { passive: false });
+    window.addEventListener("keydown", blockKey, { passive: false });
+
     return () => {
-      html.style.overflow = prevHtml;
-      body.style.overflow = prevBody;
+      window.removeEventListener("wheel", block);
+      window.removeEventListener("touchmove", block);
+      window.removeEventListener("keydown", blockKey);
     };
   }, [phase, reduceMotion]);
 

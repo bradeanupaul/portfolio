@@ -86,6 +86,11 @@ html.lenis body {
   overflow: hidden;
 }
 
+html {
+  /* Keep layout width stable when scroll is blocked or scrollbar appears/disappears. */
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   min-height: 100%;
