@@ -84,10 +84,8 @@ export function SnapCarousel({
   const items = Children.toArray(children);
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [peekOn, setPeekOn] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia(PEEK_QUERY[dotsHideFrom]).matches;
-  });
+  // Always start false so SSR + first client paint match; media query runs in effect.
+  const [peekOn, setPeekOn] = useState(false);
   const labelId = useId();
   const trackInView = useInView(trackRef, {
     once: true,
@@ -142,6 +140,13 @@ export function SnapCarousel({
         best = index;
       }
     });
+
+    // At the end of the rail, force the last slide sharp even if focus bias
+    // still prefers the previous card.
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (maxScroll > 0 && track.scrollLeft >= maxScroll - 8) {
+      best = slides.length - 1;
+    }
 
     slides.forEach((slide, index) => {
       const isActive = index === best;
@@ -229,9 +234,9 @@ export function SnapCarousel({
           data-peek-on={peekOn ? "1" : "0"}
           className={cn(
             "mobile-snap-track flex gap-3 overflow-x-auto overscroll-x-contain pb-1 [-ms-overflow-style:none] [scrollbar-width:none] snap-x snap-mandatory [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:gap-4",
-            peekOn && "scroll-pl-0 pe-3",
             trackClassName,
           )}
+          style={peekOn ? ({ scrollPaddingInline: 0 } as CSSProperties) : undefined}
         >
           {items.map((child, index) => (
             <SnapSlideContext.Provider
@@ -255,6 +260,18 @@ export function SnapCarousel({
               </div>
             </SnapSlideContext.Provider>
           ))}
+          {/* Spacer so the last 70% slide can scroll flush to the left. */}
+          {peekOn ? (
+            <div
+              aria-hidden
+              className="pointer-events-none shrink-0 snap-none"
+              style={{
+                flex: `0 0 ${100 - SLIDE_PCT}%`,
+                width: `${100 - SLIDE_PCT}%`,
+                minWidth: `${100 - SLIDE_PCT}%`,
+              }}
+            />
+          ) : null}
         </div>
 
         {items.length > 1 ? (
