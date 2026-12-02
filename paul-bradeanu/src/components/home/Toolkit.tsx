@@ -80,7 +80,6 @@ export function Toolkit() {
           <SnapCarousel
             ariaLabel="Toolkit"
             trackClassName="-mx-3 px-3 sm:-mx-4 sm:px-4"
-            slideClassName="w-[min(78vw,300px)]"
             dotsHideFrom="lg"
           >
             {skillGroups.map((group) => {

@@ -44,7 +44,7 @@ export function SoftwareProjects() {
           className="mt-8 md:mt-12"
           ariaLabel="Proiecte software"
           trackClassName="max-lg:-mx-3 max-lg:px-3 lg:flex-col lg:gap-7 lg:overflow-visible lg:snap-none lg:pb-0"
-          slideClassName="max-lg:w-[min(78vw,320px)] lg:w-full lg:shrink lg:snap-none"
+          slideClassName="lg:w-full lg:shrink lg:snap-none"
         >
           {softwareProjects.map((project, index) => {
             const image =

@@ -203,7 +203,7 @@ export default function AboutPage() {
           <SnapCarousel
             ariaLabel="Focus profesional"
             trackClassName="max-md:-mx-3 max-md:px-3 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:snap-none md:pb-0"
-            slideClassName="h-full max-md:w-[min(78vw,280px)] md:w-auto md:min-w-0 md:shrink md:snap-none"
+            slideClassName="h-full md:w-auto md:min-w-0 md:shrink md:snap-none"
             dotsHideFrom="md"
           >
             {focusAreas.map((item) => (

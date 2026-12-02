@@ -41,7 +41,7 @@ export function ServicesList() {
     <SnapCarousel
       ariaLabel="Lista de servicii"
       trackClassName="max-lg:-mx-3 max-lg:px-3 lg:flex-col lg:gap-7 lg:overflow-visible lg:snap-none lg:pb-0"
-      slideClassName="max-lg:w-[min(78vw,340px)] lg:w-full lg:shrink lg:snap-none"
+      slideClassName="lg:w-full lg:shrink lg:snap-none"
     >
       {services.map((service, index) => {
         const artOnRight = index % 2 === 0;

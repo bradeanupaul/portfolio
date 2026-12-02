@@ -20,12 +20,30 @@ type SnapCarouselProps = {
   ariaLabel?: string;
 };
 
-const peekInactive: Record<NonNullable<SnapCarouselProps["dotsHideFrom"]>, string> =
-  {
-    md: "max-md:opacity-40 max-md:blur-[1.5px] max-md:saturate-50 max-md:scale-[0.985]",
-    lg: "max-lg:opacity-40 max-lg:blur-[1.5px] max-lg:saturate-50 max-lg:scale-[0.985]",
-    xl: "max-xl:opacity-40 max-xl:blur-[1.5px] max-xl:saturate-50 max-xl:scale-[0.985]",
-  };
+const peekInactive: Record<
+  NonNullable<SnapCarouselProps["dotsHideFrom"]>,
+  string
+> = {
+  md: "max-md:opacity-45 max-md:blur-[1.5px] max-md:saturate-50",
+  lg: "max-lg:opacity-45 max-lg:blur-[1.5px] max-lg:saturate-50",
+  xl: "max-xl:opacity-45 max-xl:blur-[1.5px] max-xl:saturate-50",
+};
+
+/** Leave ~2.75rem of the next card visible; disable once the layout becomes a grid. */
+const peekSlideWidth: Record<
+  NonNullable<SnapCarouselProps["dotsHideFrom"]>,
+  string
+> = {
+  md: "max-md:w-[calc(100%-2.75rem)] max-md:max-w-[calc(100%-2.75rem)] max-md:snap-start md:max-w-none md:snap-none",
+  lg: "max-lg:w-[calc(100%-2.75rem)] max-lg:max-w-[calc(100%-2.75rem)] max-lg:snap-start lg:max-w-none lg:snap-none",
+  xl: "max-xl:w-[calc(100%-2.75rem)] max-xl:max-w-[calc(100%-2.75rem)] max-xl:snap-start xl:max-w-none xl:snap-none",
+};
+
+const endPad: Record<NonNullable<SnapCarouselProps["dotsHideFrom"]>, string> = {
+  md: "max-md:pr-[2.75rem]",
+  lg: "max-lg:pr-[2.75rem]",
+  xl: "max-xl:pr-[2.75rem]",
+};
 
 export function SnapCarousel({
   children,
@@ -51,12 +69,11 @@ export function SnapCarousel({
     const slides = getSlides();
     if (!track || !slides.length) return;
 
-    const mid = track.scrollLeft + track.clientWidth / 2;
+    const left = track.scrollLeft + 4;
     let best = 0;
     let bestDist = Number.POSITIVE_INFINITY;
     slides.forEach((slide, index) => {
-      const center = slide.offsetLeft + slide.offsetWidth / 2;
-      const dist = Math.abs(center - mid);
+      const dist = Math.abs(slide.offsetLeft - left);
       if (dist < bestDist) {
         bestDist = dist;
         best = index;
@@ -68,6 +85,7 @@ export function SnapCarousel({
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
+    track.scrollLeft = 0;
     syncActive();
     track.addEventListener("scroll", syncActive, { passive: true });
     window.addEventListener("resize", syncActive);
@@ -83,7 +101,7 @@ export function SnapCarousel({
     const slide = slides[index];
     if (!track || !slide) return;
     track.scrollTo({
-      left: slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2,
+      left: slide.offsetLeft,
       behavior: "smooth",
     });
   };
@@ -107,7 +125,8 @@ export function SnapCarousel({
         aria-label={ariaLabel}
         tabIndex={0}
         className={cn(
-          "mobile-snap-track flex gap-3 overflow-x-auto overscroll-x-contain pb-1 [-ms-overflow-style:none] [scrollbar-width:none] snap-x snap-mandatory scroll-px-3 [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:gap-4 sm:scroll-px-4",
+          "mobile-snap-track flex gap-3 overflow-x-auto overscroll-x-contain pb-1 [-ms-overflow-style:none] [scrollbar-width:none] snap-x snap-mandatory [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden sm:gap-4",
+          endPad[dotsHideFrom],
           trackClassName,
         )}
       >
@@ -119,8 +138,8 @@ export function SnapCarousel({
             aria-roledescription="slide"
             aria-label={`${index + 1} din ${items.length}`}
             className={cn(
-              // Leave a peek of the next card so swipe is discoverable.
-              "mobile-snap-slide w-[min(78vw,300px)] shrink-0 snap-center transition-[opacity,filter,transform] duration-300 [&>*]:h-full",
+              "mobile-snap-slide shrink-0 transition-[opacity,filter] duration-300 [&>*]:h-full",
+              peekSlideWidth[dotsHideFrom],
               index === active
                 ? "opacity-100 blur-0 saturate-100"
                 : peekInactive[dotsHideFrom],
