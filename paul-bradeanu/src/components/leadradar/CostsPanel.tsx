@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
+import { DateField } from "@/components/leadradar/ui/DateField";
 import { Select } from "@/components/leadradar/ui/Select";
 import {
   AI_ACTION_HINTS,
@@ -17,9 +19,12 @@ type CostsPanelProps = {
   initialItems: AiUsageRow[];
 };
 
-function toDateInputValue(iso: string): string {
-  return iso.slice(0, 10);
-}
+const STAT_ART = {
+  calls: "/leadradar/lr-stat-calls.jpg",
+  input: "/leadradar/lr-stat-input.jpg",
+  output: "/leadradar/lr-stat-output.jpg",
+  cost: "/leadradar/lr-stat-cost.jpg",
+} as const;
 
 export function CostsPanel({ initialItems }: CostsPanelProps) {
   const [action, setAction] = useState<string>("all");
@@ -67,33 +72,14 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
 
   return (
     <div className="space-y-5">
-      <div className="lr-panel grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="space-y-1.5 text-sm">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]">
-            De la
-          </span>
-          <input
-            type="date"
-            className="lr-input"
-            value={from}
-            onChange={(e) => setFrom(e.target.value)}
-          />
-        </label>
-        <label className="space-y-1.5 text-sm">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]">
-            Până la
-          </span>
-          <input
-            type="date"
-            className="lr-input"
-            value={to}
-            onChange={(e) => setTo(e.target.value)}
-          />
-        </label>
+      <div className="lr-panel relative z-30 grid gap-3 overflow-visible p-4 sm:grid-cols-2 lg:grid-cols-4">
+        <DateField label="De la" value={from} onChange={setFrom} />
+        <DateField label="Până la" value={to} onChange={setTo} />
         <Select
           label="Acțiune"
           value={action}
           onChange={setAction}
+          className="relative z-[70]"
           options={[
             { value: "all", label: "Toate acțiunile" },
             ...AI_ACTIONS.map((a) => ({
@@ -106,23 +92,32 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
           label="Model"
           value={model}
           onChange={setModel}
+          className="relative z-[70]"
           options={modelOptions}
         />
       </div>
 
-      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Apeluri AI" value={String(totals.calls)} hint="În filtrul curent" />
-        <Stat
+      <section className="relative z-0 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <ArtStat
+          image={STAT_ART.calls}
+          label="Apeluri AI"
+          value={String(totals.calls)}
+          hint="În filtrul curent"
+        />
+        <ArtStat
+          image={STAT_ART.input}
           label="Tokeni input"
           value={totals.input.toLocaleString("ro-RO")}
           hint="Prompt + context"
         />
-        <Stat
+        <ArtStat
+          image={STAT_ART.output}
           label="Tokeni output"
           value={totals.output.toLocaleString("ro-RO")}
           hint="Răspuns generat"
         />
-        <Stat
+        <ArtStat
+          image={STAT_ART.cost}
           label="Cost total"
           value={formatUsd(totals.cost)}
           hint="USD, 8 zecimale"
@@ -139,11 +134,11 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
             Nicio cheltuială pe filtrul ăsta.
           </p>
         ) : (
-          <ul className="space-y-3">
+          <ul className="space-y-2.5">
             {totals.byAction.map((row) => (
               <li
                 key={row.key}
-                className="flex flex-col gap-1 rounded-2xl bg-[var(--lr-bg-soft)] px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between"
+                className="lr-soft-row flex flex-col gap-1 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
                   <p className="text-sm font-semibold">
@@ -200,7 +195,7 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
                     className="border-t border-[var(--lr-line-soft)]"
                   >
                     <td className="px-4 py-2.5 tabular-nums text-xs text-[var(--lr-muted)]">
-                      {toDateInputValue(row.createdAt)}
+                      {row.createdAt.slice(0, 10)}
                     </td>
                     <td className="px-4 py-2.5">
                       <p className="font-medium">
@@ -245,7 +240,7 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
           ))}
           <li>
             Formula:{" "}
-            <code className="rounded-full bg-[var(--lr-bg-soft)] px-2 py-0.5 text-xs">
+            <code className="rounded-full bg-[var(--lr-chip-bg)] px-2 py-0.5 text-xs">
               (in×preț_in + out×preț_out) / 1.000.000
             </code>
             , rotunjită la 8 zecimale USD.
@@ -256,24 +251,39 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
   );
 }
 
-function Stat({
+function ArtStat({
+  image,
   label,
   value,
   hint,
 }: {
+  image: string;
   label: string;
   value: string;
   hint: string;
 }) {
   return (
-    <div className="lr-stat p-4">
-      <p className="relative z-[1] text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]">
-        {label}
-      </p>
-      <p className="relative z-[1] mt-2 text-2xl font-bold tabular-nums tracking-tight">
-        {value}
-      </p>
-      <p className="relative z-[1] mt-1 text-xs text-[var(--lr-muted)]">{hint}</p>
+    <div className="lr-art-stat">
+      <div className="lr-art-stat-media">
+        <Image
+          src={image}
+          alt=""
+          fill
+          sizes="120px"
+          className="object-cover"
+          priority={false}
+        />
+        <span className="lr-art-stat-glow" aria-hidden />
+      </div>
+      <div className="lr-art-stat-body">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]">
+          {label}
+        </p>
+        <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tight">
+          {value}
+        </p>
+        <p className="mt-1 text-xs text-[var(--lr-muted)]">{hint}</p>
+      </div>
     </div>
   );
 }

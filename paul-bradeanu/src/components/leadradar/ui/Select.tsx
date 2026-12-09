@@ -51,9 +51,15 @@ export function Select<T extends string>({
   }, []);
 
   return (
-    <div ref={rootRef} className={cn("relative", className)}>
+    <div
+      ref={rootRef}
+      className={cn("relative", open && "z-[80]", className)}
+    >
       {label ? (
-        <label htmlFor={id} className="mb-1.5 block text-sm font-semibold">
+        <label
+          htmlFor={id}
+          className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]"
+        >
           {label}
         </label>
       ) : null}
@@ -86,7 +92,7 @@ export function Select<T extends string>({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute z-50 mt-2 max-h-64 w-full overflow-auto rounded-2xl border border-[var(--lr-line-soft)] bg-[var(--lr-bg-raised)] p-1.5 shadow-[var(--lr-shadow-lg)]"
+            className="absolute left-0 right-0 z-[90] mt-2 max-h-64 w-full overflow-auto rounded-2xl border border-[var(--lr-line-soft)] bg-[var(--lr-bg-raised)] p-1.5 shadow-[var(--lr-shadow-lg)]"
           >
             {options.map((opt) => {
               const active = opt.value === value;

@@ -14,7 +14,7 @@ export default async function LeadRadarPipelinePage() {
         <PageHeader
           kicker="Vânzări"
           title="Pipeline"
-          subtitle="Trage coloanele ca să le pui în ordinea ta. Deschide un prospect din card."
+          subtitle="Trage prospectele între coloane ca pe Trello. Poți reordona și coloanele."
         />
         <PipelineBoard businesses={businesses} />
       </div>
