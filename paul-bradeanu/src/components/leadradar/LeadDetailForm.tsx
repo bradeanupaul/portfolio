@@ -1,5 +1,6 @@
 "use client";
 
+import { MessageCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
@@ -7,6 +8,7 @@ import {
   CRM_STATUS_LABELS,
   type CrmStatus,
 } from "@/lib/leadradar/crm-status";
+import { whatsAppUrl } from "@/lib/leadradar/phone";
 import type { Business } from "@/lib/leadradar/types";
 import { Select } from "@/components/leadradar/ui/Select";
 
@@ -90,12 +92,26 @@ export function LeadDetailForm({ lead }: LeadDetailFormProps) {
           <label htmlFor="phone" className="text-sm font-semibold">
             Telefon
           </label>
-          <input
-            id="phone"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className="lr-input"
-          />
+          <div className="flex gap-2">
+            <input
+              id="phone"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="lr-input min-w-0 flex-1"
+            />
+            {whatsAppUrl(phone) ? (
+              <a
+                href={whatsAppUrl(phone)!}
+                target="_blank"
+                rel="noreferrer"
+                className="lr-btn lr-btn-ghost !px-3"
+                title="Deschide pe WhatsApp"
+                aria-label="Deschide pe WhatsApp"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
+            ) : null}
+          </div>
         </div>
         <div className="space-y-1.5">
           <label htmlFor="email" className="text-sm font-semibold">

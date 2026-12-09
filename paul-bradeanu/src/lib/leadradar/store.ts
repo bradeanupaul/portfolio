@@ -174,6 +174,10 @@ export async function updateBusiness(
       ...existing,
       ...patch,
       email: patch.email === "" ? null : (patch.email ?? existing.email),
+      metadata: {
+        ...(existing.metadata ?? {}),
+        ...(patch.metadata ?? {}),
+      },
       updatedAt: new Date().toISOString(),
     };
     demoStore.businesses[idx] = updated;
