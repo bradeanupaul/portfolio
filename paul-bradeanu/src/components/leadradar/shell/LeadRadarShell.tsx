@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { GlobalSearch } from "@/components/leadradar/GlobalSearch";
 import { WorkerStatus } from "@/components/leadradar/WorkerStatus";
+import { PageMotion } from "@/components/leadradar/ui/PageMotion";
 import { useLeadRadarTheme } from "@/components/leadradar/theme";
 
 const NAV = [
@@ -155,7 +156,7 @@ export function LeadRadarShell({
             }}
           >
             <GlobalSearch />
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -177,7 +178,7 @@ export function LeadRadarShell({
           </header>
 
           <main className="flex-1 overflow-x-clip px-3 py-5 sm:px-5 sm:py-7 md:px-6">
-            {children}
+            <PageMotion>{children}</PageMotion>
           </main>
         </div>
       </div>

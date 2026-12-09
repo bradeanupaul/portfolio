@@ -458,7 +458,8 @@
 
 [data-lr-root] .lr-art-stat {
   display: flex;
-  min-height: 7.5rem;
+  align-items: stretch;
+  min-height: 8.25rem;
   overflow: hidden;
   border-radius: 1.35rem;
   border: 1px solid var(--lr-line-soft);
@@ -472,42 +473,56 @@
 
 [data-lr-root] .lr-art-stat-media {
   position: relative;
-  width: 38%;
-  min-width: 5.5rem;
-  max-width: 7.25rem;
+  order: 2;
+  width: 42%;
+  min-width: 6rem;
+  max-width: 8rem;
+  align-self: stretch;
   flex-shrink: 0;
   overflow: hidden;
   background:
-    linear-gradient(160deg, rgba(62, 160, 255, 0.35), rgba(20, 118, 239, 0.15)),
-    #1476ef;
+    linear-gradient(160deg, rgba(62, 160, 255, 0.28), rgba(20, 118, 239, 0.12)),
+    #1a7cf0;
 }
 
 [data-lr-root] .lr-art-stat-media img {
   object-fit: cover;
+  object-position: center;
 }
 
+/* Fade image into white/card on the LEFT edge (text side) */
 [data-lr-root] .lr-art-stat-glow {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    transparent 40%,
-    color-mix(in srgb, var(--lr-bg-raised) 55%, transparent) 100%
+    var(--lr-bg-raised) 0%,
+    color-mix(in srgb, var(--lr-bg-raised) 82%, transparent) 28%,
+    color-mix(in srgb, var(--lr-bg-raised) 35%, transparent) 55%,
+    transparent 78%
   );
   pointer-events: none;
 }
 
 [data-lr-root][data-lr-theme="light"] .lr-art-stat-glow {
-  background: linear-gradient(90deg, transparent 35%, rgba(255, 255, 255, 0.55) 100%);
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.92) 26%,
+    rgba(255, 255, 255, 0.45) 52%,
+    rgba(255, 255, 255, 0.08) 72%,
+    transparent 88%
+  );
 }
 
 [data-lr-root] .lr-art-stat-body {
+  order: 1;
   display: flex;
   min-width: 0;
   flex: 1;
   flex-direction: column;
   justify-content: center;
-  padding: 0.95rem 1rem 0.95rem 0.85rem;
+  padding: 1rem 0.35rem 1rem 1.05rem;
 }
 
 @media (max-width: 639px) {

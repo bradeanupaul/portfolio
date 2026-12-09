@@ -73,7 +73,7 @@ export function GlobalSearch() {
   }
 
   return (
-    <div ref={rootRef} className="relative min-w-0 flex-1 max-w-xl">
+    <div ref={rootRef} className="relative min-w-0 flex-1 pr-2">
       <label htmlFor={id} className="sr-only">
         Caută prospecte
       </label>

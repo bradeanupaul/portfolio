@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, CircleDot, Globe2, Target, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/leadradar/PageHeader";
-import { PageMotion } from "@/components/leadradar/ui/PageMotion";
+import { ArtStatCard } from "@/components/leadradar/ui/ArtStatCard";
 import {
   CRM_STATUSES,
   CRM_STATUS_LABELS,
@@ -27,7 +27,6 @@ export default async function LeadRadarOverviewPage() {
   const maxStatus = Math.max(1, ...CRM_STATUSES.map((s) => byStatus[s]));
 
   return (
-    <PageMotion>
     <div className="mx-auto max-w-6xl space-y-8">
       <PageHeader
         kicker="Prezentare"
@@ -41,30 +40,30 @@ export default async function LeadRadarOverviewPage() {
         }
       />
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard
-          icon={Users}
+      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <ArtStatCard
+          image="/leadradar/lr-dash-prospects.jpg"
           label="Prospecte"
+          value={String(businesses.length)}
           hint="Total în CRM"
-          value={businesses.length}
         />
-        <StatCard
-          icon={Target}
+        <ArtStatCard
+          image="/leadradar/lr-dash-score.jpg"
           label="Scor ≥ 70"
+          value={String(highPriority)}
           hint="Prioritate înaltă"
-          value={highPriority}
         />
-        <StatCard
-          icon={Globe2}
+        <ArtStatCard
+          image="/leadradar/lr-dash-website.jpg"
           label="Fără website"
+          value={String(noWebsite)}
           hint="Oportunitate site"
-          value={noWebsite}
         />
-        <StatCard
-          icon={CircleDot}
+        <ArtStatCard
+          image="/leadradar/lr-dash-new.jpg"
           label="Status Nou"
+          value={String(byStatus.nou ?? 0)}
           hint="Necontactate"
-          value={byStatus.nou ?? 0}
         />
       </section>
 
@@ -135,40 +134,6 @@ export default async function LeadRadarOverviewPage() {
           </ul>
         </div>
       </section>
-    </div>
-    </PageMotion>
-  );
-}
-
-function StatCard({
-  label,
-  hint,
-  value,
-  icon: Icon,
-}: {
-  label: string;
-  hint: string;
-  value: number;
-  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-}) {
-  return (
-    <div className="lr-stat p-4">
-      <div className="relative z-[1] flex items-start justify-between gap-3">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]">
-            {label}
-          </p>
-          <p className="mt-2 text-3xl font-bold tabular-nums tracking-tight">
-            {value}
-          </p>
-          <p className="mt-1 text-xs text-[var(--lr-muted)]">{hint}</p>
-        </div>
-        <Icon
-          className="mt-0.5 h-5 w-5 text-[var(--lr-accent-hover)]"
-          aria-hidden
-          strokeWidth={2.15}
-        />
-      </div>
     </div>
   );
 }

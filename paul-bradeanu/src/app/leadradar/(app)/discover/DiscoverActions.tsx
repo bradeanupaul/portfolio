@@ -47,7 +47,7 @@ export function DiscoverActions() {
         ) : (
           <Play className="h-4 w-4" aria-hidden strokeWidth={2.2} />
         )}
-        Pune job discovery pe coadă
+        Pune job pe coadă
       </button>
       {error ? (
         <p className="text-sm text-[var(--lr-danger)]" role="alert">

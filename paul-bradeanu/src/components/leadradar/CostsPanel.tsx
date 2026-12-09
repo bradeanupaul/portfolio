@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useMemo, useState } from "react";
+import { ArtStatCard } from "@/components/leadradar/ui/ArtStatCard";
 import { DateField } from "@/components/leadradar/ui/DateField";
 import { Select } from "@/components/leadradar/ui/Select";
 import {
@@ -98,25 +98,25 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
       </div>
 
       <section className="relative z-0 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <ArtStat
+        <ArtStatCard
           image={STAT_ART.calls}
           label="Apeluri AI"
           value={String(totals.calls)}
           hint="În filtrul curent"
         />
-        <ArtStat
+        <ArtStatCard
           image={STAT_ART.input}
           label="Tokeni input"
           value={totals.input.toLocaleString("ro-RO")}
           hint="Prompt + context"
         />
-        <ArtStat
+        <ArtStatCard
           image={STAT_ART.output}
           label="Tokeni output"
           value={totals.output.toLocaleString("ro-RO")}
           hint="Răspuns generat"
         />
-        <ArtStat
+        <ArtStatCard
           image={STAT_ART.cost}
           label="Cost total"
           value={formatUsd(totals.cost)}
@@ -251,39 +251,3 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
   );
 }
 
-function ArtStat({
-  image,
-  label,
-  value,
-  hint,
-}: {
-  image: string;
-  label: string;
-  value: string;
-  hint: string;
-}) {
-  return (
-    <div className="lr-art-stat">
-      <div className="lr-art-stat-media">
-        <Image
-          src={image}
-          alt=""
-          fill
-          sizes="120px"
-          className="object-cover"
-          priority={false}
-        />
-        <span className="lr-art-stat-glow" aria-hidden />
-      </div>
-      <div className="lr-art-stat-body">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]">
-          {label}
-        </p>
-        <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tight">
-          {value}
-        </p>
-        <p className="mt-1 text-xs text-[var(--lr-muted)]">{hint}</p>
-      </div>
-    </div>
-  );
-}
