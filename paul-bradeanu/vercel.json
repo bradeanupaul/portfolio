@@ -1046,7 +1046,7 @@
   "crons": [
     {
       "path": "/api/leadradar/jobs/tick",
-      "schedule": "*/5 * * * *"
+      "schedule": "0 8 * * *"
     }
   ]
 }
