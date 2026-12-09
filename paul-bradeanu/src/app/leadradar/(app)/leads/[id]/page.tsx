@@ -4,20 +4,31 @@ import { ArrowLeft, ExternalLink, MessageCircle } from "lucide-react";
 import { LeadAiPanel } from "@/components/leadradar/LeadAiPanel";
 import { LeadDetailForm } from "@/components/leadradar/LeadDetailForm";
 import { LeadNotesPanel } from "@/components/leadradar/LeadNotesPanel";
+import { LeadPlacePhoto } from "@/components/leadradar/LeadPlacePhoto";
 import { LocalDateTime } from "@/components/leadradar/LocalDateTime";
-import { PageHeader } from "@/components/leadradar/PageHeader";
-import { CRM_STATUS_LABELS } from "@/lib/leadradar/crm-status";
+import {
+  CRM_STATUS_COLORS,
+  CRM_STATUS_LABELS,
+} from "@/lib/leadradar/crm-status";
 import { isGeminiConfigured } from "@/lib/leadradar/gemini";
 import { isPageSpeedConfigured } from "@/lib/leadradar/pagespeed";
+import { normalizeWebsiteUrl, whatsAppUrl } from "@/lib/leadradar/phone";
 import {
-  normalizeWebsiteUrl,
-  whatsAppUrl,
-} from "@/lib/leadradar/phone";
-import { getBusinessById, listActivities, listNotes } from "@/lib/leadradar/store";
+  getBusinessById,
+  listActivities,
+  listNotes,
+} from "@/lib/leadradar/store";
+import type { Business } from "@/lib/leadradar/types";
 
 type PageProps = { params: Promise<{ id: string }> };
 
 export const instant = false;
+
+const ACTIVITY_LABELS: Record<string, string> = {
+  pagespeed: "PageSpeed",
+  outreach_ai: "Outreach",
+  status_change: "Status",
+};
 
 export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
   const { id } = await params;
@@ -34,129 +45,141 @@ export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
     lead.phone,
     `Bună, vă contactez în legătură cu ${lead.name}.`,
   );
+  const photoUrl = safeHttpUrl(metaString(lead.metadata, "photoUrl"));
+  const photoName = metaString(lead.metadata, "photoName");
+  const address = metaString(lead.metadata, "address");
+  const mapsUrl = safeHttpUrl(metaString(lead.metadata, "mapsUrl"));
+  const rating = metaNumber(lead.metadata, "rating");
+  const reviewCount = metaNumber(lead.metadata, "userRatingCount");
+  const photoAlt =
+    photoName && !photoName.includes("/")
+      ? photoName
+      : `Fotografie ${lead.name}`;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="mx-auto flex max-w-5xl flex-col gap-5">
       <Link
         href="/leadradar/leads"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--lr-muted)] hover:text-[var(--lr-accent-hover)]"
+        className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-[var(--lr-muted)] hover:text-[var(--lr-accent-hover)]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden strokeWidth={2.1} />
         Înapoi la listă
       </Link>
 
-      <PageHeader
-        kicker={CRM_STATUS_LABELS[lead.crmStatus]}
-        title={lead.name}
-        subtitle={
-          [lead.city, lead.industry].filter(Boolean).join(" · ") ||
-          "Fără detalii locație"
-        }
-        action={
-          <div className="flex flex-wrap gap-2">
-            {siteUrl ? (
-              <a
-                href={siteUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="lr-btn lr-btn-primary"
-              >
-                <ExternalLink className="h-4 w-4" aria-hidden strokeWidth={2.2} />
-                Vezi site-ul
-              </a>
-            ) : null}
-            {waUrl ? (
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="lr-btn lr-btn-ghost"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden strokeWidth={2.2} />
-                WhatsApp
-              </a>
-            ) : null}
+      <header className="lr-panel lr-lead-hero">
+        {photoUrl ? <LeadPlacePhoto src={photoUrl} alt={photoAlt} /> : null}
+        <div className="lr-lead-hero-body">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className={`lr-status ${CRM_STATUS_COLORS[lead.crmStatus]}`}>
+              {CRM_STATUS_LABELS[lead.crmStatus]}
+            </span>
+            <span className="lr-score">
+              <strong>{lead.score}</strong>
+              scor
+            </span>
           </div>
-        }
-      />
-
-      <section className="grid gap-4 lg:grid-cols-2">
-        <div className="lr-panel p-5">
-          <h2 className="lr-section-title">Date firmă</h2>
-          <p className="lr-section-hint mb-4">Contact și metadate</p>
-          <dl className="space-y-3 text-sm">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
-              <dt className="w-24 shrink-0 text-[var(--lr-muted)]">Website</dt>
-              <dd className="min-w-0 flex-1 break-words font-semibold">
-                {siteUrl ? (
-                  <a
-                    href={siteUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[var(--lr-accent-hover)] hover:underline"
-                  >
-                    {lead.website}
-                  </a>
-                ) : (
-                  "—"
-                )}
-                {siteUrl ? (
-                  <a
-                    href={siteUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="lr-btn lr-btn-ghost mt-2 !h-9 !px-3 text-xs"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    Deschide site-ul
-                  </a>
-                ) : null}
-              </dd>
-            </div>
-
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
-              <dt className="w-24 shrink-0 text-[var(--lr-muted)]">Telefon</dt>
-              <dd className="min-w-0 flex-1 font-semibold">
-                {lead.phone ? (
-                  <a href={`tel:${lead.phone}`} className="hover:underline">
-                    {lead.phone}
-                  </a>
-                ) : (
-                  "—"
-                )}
-                {waUrl ? (
-                  <a
-                    href={waUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="lr-btn lr-btn-primary mt-2 !h-9 !px-3 text-xs"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    Deschide pe WhatsApp
-                  </a>
-                ) : null}
-              </dd>
-            </div>
-
-            <InfoRow label="Email" value={lead.email ?? "—"} />
-            <InfoRow label="Sursă" value={lead.source ?? "—"} />
-            <InfoRow label="Scor" value={String(lead.score)} />
-            <div className="flex gap-3 text-sm">
-              <dt className="w-24 shrink-0 text-[var(--lr-muted)]">Modificat</dt>
-              <dd className="min-w-0 font-semibold">
-                <LocalDateTime value={lead.updatedAt} />
-              </dd>
-            </div>
-          </dl>
-          {lead.tags.length > 0 ? (
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {lead.tags.map((tag) => (
-                <span key={tag} className="lr-chip">
-                  {tag}
-                </span>
-              ))}
+          <div className="min-w-0">
+            <h1 className="lr-title">{lead.name}</h1>
+            <p className="lr-subtitle">{locationLine(lead)}</p>
+          </div>
+          {siteUrl || waUrl ? (
+            <div className="lr-lead-actions">
+              {siteUrl ? (
+                <a
+                  href={siteUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="lr-btn lr-btn-primary"
+                >
+                  <ExternalLink
+                    className="h-4 w-4"
+                    aria-hidden
+                    strokeWidth={2.2}
+                  />
+                  Vezi site-ul
+                </a>
+              ) : null}
+              {waUrl ? (
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="lr-btn lr-btn-ghost"
+                >
+                  <MessageCircle
+                    className="h-4 w-4"
+                    aria-hidden
+                    strokeWidth={2.2}
+                  />
+                  WhatsApp
+                </a>
+              ) : null}
             </div>
           ) : null}
+        </div>
+      </header>
+
+      <section className="lr-panel lr-duo relative z-20" aria-label="Contact și editare">
+        <div className="min-w-0">
+          <h2 className="lr-section-title">Contact</h2>
+          <p className="lr-section-hint">Date firmă</p>
+          <dl className="lr-facts">
+            <Fact label="Website">
+              {siteUrl ? (
+                <WebsiteValue raw={lead.website} href={siteUrl} />
+              ) : (
+                "—"
+              )}
+            </Fact>
+            <Fact label="Telefon">
+              {lead.phone ? (
+                <a href={`tel:${lead.phone.replace(/[^\d+]/g, "")}`}>
+                  {lead.phone}
+                </a>
+              ) : (
+                "—"
+              )}
+            </Fact>
+            <Fact label="Email">
+              {lead.email ? (
+                <a href={`mailto:${lead.email}`}>{lead.email}</a>
+              ) : (
+                "—"
+              )}
+            </Fact>
+            {address || mapsUrl ? (
+              <Fact label="Adresă">
+                {mapsUrl ? (
+                  <a href={mapsUrl} target="_blank" rel="noreferrer">
+                    {address ?? "Google Maps"}
+                  </a>
+                ) : (
+                  address
+                )}
+              </Fact>
+            ) : null}
+            {rating != null ? (
+              <Fact label="Rating">
+                {formatPlaceRating(rating, reviewCount)}
+              </Fact>
+            ) : null}
+            <Fact label="Sursă">{lead.source ?? "—"}</Fact>
+            <Fact label="Modificat">
+              <LocalDateTime value={lead.updatedAt} />
+            </Fact>
+            {lead.tags.length > 0 ? (
+              <div className="lr-fact">
+                <dt>Etichete</dt>
+                <dd className="flex flex-wrap gap-1.5">
+                  {lead.tags.map((tag) => (
+                    <span key={tag} className="lr-chip">
+                      {tag}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ) : null}
+          </dl>
         </div>
         <LeadDetailForm lead={lead} />
       </section>
@@ -167,40 +190,131 @@ export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
         outreachReady={isGeminiConfigured("OUTREACH")}
       />
 
-      <section className="grid gap-4 lg:grid-cols-2">
+      <section className="lr-panel lr-panel-quiet lr-duo" aria-label="Note și istoric">
         <LeadNotesPanel businessId={lead.id} initialNotes={notes} />
-        <div className="lr-panel p-5">
+        <div className="min-w-0">
           <h2 className="lr-section-title">Istoric</h2>
-          <p className="lr-section-hint mb-3">
-            Schimbări de status și evenimente
-          </p>
-          <ul className="space-y-1">
-            {activities.length === 0 ? (
-              <li className="py-8 text-center text-sm text-[var(--lr-muted)]">
-                Nicio schimbare înregistrată.
-              </li>
-            ) : (
-              activities.map((a) => (
-                <li key={a.id} className="lr-row !block">
-                  <p className="text-sm font-medium">{a.summary}</p>
+          <p className="lr-section-hint">Schimbări de status și evenimente</p>
+          {activities.length === 0 ? (
+            <p className="lr-empty">Nicio schimbare înregistrată.</p>
+          ) : (
+            <ul className="lr-timeline">
+              {activities.map((activity) => (
+                <li key={activity.id}>
+                  <p className="text-sm font-medium leading-snug">
+                    {activity.summary}
+                  </p>
                   <p className="mt-1 text-[11px] text-[var(--lr-muted)]">
-                    {a.activity_type} · <LocalDateTime value={a.created_at} />
+                    {activityLabel(activity.activity_type)}
+                    {" · "}
+                    <LocalDateTime value={activity.created_at} />
                   </p>
                 </li>
-              ))
-            )}
-          </ul>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
     </div>
   );
 }
 
-function InfoRow({ label, value }: { label: string; value: string }) {
+function Fact({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="flex gap-3">
-      <dt className="w-24 shrink-0 text-[var(--lr-muted)]">{label}</dt>
-      <dd className="min-w-0 break-words font-semibold">{value}</dd>
+    <div className="lr-fact">
+      <dt>{label}</dt>
+      <dd>{children}</dd>
     </div>
   );
+}
+
+function locationLine(lead: Business): string {
+  const place = lead.city?.trim() || lead.county?.trim() || "";
+  const industry = lead.industry?.trim() ?? "";
+  return [place, industry].filter(Boolean).join(" · ") || "Fără detalii locație";
+}
+
+function metaString(
+  metadata: Business["metadata"] | null | undefined,
+  key: string,
+): string | null {
+  const value = metadata?.[key];
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+function metaNumber(
+  metadata: Business["metadata"] | null | undefined,
+  key: string,
+): number | null {
+  const value = metadata?.[key];
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim() !== "") {
+    const parsed = Number(value);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return null;
+}
+
+function safeHttpUrl(value: string | null): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+function WebsiteValue({
+  raw,
+  href,
+}: {
+  raw: string | null | undefined;
+  href: string;
+}) {
+  const parts = websiteParts(raw, href);
+  return (
+    <a href={href} target="_blank" rel="noreferrer" title={href} className="lr-url">
+      <span className="lr-url-host">{parts.host}</span>
+      {parts.path ? <span className="lr-url-path">{parts.path}</span> : null}
+    </a>
+  );
+}
+
+function websiteParts(
+  raw: string | null | undefined,
+  normalized: string,
+): { host: string; path: string } {
+  try {
+    const url = new URL(normalized);
+    const host = url.hostname.replace(/^www\./, "");
+    const path = `${url.pathname}${url.search}`.replace(/\/$/, "");
+    return { host, path };
+  } catch {
+    return { host: raw?.trim() || normalized, path: "" };
+  }
+}
+
+function formatPlaceRating(rating: number, reviews: number | null): string {
+  const score = rating.toLocaleString("ro-RO", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  if (reviews == null) return `${score} / 5`;
+  const count = Math.round(reviews);
+  const noun = count === 1 ? "recenzie" : "recenzii";
+  return `${score} / 5 · ${count.toLocaleString("ro-RO")} ${noun}`;
+}
+
+function activityLabel(type: string): string {
+  return ACTIVITY_LABELS[type] ?? type.replaceAll("_", " ");
 }

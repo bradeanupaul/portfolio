@@ -48,10 +48,10 @@ export function LeadNotesPanel({
   }
 
   return (
-    <section className="lr-panel p-5">
+    <div className="min-w-0">
       <h2 className="lr-section-title">Note</h2>
-      <p className="lr-section-hint mb-3">Ce s-a discutat / de făcut</p>
-      <form onSubmit={onSubmit} className="mt-3 space-y-3">
+      <p className="lr-section-hint">Ce s-a discutat și ce urmează</p>
+      <form onSubmit={onSubmit} className="mt-4 space-y-3">
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
@@ -72,23 +72,23 @@ export function LeadNotesPanel({
           {pending ? "Salvez…" : "Adaugă notă"}
         </button>
       </form>
-      <ul className="mt-4 divide-y divide-[var(--lr-line)]">
-        {notes.length === 0 ? (
-          <li className="py-6 text-center text-sm text-[var(--lr-muted)]">
-            Nicio notă.
-          </li>
-        ) : (
-          notes.map((note) => (
-            <li key={note.id} className="py-3">
-              <p className="whitespace-pre-wrap text-sm">{note.body}</p>
+      {notes.length === 0 ? (
+        <p className="lr-empty">Nicio notă.</p>
+      ) : (
+        <ul className="lr-note-list">
+          {notes.map((note) => (
+            <li key={note.id}>
+              <p className="whitespace-pre-wrap text-sm leading-relaxed">
+                {note.body}
+              </p>
               <p className="mt-1 text-[11px] text-[var(--lr-muted)]">
                 {new Date(note.created_at).toLocaleString("ro-RO")}
                 {note.created_by ? ` · ${note.created_by}` : ""}
               </p>
             </li>
-          ))
-        )}
-      </ul>
-    </section>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }

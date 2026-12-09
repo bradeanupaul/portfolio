@@ -330,67 +330,86 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
               results.map((row) => (
                 <li
                   key={`${row.hit.placeId}-${row.skipped ? "s" : "n"}`}
-                  className="lr-soft-row px-3.5 py-3"
+                  className="lr-soft-row overflow-hidden p-0"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold">
-                        {row.hit.name}
-                      </p>
-                      <p className="mt-0.5 truncate text-xs text-[var(--lr-muted)]">
-                        {row.hit.address ??
-                          [row.hit.city, row.hit.county]
-                            .filter(Boolean)
-                            .join(", ") ??
-                          "—"}
-                      </p>
-                      <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-[var(--lr-muted)]">
-                        {row.hit.phone ? (
-                          <span className="inline-flex items-center gap-1">
-                            <Phone className="h-3 w-3" /> {row.hit.phone}
-                          </span>
-                        ) : null}
-                        {row.hit.website ? (
-                          <a
-                            href={row.hit.website}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-[var(--lr-accent-hover)] hover:underline"
-                          >
-                            <Globe2 className="h-3 w-3" /> Site
-                          </a>
-                        ) : null}
-                        {row.hit.mapsUrl ? (
-                          <a
-                            href={row.hit.mapsUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 hover:underline"
-                          >
-                            <ExternalLink className="h-3 w-3" /> Maps
-                          </a>
-                        ) : null}
-                        {row.hit.rating != null ? (
-                          <span>
-                            ★ {row.hit.rating.toFixed(1)}
-                            {row.hit.userRatingCount != null
-                              ? ` (${row.hit.userRatingCount})`
-                              : ""}
-                          </span>
-                        ) : null}
+                  <div className="flex items-stretch gap-0">
+                    {row.hit.photoUrl ? (
+                      <div className="relative w-[88px] shrink-0 self-stretch overflow-hidden bg-[var(--lr-chip-bg)] sm:w-[104px]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={row.hit.photoUrl}
+                          alt=""
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <div className="flex w-[72px] shrink-0 items-center justify-center bg-[var(--lr-chip-bg)] text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)] sm:w-[88px]">
+                        Fără foto
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1 px-3.5 py-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold">
+                            {row.hit.name}
+                          </p>
+                          <p className="mt-0.5 truncate text-xs text-[var(--lr-muted)]">
+                            {row.hit.address ??
+                              [row.hit.city, row.hit.county]
+                                .filter(Boolean)
+                                .join(", ") ??
+                              "—"}
+                          </p>
+                          <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-[var(--lr-muted)]">
+                            {row.hit.phone ? (
+                              <span className="inline-flex items-center gap-1">
+                                <Phone className="h-3 w-3" /> {row.hit.phone}
+                              </span>
+                            ) : null}
+                            {row.hit.website ? (
+                              <a
+                                href={row.hit.website}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 text-[var(--lr-accent-hover)] hover:underline"
+                              >
+                                <Globe2 className="h-3 w-3" /> Site
+                              </a>
+                            ) : null}
+                            {row.hit.mapsUrl ? (
+                              <a
+                                href={row.hit.mapsUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 hover:underline"
+                              >
+                                <ExternalLink className="h-3 w-3" /> Maps
+                              </a>
+                            ) : null}
+                            {row.hit.rating != null ? (
+                              <span>
+                                ★ {row.hit.rating.toFixed(1)}
+                                {row.hit.userRatingCount != null
+                                  ? ` (${row.hit.userRatingCount})`
+                                  : ""}
+                              </span>
+                            ) : null}
+                          </div>
+                        </div>
+                        <span className="shrink-0">
+                          {row.skipped ? (
+                            <span title="Duplicat / deja în CRM">
+                              <SkipForward className="h-4 w-4 text-[var(--lr-muted)]" />
+                            </span>
+                          ) : row.imported ? (
+                            <span title="Salvat în CRM">
+                              <CheckCircle2 className="h-4 w-4 text-[var(--lr-ok)]" />
+                            </span>
+                          ) : null}
+                        </span>
                       </div>
                     </div>
-                    <span className="shrink-0">
-                      {row.skipped ? (
-                        <span title="Duplicat / deja în CRM">
-                          <SkipForward className="h-4 w-4 text-[var(--lr-muted)]" />
-                        </span>
-                      ) : row.imported ? (
-                        <span title="Salvat în CRM">
-                          <CheckCircle2 className="h-4 w-4 text-[var(--lr-ok)]" />
-                        </span>
-                      ) : null}
-                    </span>
                   </div>
                 </li>
               ))

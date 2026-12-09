@@ -175,6 +175,8 @@ export async function POST(request: Request) {
                     rating: hit.rating,
                     userRatingCount: hit.userRatingCount,
                     types: hit.types,
+                    photoName: hit.photoName,
+                    photoUrl: hit.photoUrl,
                   },
                 });
                 didImport = true;

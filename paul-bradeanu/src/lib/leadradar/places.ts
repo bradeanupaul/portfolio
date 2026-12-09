@@ -10,6 +10,8 @@ export type PlacesHit = {
   types: string[];
   rating: number | null;
   userRatingCount: number | null;
+  photoName: string | null;
+  photoUrl: string | null;
 };
 
 export type DiscoverPreset = {
@@ -77,6 +79,12 @@ export function isPlacesConfigured(): boolean {
   return placesKey().length > 8;
 }
 
+type GooglePhoto = {
+  name?: string;
+  widthPx?: number;
+  heightPx?: number;
+};
+
 type GooglePlace = {
   id?: string;
   displayName?: { text?: string };
@@ -88,6 +96,7 @@ type GooglePlace = {
   types?: string[];
   rating?: number;
   userRatingCount?: number;
+  photos?: GooglePhoto[];
   addressComponents?: Array<{
     longText?: string;
     shortText?: string;
@@ -95,10 +104,7 @@ type GooglePlace = {
   }>;
 };
 
-function pickComponent(
-  place: GooglePlace,
-  type: string,
-): string | null {
+function pickComponent(place: GooglePlace, type: string): string | null {
   const hit = place.addressComponents?.find((c) => c.types?.includes(type));
   return hit?.longText ?? hit?.shortText ?? null;
 }
@@ -115,6 +121,7 @@ function mapPlace(place: GooglePlace, fallbackCity: string): PlacesHit | null {
   const county =
     pickComponent(place, "administrative_area_level_1") ||
     pickComponent(place, "administrative_area_level_2");
+  const photoName = place.photos?.[0]?.name ?? null;
   return {
     placeId,
     name,
@@ -129,7 +136,44 @@ function mapPlace(place: GooglePlace, fallbackCity: string): PlacesHit | null {
     rating: typeof place.rating === "number" ? place.rating : null,
     userRatingCount:
       typeof place.userRatingCount === "number" ? place.userRatingCount : null,
+    photoName,
+    photoUrl: null,
   };
+}
+
+/** Resolve a Places photo resource name to a displayable URI (no API key in img src). */
+export async function resolvePlacePhotoUrl(
+  photoName: string,
+  size = 480,
+): Promise<string | null> {
+  const key = placesKey();
+  if (!key || !photoName) return null;
+  try {
+    const url = new URL(
+      `https://places.googleapis.com/v1/${photoName}/media`,
+    );
+    url.searchParams.set("maxHeightPx", String(size));
+    url.searchParams.set("maxWidthPx", String(size));
+    url.searchParams.set("skipHttpRedirect", "true");
+    const res = await fetch(url.toString(), {
+      headers: { "X-Goog-Api-Key": key },
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as { photoUri?: string };
+    return json.photoUri ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function attachPhotos(hits: PlacesHit[]): Promise<PlacesHit[]> {
+  return Promise.all(
+    hits.map(async (hit) => {
+      if (!hit.photoName) return hit;
+      const photoUrl = await resolvePlacePhotoUrl(hit.photoName, 480);
+      return { ...hit, photoUrl };
+    }),
+  );
 }
 
 export async function searchPlacesText(
@@ -138,7 +182,11 @@ export async function searchPlacesText(
 ): Promise<{ hits: PlacesHit[]; nextPageToken: string | null; rawError?: string }> {
   const key = placesKey();
   if (!key) {
-    return { hits: [], nextPageToken: null, rawError: "GOOGLE_PLACES_API_KEY lipsește" };
+    return {
+      hits: [],
+      nextPageToken: null,
+      rawError: "GOOGLE_PLACES_API_KEY lipsește",
+    };
   }
 
   const cityGuess =
@@ -152,7 +200,7 @@ export async function searchPlacesText(
       "Content-Type": "application/json",
       "X-Goog-Api-Key": key,
       "X-Goog-FieldMask":
-        "places.id,places.displayName,places.formattedAddress,places.addressComponents,places.nationalPhoneNumber,places.internationalPhoneNumber,places.websiteUri,places.googleMapsUri,places.types,places.rating,places.userRatingCount,nextPageToken",
+        "places.id,places.displayName,places.formattedAddress,places.addressComponents,places.nationalPhoneNumber,places.internationalPhoneNumber,places.websiteUri,places.googleMapsUri,places.types,places.rating,places.userRatingCount,places.photos,nextPageToken",
     },
     body: JSON.stringify({
       textQuery,
@@ -173,15 +221,15 @@ export async function searchPlacesText(
     return {
       hits: [],
       nextPageToken: null,
-      rawError:
-        json.error?.message ??
-        `Places HTTP ${res.status}`,
+      rawError: json.error?.message ?? `Places HTTP ${res.status}`,
     };
   }
 
-  const hits = (json.places ?? [])
+  const base = (json.places ?? [])
     .map((p) => mapPlace(p, cityGuess))
     .filter((h): h is PlacesHit => Boolean(h));
+
+  const hits = await attachPhotos(base);
 
   return {
     hits,

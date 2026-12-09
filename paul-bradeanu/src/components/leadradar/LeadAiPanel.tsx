@@ -1,13 +1,8 @@
 "use client";
 
-import {
-  Gauge,
-  Loader2,
-  MessageSquareText,
-  Sparkles,
-} from "lucide-react";
+import { Gauge, Loader2, Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Select } from "@/components/leadradar/ui/Select";
 import type { Business } from "@/lib/leadradar/types";
 
@@ -39,13 +34,16 @@ export function LeadAiPanel({
     | { channel?: string; text?: string; costUsd?: string }
     | undefined;
 
-  const [strategy, setStrategy] = useState<"mobile" | "desktop">("mobile");
+  const [strategy, setStrategy] = useState<"mobile" | "desktop">(
+    cachedPsi?.strategy === "desktop" ? "desktop" : "mobile",
+  );
   const [channel, setChannel] = useState<"whatsapp" | "email" | "call">(
-    "whatsapp",
+    initialChannel(cachedOutreach?.channel),
   );
   const [psiPending, setPsiPending] = useState(false);
   const [msgPending, setMsgPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
   const [psi, setPsi] = useState<PsiPayload | null>(cachedPsi ?? null);
   const [aiSummary, setAiSummary] = useState<string | null>(
     cachedPsi?.aiSummary ?? null,
@@ -53,15 +51,30 @@ export function LeadAiPanel({
   const [message, setMessage] = useState<string | null>(
     cachedOutreach?.text ?? null,
   );
+  const copiedTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copiedTimer.current != null) window.clearTimeout(copiedTimer.current);
+    };
+  }, []);
 
   const hasWebsite = Boolean(lead.website?.trim());
 
   const scores = useMemo(
     () => [
-      { label: "Perf", value: psi?.scores?.performance },
-      { label: "A11y", value: psi?.scores?.accessibility },
-      { label: "BP", value: psi?.scores?.bestPractices },
-      { label: "SEO", value: psi?.scores?.seo },
+      { label: "Viteză", title: "Performanță", value: psi?.scores?.performance },
+      {
+        label: "Acces",
+        title: "Accesibilitate",
+        value: psi?.scores?.accessibility,
+      },
+      {
+        label: "Practici",
+        title: "Best practices",
+        value: psi?.scores?.bestPractices,
+      },
+      { label: "SEO", title: "SEO", value: psi?.scores?.seo },
     ],
     [psi],
   );
@@ -132,40 +145,46 @@ export function LeadAiPanel({
     if (!message) return;
     try {
       await navigator.clipboard.writeText(message);
+      setCopied(true);
+      if (copiedTimer.current != null) window.clearTimeout(copiedTimer.current);
+      copiedTimer.current = window.setTimeout(() => setCopied(false), 1600);
     } catch {
       /* ignore */
     }
   }
 
+  const strategyLabel =
+    psi?.strategy === "desktop"
+      ? "Desktop"
+      : psi?.strategy === "mobile"
+        ? "Mobile"
+        : null;
+
   return (
-    <section className="lr-panel space-y-5 p-5">
-      <div>
-        <h2 className="lr-section-title flex items-center gap-2">
-          <Sparkles className="h-4 w-4 text-[var(--lr-accent-hover)]" />
-          AI & verificare
-        </h2>
+    <section className="lr-panel relative z-10" aria-label="AI și verificare">
+      <header className="px-5 pb-4 pt-5">
+        <h2 className="lr-section-title">AI & verificare</h2>
         <p className="lr-section-hint">
-          PageSpeed pe site + mesaje de outreach generate cu Gemini
+          Întâi scorurile PageSpeed, apoi mesajul de outreach
         </p>
-      </div>
+        {error ? (
+          <p className="mt-3 text-sm text-[var(--lr-danger)]" role="alert">
+            {error}
+          </p>
+        ) : null}
+      </header>
 
-      {error ? (
-        <p className="text-sm text-[var(--lr-danger)]" role="alert">
-          {error}
-        </p>
-      ) : null}
-
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl border border-[var(--lr-line-soft)] bg-[var(--lr-chip-bg)] p-4">
-          <div className="mb-3 flex items-center gap-2">
-            <Gauge className="h-4 w-4 text-[var(--lr-accent-hover)]" />
-            <h3 className="text-sm font-semibold">PageSpeed Insights</h3>
+      <div className="lr-duo border-t border-[var(--lr-line-soft)]">
+        <div className="flex min-w-0 flex-col gap-3">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h3 className="lr-section-title">PageSpeed</h3>
+              <p className="lr-section-hint">Viteză, acces și SEO</p>
+            </div>
+            {psi?.scores ? <span className="lr-chip">{strategyLabel}</span> : null}
           </div>
-          {!hasWebsite ? (
-            <p className="text-sm text-[var(--lr-muted)]">
-              Fără website — nu pot rula auditul.
-            </p>
-          ) : (
+
+          {hasWebsite ? (
             <>
               <Select
                 label="Device"
@@ -180,7 +199,7 @@ export function LeadAiPanel({
                 type="button"
                 onClick={runPageSpeed}
                 disabled={!pagespeedReady || psiPending}
-                className="lr-btn lr-btn-primary mt-3 w-full disabled:opacity-60"
+                className="lr-btn lr-btn-primary w-full disabled:opacity-60"
               >
                 {psiPending ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -190,40 +209,53 @@ export function LeadAiPanel({
                 {psiPending ? "Măsor…" : "Rulează PageSpeed + AI"}
               </button>
               {!pagespeedReady ? (
-                <p className="mt-2 text-xs text-[var(--lr-warn)]">
+                <p className="text-xs text-[var(--lr-warn)]">
                   PAGESPEED_API_KEY lipsește pe server.
                 </p>
               ) : null}
-              {psi?.scores ? (
-                <div className="mt-3 grid grid-cols-4 gap-2">
-                  {scores.map((s) => (
+            </>
+          ) : null}
+
+          <div className="lr-result">
+            {!hasWebsite ? (
+              <p className="text-sm leading-relaxed text-[var(--lr-muted)]">
+                Fără website — nu pot rula auditul.
+              </p>
+            ) : psi?.scores ? (
+              <>
+                <p className="lr-result-label">Scoruri</p>
+                <div className="grid grid-cols-4 gap-2">
+                  {scores.map((item) => (
                     <div
-                      key={s.label}
-                      className="rounded-xl bg-[var(--lr-bg-raised)] px-2 py-2 text-center"
+                      key={item.label}
+                      className="lr-metric"
+                      data-tone={scoreTone(item.value)}
+                      title={item.title}
                     >
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--lr-muted)]">
-                        {s.label}
-                      </p>
-                      <p className="mt-1 text-lg font-bold tabular-nums">
-                        {s.value ?? "—"}
-                      </p>
+                      <span>{item.label}</span>
+                      <strong>{formatScore(item.value)}</strong>
                     </div>
                   ))}
                 </div>
-              ) : null}
-              {aiSummary ? (
-                <pre className="mt-3 whitespace-pre-wrap rounded-xl bg-[var(--lr-bg-raised)] px-3 py-2.5 text-xs leading-relaxed text-[var(--lr-fg)]">
-                  {aiSummary}
-                </pre>
-              ) : null}
-            </>
-          )}
+              </>
+            ) : (
+              <p className="text-sm leading-relaxed text-[var(--lr-muted)]">
+                Niciun audit încă. Alege device-ul și rulează PageSpeed.
+              </p>
+            )}
+            {aiSummary ? (
+              <div className="lr-readout">
+                <p className="lr-result-label">Rezumat</p>
+                <pre>{aiSummary}</pre>
+              </div>
+            ) : null}
+          </div>
         </div>
 
-        <div className="rounded-2xl border border-[var(--lr-line-soft)] bg-[var(--lr-chip-bg)] p-4">
-          <div className="mb-3 flex items-center gap-2">
-            <MessageSquareText className="h-4 w-4 text-[var(--lr-accent-hover)]" />
-            <h3 className="text-sm font-semibold">Mesaj outreach</h3>
+        <div className="flex min-w-0 flex-col gap-3">
+          <div>
+            <h3 className="lr-section-title">Mesaj outreach</h3>
+            <p className="lr-section-hint">WhatsApp, email sau script de apel</p>
           </div>
           <Select
             label="Canal"
@@ -239,7 +271,7 @@ export function LeadAiPanel({
             type="button"
             onClick={runOutreach}
             disabled={!outreachReady || msgPending}
-            className="lr-btn lr-btn-primary mt-3 w-full disabled:opacity-60"
+            className="lr-btn lr-btn-primary w-full disabled:opacity-60"
           >
             {msgPending ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -249,26 +281,50 @@ export function LeadAiPanel({
             {msgPending ? "Generez…" : "Generează mesaj AI"}
           </button>
           {!outreachReady ? (
-            <p className="mt-2 text-xs text-[var(--lr-warn)]">
+            <p className="text-xs text-[var(--lr-warn)]">
               GEMINI_API_KEY_OUTREACH lipsește pe server.
             </p>
           ) : null}
-          {message ? (
-            <div className="mt-3 space-y-2">
-              <pre className="max-h-56 overflow-y-auto whitespace-pre-wrap rounded-xl bg-[var(--lr-bg-raised)] px-3 py-2.5 text-xs leading-relaxed">
-                {message}
-              </pre>
-              <button
-                type="button"
-                onClick={copyMessage}
-                className="lr-btn lr-btn-ghost w-full"
-              >
-                Copiază mesajul
-              </button>
-            </div>
-          ) : null}
+          <div className="lr-result">
+            {message ? (
+              <div className="lr-readout">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="lr-result-label">Mesaj generat</p>
+                  <button type="button" onClick={copyMessage} className="lr-text-btn">
+                    {copied ? "Copiat" : "Copiază"}
+                  </button>
+                </div>
+                <pre>{message}</pre>
+              </div>
+            ) : (
+              <p className="text-sm leading-relaxed text-[var(--lr-muted)]">
+                Mesajul generat apare aici, gata de copiat.
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </section>
   );
+}
+
+function initialChannel(
+  value: string | undefined,
+): "whatsapp" | "email" | "call" {
+  if (value === "email" || value === "call" || value === "whatsapp") return value;
+  return "whatsapp";
+}
+
+function scoreTone(
+  value: number | null | undefined,
+): "good" | "mid" | "low" | "empty" {
+  if (value == null || Number.isNaN(value)) return "empty";
+  if (value >= 90) return "good";
+  if (value >= 50) return "mid";
+  return "low";
+}
+
+function formatScore(value: number | null | undefined): string {
+  if (value == null || Number.isNaN(value)) return "—";
+  return String(Math.round(value));
 }

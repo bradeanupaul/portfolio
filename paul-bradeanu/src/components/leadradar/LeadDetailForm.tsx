@@ -1,6 +1,5 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
@@ -8,7 +7,6 @@ import {
   CRM_STATUS_LABELS,
   type CrmStatus,
 } from "@/lib/leadradar/crm-status";
-import { whatsAppUrl } from "@/lib/leadradar/phone";
 import type { Business } from "@/lib/leadradar/types";
 import { Select } from "@/components/leadradar/ui/Select";
 
@@ -57,12 +55,12 @@ export function LeadDetailForm({ lead }: LeadDetailFormProps) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="lr-panel space-y-4 p-5">
+    <form onSubmit={onSubmit} className="flex min-w-0 flex-col">
       <div>
         <h2 className="lr-section-title">Editează prospectul</h2>
         <p className="lr-section-hint">Status, scor și contact</p>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="mt-4 grid gap-4 border-t border-[var(--lr-line-soft)] pt-3 sm:grid-cols-2">
         <Select
           id="crmStatus"
           label="Status"
@@ -73,8 +71,8 @@ export function LeadDetailForm({ lead }: LeadDetailFormProps) {
             label: CRM_STATUS_LABELS[status],
           }))}
         />
-        <div className="space-y-1.5">
-          <label htmlFor="score" className="text-sm font-semibold">
+        <div>
+          <label htmlFor="score" className="lr-field-label">
             Scor (0–100)
           </label>
           <input
@@ -88,33 +86,20 @@ export function LeadDetailForm({ lead }: LeadDetailFormProps) {
             className="lr-input"
           />
         </div>
-        <div className="space-y-1.5">
-          <label htmlFor="phone" className="text-sm font-semibold">
+        <div>
+          <label htmlFor="phone" className="lr-field-label">
             Telefon
           </label>
-          <div className="flex gap-2">
-            <input
-              id="phone"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className="lr-input min-w-0 flex-1"
-            />
-            {whatsAppUrl(phone) ? (
-              <a
-                href={whatsAppUrl(phone)!}
-                target="_blank"
-                rel="noreferrer"
-                className="lr-btn lr-btn-ghost !px-3"
-                title="Deschide pe WhatsApp"
-                aria-label="Deschide pe WhatsApp"
-              >
-                <MessageCircle className="h-4 w-4" />
-              </a>
-            ) : null}
-          </div>
+          <input
+            id="phone"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className="lr-input"
+            autoComplete="tel"
+          />
         </div>
-        <div className="space-y-1.5">
-          <label htmlFor="email" className="text-sm font-semibold">
+        <div>
+          <label htmlFor="email" className="lr-field-label">
             Email
           </label>
           <input
@@ -123,24 +108,25 @@ export function LeadDetailForm({ lead }: LeadDetailFormProps) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="lr-input"
+            autoComplete="email"
           />
         </div>
       </div>
-      {error ? (
-        <p className="text-sm text-[var(--lr-danger)]" role="alert">
-          {error}
-        </p>
-      ) : null}
-      {message ? (
-        <p className="text-sm text-[var(--lr-ok)]">{message}</p>
-      ) : null}
-      <button
-        type="submit"
-        disabled={pending}
-        className="lr-btn lr-btn-primary disabled:opacity-60"
-      >
-        {pending ? "Salvez…" : "Salvează"}
-      </button>
+      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[var(--lr-line-soft)] pt-4">
+        <button
+          type="submit"
+          disabled={pending}
+          className="lr-btn lr-btn-primary disabled:opacity-60"
+        >
+          {pending ? "Salvez…" : "Salvează"}
+        </button>
+        {error ? (
+          <p className="text-sm text-[var(--lr-danger)]" role="alert">
+            {error}
+          </p>
+        ) : null}
+        {message ? <p className="text-sm text-[var(--lr-ok)]">{message}</p> : null}
+      </div>
     </form>
   );
 }
