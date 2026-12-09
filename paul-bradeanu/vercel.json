@@ -1042,5 +1042,11 @@
         }
       ]
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/leadradar/jobs/tick",
+      "schedule": "*/5 * * * *"
+    }
   ]
 }

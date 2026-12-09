@@ -1,9 +1,9 @@
-import { Footer } from "./Footer";
-import { Header } from "./Header";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { MotionReadyProvider } from "@/components/motion/Reveal";
 
-export function SiteShell({ children }: { children: React.ReactNode }) {
+export function SiteShellFrame({ children }: { children: React.ReactNode }) {
   return (
     <>
       <a href="#main-content" className="skip-link">

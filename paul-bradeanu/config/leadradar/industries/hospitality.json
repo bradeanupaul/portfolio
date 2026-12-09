@@ -1,0 +1,22 @@
+{
+  "id": "hospitality",
+  "labelRo": "Ospitalitate",
+  "descriptionRo": "Restaurante, cafenele, hoteluri și locații HoReCa.",
+  "defaultTags": ["horeca", "local"],
+  "crmStatuses": ["nou", "contactat", "calificat", "oferta", "castigat", "pierdut", "amanat"],
+  "scoringHints": {
+    "hasWebsite": 15,
+    "hasEmail": 10,
+    "hasPhone": 10,
+    "recentActivity": 20
+  },
+  "searchQueries": [
+    "restaurant {oras}",
+    "cafenea {oras}",
+    "pensiune {judet}"
+  ],
+  "workerProfile": {
+    "scrapeSources": ["maps", "directories"],
+    "rateLimitPerMinute": 30
+  }
+}

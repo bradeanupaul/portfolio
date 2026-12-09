@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Caveat, DM_Sans, Syne } from "next/font/google";
-import { SiteShell } from "@/components/layout/SiteShell";
 import { buildMetadata, siteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -53,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(siteJsonLd()),
           }}
         />
-        <SiteShell>{children}</SiteShell>
+        {children}
       </body>
     </html>
   );

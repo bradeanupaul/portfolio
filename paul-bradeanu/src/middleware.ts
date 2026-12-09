@@ -17,12 +17,6 @@ const RSC_HEADERS = [
   "next-url",
 ] as const;
 
-/**
- * Nested static demo exports send RSC prefetch headers. The parent Next app
- * then treats those requests as Flight and 404s the public/ files. Clear the
- * headers (and tell the edge to override them) so Vercel serves the static
- * payloads as plain assets.
- */
 function stripRsc(request: NextRequest) {
   const headers = new Headers(request.headers);
   for (const name of RSC_HEADERS) {
@@ -32,7 +26,6 @@ function stripRsc(request: NextRequest) {
 }
 
 function withRscOverride(response: NextResponse) {
-  // Instruct the Next edge to replace inbound RSC headers with empty values.
   response.headers.set(
     "x-middleware-override-headers",
     RSC_HEADERS.join(","),
@@ -43,46 +36,55 @@ function withRscOverride(response: NextResponse) {
   return response;
 }
 
+function withPathname(request: NextRequest, response: NextResponse) {
+  // Expose pathname to Server Components (SiteShell) without a client gate.
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-pathname", request.nextUrl.pathname);
+  const next = NextResponse.next({
+    request: { headers: requestHeaders },
+  });
+  response.headers.forEach((value, key) => {
+    next.headers.set(key, value);
+  });
+  return next;
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const parts = pathname.split("/").filter(Boolean);
-  if (parts.length === 0 || !DEMOS.has(parts[0]!)) {
-    return NextResponse.next();
-  }
 
-  const headers = stripRsc(request);
-  const leaf = parts[parts.length - 1] ?? "";
+  if (parts.length > 0 && DEMOS.has(parts[0]!)) {
+    const headers = stripRsc(request);
+    headers.set("x-pathname", pathname);
+    const leaf = parts[parts.length - 1] ?? "";
 
-  // Assets with an extension (.js/.css/.webp/.txt/__next.*.txt) stay as-is,
-  // but still need RSC headers cleared so they aren't Flight-routed to /404.
-  // Rewrite (not next) so the edge re-resolves the static file without Flight.
-  if (leaf.includes(".")) {
-    const assetUrl = request.nextUrl.clone();
+    if (leaf.includes(".")) {
+      const assetUrl = request.nextUrl.clone();
+      return withRscOverride(
+        NextResponse.rewrite(assetUrl, { request: { headers } }),
+      );
+    }
+
+    const url = request.nextUrl.clone();
+    if (parts.length === 1) {
+      url.pathname = `/${parts[0]}/index.html`;
+    } else {
+      url.pathname = `${pathname.replace(/\/$/, "")}.html`;
+    }
     return withRscOverride(
-      NextResponse.rewrite(assetUrl, { request: { headers } }),
+      NextResponse.rewrite(url, { request: { headers } }),
     );
   }
 
-  const url = request.nextUrl.clone();
-  if (parts.length === 1) {
-    url.pathname = `/${parts[0]}/index.html`;
-  } else {
-    url.pathname = `${pathname.replace(/\/$/, "")}.html`;
-  }
-  return withRscOverride(NextResponse.rewrite(url, { request: { headers } }));
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-pathname", pathname);
+  return NextResponse.next({
+    request: { headers: requestHeaders },
+  });
 }
 
 export const config = {
   matcher: [
-    "/bella-notte",
-    "/bella-notte/:path*",
-    "/veltra",
-    "/veltra/:path*",
-    "/vanta-ink",
-    "/vanta-ink/:path*",
-    "/aurelia-estates",
-    "/aurelia-estates/:path*",
-    "/elan-skin",
-    "/elan-skin/:path*",
+    "/((?!_next/static|_next/image|favicon.ico|.*\\..*).*)",
   ],
 };
