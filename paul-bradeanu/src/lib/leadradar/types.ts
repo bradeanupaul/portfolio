@@ -33,6 +33,7 @@ export const createBusinessSchema = z.object({
   source: z.string().max(120).optional(),
   tags: z.array(z.string().max(40)).optional(),
   score: z.number().int().min(0).max(100).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const updateBusinessSchema = createBusinessSchema.partial();

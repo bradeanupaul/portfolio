@@ -77,7 +77,8 @@ function toUpsertPayload(
     email: input.email === "" ? null : (input.email ?? existing?.email ?? null),
     website: input.website ?? existing?.website ?? null,
     website_status:
-      (existing?.metadata?.websiteStatus as string | undefined) ?? "UNKNOWN",
+      (existing?.metadata?.websiteStatus as string | undefined) ??
+      (input.website || existing?.website ? "UNKNOWN" : "WEBSITE_NOT_FOUND"),
     crm_status: input.crmStatus ?? existing?.crmStatus ?? "nou",
     source: input.source ?? existing?.source ?? "manual",
     tags: input.tags ?? existing?.tags ?? [],
@@ -88,7 +89,10 @@ function toUpsertPayload(
       (existing?.metadata?.nextFollowUp as string | null | undefined) ?? null,
     notes_preview:
       (existing?.metadata?.notesPreview as string | null | undefined) ?? null,
-    metadata: existing?.metadata ?? {},
+    metadata: {
+      ...(existing?.metadata ?? {}),
+      ...(input.metadata ?? {}),
+    },
   };
 }
 
@@ -144,7 +148,7 @@ export async function createBusiness(
       source: input.source ?? "manual",
       tags: input.tags ?? [],
       score: input.score ?? 0,
-      metadata: {},
+      metadata: input.metadata ?? {},
       createdAt: now,
       updatedAt: now,
     };
