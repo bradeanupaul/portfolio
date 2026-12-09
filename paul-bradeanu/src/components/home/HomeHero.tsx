@@ -2,12 +2,21 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowDown, BriefcaseBusiness, LayoutGrid, Mail } from "lucide-react";
+import {
+  ArrowDown,
+  BadgeEuro,
+  Handshake,
+  LayoutGrid,
+  Mail,
+  MessageCircle,
+  Palette,
+  Search,
+  type LucideIcon,
+} from "lucide-react";
 import { motion, useReducedMotion, type Transition } from "motion/react";
 import { HeroArt } from "@/components/hero/HeroArt";
 import { HeroLaptopSequence } from "@/components/hero/HeroLaptopSequence";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { TypewriterHand } from "@/components/ui/TypewriterHand";
 import { siteConfig } from "@/lib/site";
 
 function subscribeLg(onChange: () => void) {
@@ -25,9 +34,6 @@ function useIsDesktopLaptop() {
   );
 }
 
-// Break before the last line so the finished word never jumps mid-type.
-const HAND_TEXT = "cu backend și\nintegrări LLM.";
-
 function GitHubIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
@@ -43,6 +49,13 @@ function LinkedInIcon({ className }: { className?: string }) {
     </svg>
   );
 }
+
+const FEATURES: { label: string; icon: LucideIcon }[] = [
+  { label: "Design personalizat", icon: Palette },
+  { label: "Optimizare SEO", icon: Search },
+  { label: "Prețuri transparente", icon: BadgeEuro },
+  { label: "Colaborare directă", icon: Handshake },
+];
 
 export function HomeHero() {
   const reduceMotion = useReducedMotion();
@@ -76,37 +89,28 @@ export function HomeHero() {
   const copy = (
     <div className="max-w-xl text-left xl:max-w-[36rem]">
       <motion.p className="eyebrow" {...item(0.08)}>
-        FULL STACK DEVELOPER · FRONTEND & AI
+        WEB DEVELOPMENT · DESIGN · SOLUȚII DIGITALE
       </motion.p>
 
-      <h1 className="font-display mt-2 text-[clamp(1.25rem,5vw+0.15rem,1.55rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-[var(--text-primary)] md:mt-3 md:text-[clamp(1.85rem,4.2vw+0.4rem,3.35rem)] md:leading-[1.08] lg:mt-4">
-        <motion.span className="block" {...item(0.18, 16)}>
-          Aplicații web
-        </motion.span>
-        <motion.span className="block" {...item(0.28, 16)}>
-          în React și Next.js
-        </motion.span>
-        <motion.span className="mt-0.5 block md:mt-1" {...item(0.42, 8)}>
-          <TypewriterHand
-            text={HAND_TEXT}
-            reduceMotion={reduceMotion}
-            relative
-            startDelay={play ? 900 : 99999}
-          />
-        </motion.span>
-      </h1>
+      <motion.h1
+        className="font-display mt-2 text-[clamp(1.35rem,5.2vw+0.15rem,1.7rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-[var(--text-primary)] md:mt-3 md:text-[clamp(1.95rem,4.2vw+0.4rem,3.35rem)] md:leading-[1.08] lg:mt-4"
+        {...item(0.18, 16)}
+      >
+        Site-uri moderne pentru afaceri care vor să crească.
+      </motion.h1>
 
       <motion.p
         className="mt-2.5 max-w-lg text-[12px] leading-relaxed text-[var(--text-secondary)] md:mt-4 md:text-base lg:mt-5 lg:text-lg"
-        {...item(0.72)}
+        {...item(0.42)}
       >
-        Paul Brădeanu. Full-stack, focus frontend. React, Next.js, TypeScript.
-        Backend și integrări LLM.
+        Dezvolt site-uri și aplicații web personalizate, optimizate pentru
+        mobil, viteză și vizibilitate în Google. Colaborezi direct cu
+        dezvoltatorul, la costuri adaptate afacerii tale.
       </motion.p>
 
       <motion.div
         className="mt-3 flex w-full flex-row gap-2 sm:gap-3 md:mt-5 lg:mt-6"
-        {...item(0.88)}
+        {...item(0.58)}
       >
         <ButtonLink
           href="/#selected-work"
@@ -114,21 +118,38 @@ export function HomeHero() {
           showArrow
           className="min-w-0 flex-1 justify-center sm:flex-none"
         >
-          Proiecte
+          Descoperă portofoliul
         </ButtonLink>
         <ButtonLink
-          href="/experience"
+          href="/contact?intent=project"
           variant="secondary"
-          icon={BriefcaseBusiness}
+          icon={MessageCircle}
           className="min-w-0 flex-1 justify-center sm:flex-none"
         >
-          Experiență
+          Discută despre proiectul tău
         </ButtonLink>
       </motion.div>
 
+      <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 border-t border-[var(--line-on-dark)] pt-4 sm:grid-cols-2 md:mt-6 md:pt-5 lg:mt-7">
+        {FEATURES.map(({ label, icon: Icon }, index) => (
+          <motion.li
+            key={label}
+            className="flex items-center gap-2 text-[13px] text-[var(--text-secondary)] md:text-sm"
+            {...item(0.72 + index * 0.1, 14)}
+          >
+            <Icon
+              className="h-4 w-4 shrink-0 text-[var(--accent)]"
+              strokeWidth={2}
+              aria-hidden
+            />
+            <span>{label}</span>
+          </motion.li>
+        ))}
+      </ul>
+
       <motion.div
         className="mt-3 flex items-center gap-1.5 text-[var(--text-secondary)] md:mt-5 md:gap-3 lg:mt-6"
-        {...item(1.02)}
+        {...item(1.18)}
       >
         <a
           href={siteConfig.github}
@@ -165,7 +186,7 @@ export function HomeHero() {
   const scrollHint = (
     <motion.div
       className="home-hero-scroll relative z-10 hidden shrink-0 justify-center pb-6 pt-4 md:flex lg:pb-8 lg:pt-4"
-      {...item(1.15, 16)}
+      {...item(1.28, 16)}
     >
       <Link
         href="#selected-work"
