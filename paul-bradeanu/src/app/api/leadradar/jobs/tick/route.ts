@@ -4,6 +4,7 @@ import {
   getLeadRadarSupabase,
   isLeadRadarSupabaseConfigured,
 } from "@/lib/leadradar/supabase-server";
+import { touchWorker } from "@/lib/leadradar/usage";
 
 export const instant = false;
 
@@ -49,6 +50,16 @@ export async function POST(request: Request) {
   try {
     const supabase = getLeadRadarSupabase();
     const secret = getLeadRadarSecret();
+    const ua = request.headers.get("user-agent") ?? "";
+    const isVercelCron =
+      Boolean(request.headers.get("x-vercel-cron")) ||
+      ua.toLowerCase().includes("vercel-cron");
+    await touchWorker({
+      workerKey: isVercelCron ? "vercel-cron" : "local-worker",
+      displayName: isVercelCron ? "Cron Vercel" : "Worker local",
+      role: isVercelCron ? "cron" : "worker",
+    });
+
     const { data, error } = await supabase.rpc("lr_claim_jobs", {
       p_secret: secret,
       p_limit: 5,

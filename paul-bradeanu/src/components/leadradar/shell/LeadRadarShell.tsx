@@ -2,23 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
 import {
   CalendarClock,
   Kanban,
   LayoutDashboard,
   LogOut,
-  Menu,
   Moon,
   Radar,
+  Receipt,
   Search,
   Settings,
   Sun,
   Target,
-  WifiOff,
-  X,
 } from "lucide-react";
-import { useState } from "react";
+import { GlobalSearch } from "@/components/leadradar/GlobalSearch";
+import { WorkerStatus } from "@/components/leadradar/WorkerStatus";
 import { useLeadRadarTheme } from "@/components/leadradar/theme";
 
 const NAV = [
@@ -35,6 +33,12 @@ const NAV = [
     href: "/leadradar/tasks",
     label: "Follow-up",
     icon: CalendarClock,
+    exact: false,
+  },
+  {
+    href: "/leadradar/costs",
+    label: "Costuri AI",
+    icon: Receipt,
     exact: false,
   },
   {
@@ -57,7 +61,6 @@ export function LeadRadarShell({
   children,
 }: LeadRadarShellProps) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
   const { theme, toggleTheme } = useLeadRadarTheme();
 
   async function handleLogout() {
@@ -79,7 +82,6 @@ export function LeadRadarShell({
           <Link
             key={item.href}
             href={item.href}
-            onClick={() => setOpen(false)}
             data-active={active}
             className="lr-nav-item"
           >
@@ -121,16 +123,11 @@ export function LeadRadarShell({
 
           <div className="lr-panel flex min-h-0 flex-1 flex-col p-2.5">
             {nav}
-            <div className="mt-auto space-y-1 pt-3">
-              <div className="rounded-2xl bg-[var(--lr-bg-soft)] px-3 py-2.5">
-                <p className="flex items-center gap-2 text-[11px] text-[var(--lr-muted)]">
-                  <WifiOff className="h-3.5 w-3.5 shrink-0 text-[var(--lr-warn)]" />
-                  Worker offline
-                </p>
-                <p className="mt-1 truncate text-[11px] font-medium text-[var(--lr-fg)]">
-                  {email}
-                </p>
-              </div>
+            <div className="mt-auto space-y-2 pt-3">
+              <WorkerStatus />
+              <p className="truncate px-3 text-[11px] font-medium text-[var(--lr-fg)]">
+                {email}
+              </p>
               <button
                 type="button"
                 onClick={handleLogout}
@@ -147,9 +144,9 @@ export function LeadRadarShell({
           </div>
         </aside>
 
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col pb-20 lg:pb-0">
           <header
-            className="sticky top-0 z-20 mx-3 mt-3 flex h-12 items-center justify-between rounded-full px-3 backdrop-blur-xl sm:h-14 sm:px-4 md:mx-5"
+            className="sticky top-0 z-20 mx-3 mt-3 flex h-12 items-center gap-2 rounded-full px-3 backdrop-blur-xl sm:h-14 sm:gap-3 sm:px-4 md:mx-5"
             style={{
               background:
                 "color-mix(in srgb, var(--lr-bg-raised) 78%, transparent)",
@@ -157,20 +154,8 @@ export function LeadRadarShell({
               boxShadow: "var(--lr-shadow)",
             }}
           >
-            <div className="flex min-w-0 items-center gap-2">
-              <button
-                type="button"
-                className="lr-icon-btn lg:hidden"
-                onClick={() => setOpen(true)}
-                aria-label="Meniu"
-              >
-                <Menu className="h-5 w-5" strokeWidth={2} />
-              </button>
-              <p className="truncate text-sm text-[var(--lr-muted)]">
-                {storeMode === "supabase" ? "Date sincronizate" : "Mod local"}
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
+            <GlobalSearch />
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -197,43 +182,43 @@ export function LeadRadarShell({
         </div>
       </div>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            className="fixed inset-0 z-40 lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <button
-              type="button"
-              className="absolute inset-0 bg-black/55 backdrop-blur-sm"
-              aria-label="Închide meniul"
-              onClick={() => setOpen(false)}
-            />
-            <motion.div
-              initial={{ x: -24, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: -16, opacity: 0 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-y-0 left-0 flex w-[min(300px,88vw)] flex-col bg-[var(--lr-bg)] p-3 shadow-[var(--lr-shadow-lg)]"
-            >
-              <div className="mb-3 flex items-center justify-between px-2">
-                <span className="text-sm font-semibold">Meniu</span>
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  className="lr-icon-btn"
-                  aria-label="Închide"
+      {/* Mobile bottom nav — replaces hamburger */}
+      <nav
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--lr-line-soft)] bg-[color-mix(in_srgb,var(--lr-bg-raised)_92%,transparent)] px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+        aria-label="Navigare mobil"
+      >
+        <ul className="mx-auto flex max-w-lg items-stretch justify-between gap-0.5 py-1.5">
+          {NAV.filter((n) =>
+            [
+              "/leadradar",
+              "/leadradar/leads",
+              "/leadradar/pipeline",
+              "/leadradar/costs",
+              "/leadradar/settings",
+            ].includes(n.href),
+          ).map((item) => {
+            const active = item.exact
+              ? pathname === item.href
+              : pathname.startsWith(item.href);
+            const Icon = item.icon;
+            return (
+              <li key={item.href} className="min-w-0 flex-1">
+                <Link
+                  href={item.href}
+                  className={`flex flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-medium ${
+                    active
+                      ? "text-[var(--lr-accent-hover)]"
+                      : "text-[var(--lr-muted)]"
+                  }`}
                 >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-              <div className="lr-panel flex flex-1 flex-col p-2.5">{nav}</div>
-            </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+                  <Icon className="h-[18px] w-[18px]" strokeWidth={2.1} aria-hidden />
+                  <span className="truncate">{item.label.split(" ")[0]}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </div>
   );
 }

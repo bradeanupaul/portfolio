@@ -32,7 +32,7 @@ export default async function LeadRadarOverviewPage() {
       <PageHeader
         kicker="Prezentare"
         title="Dashboard"
-        subtitle={`${businesses.length} prospecte active · ${mode === "supabase" ? "date în cloud" : "date locale"}`}
+        subtitle={`${businesses.length} prospecte · ${mode === "supabase" ? "sincronizate în cloud" : "salvare locală"}`}
         action={
           <Link href="/leadradar/leads" className="lr-btn lr-btn-primary">
             Deschide lista
