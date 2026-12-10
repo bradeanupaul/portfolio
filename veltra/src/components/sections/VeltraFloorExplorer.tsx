@@ -207,16 +207,15 @@ function drawFrame(
   ctx.fillRect(0, 0, cssW, cssH);
 
   const b = stableBounds;
-  // Always contain the full lodge — cover was clipping the base on phones.
-  const compact = cssW < 1024;
+  const phone = cssW < 768;
   const contain = Math.min(cssW / b.w, cssH / b.h);
-  const fit = compact ? contain * 0.94 : contain * 0.9;
+  // Phone: fill nearly the full stage width so the lodge reads large.
+  const fit = phone ? Math.min(cssW / b.w, cssH / b.h) * 0.99 : contain * 0.9;
   const dw = b.w * fit;
   const dh = b.h * fit;
   const dx = (cssW - dw) / 2;
-  // Bias slightly up, but keep bottom clearance inside the stage.
-  const dy = compact
-    ? Math.max(4, Math.min((cssH - dh) * 0.12, cssH - dh - 6))
+  const dy = phone
+    ? Math.max(2, Math.min((cssH - dh) * 0.08, Math.max(0, cssH - dh - 4)))
     : Math.max(0, (cssH - dh) * 0.18);
   ctx.drawImage(img, b.x, b.y, b.w, b.h, dx, dy, dw, dh);
 }
@@ -385,9 +384,10 @@ export function VeltraFloorExplorer() {
     const trigger = ScrollTrigger.create({
       trigger: section,
       start: "top top+=40",
-      end: () => (mobile ? "+=200%" : "+=380%"),
+      // Longer runway on phone so a flick doesn't jump through several floors.
+      end: () => (mobile ? "+=560%" : "+=380%"),
       pin: true,
-      scrub: mobile ? 0.7 : 1.2,
+      scrub: mobile ? 1.35 : 1.2,
       anticipatePin: 1,
       invalidateOnRefresh: true,
       // Snap on desktop only — mobile snap fights touch.
@@ -632,7 +632,7 @@ export function VeltraFloorExplorer() {
         {/* Right: lodge + rich floor brief */}
         <div className="order-1 flex w-full flex-col justify-center lg:order-2 lg:max-w-[44rem] lg:justify-self-end xl:max-w-[48rem]">
           <div
-            className="relative aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-auto lg:h-[min(62svh,36rem)]"
+            className="relative aspect-[1/1] w-full overflow-hidden sm:aspect-[5/4] md:aspect-[4/3] lg:aspect-auto lg:h-[min(62svh,36rem)]"
             style={{ backgroundColor: FLOOR_EXPLORER_MANIFEST.background }}
           >
             <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" width={1280} height={720} aria-hidden />
