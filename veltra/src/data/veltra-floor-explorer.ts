@@ -29,7 +29,8 @@ export const FLOOR_EXPLORER_MANIFEST = {
   width: 1280,
   format: "webp" as const,
   background: "#013125",
-  pathPattern: "/media/veltra-floor-explorer/frames/frame_{index}.webp",
+  /** frames-v3: opaque section green (cache-bust; old /frames/ had white plates). */
+  pathPattern: "/media/veltra-floor-explorer/frames-v3/frame_{index}.webp",
 };
 
 /**
@@ -153,7 +154,7 @@ export const FLOOR_NAV_STAGES = [
 ];
 
 export function frameSrc(index: number) {
-  return `/media/veltra-floor-explorer/frames/frame_${String(index).padStart(4, "0")}.webp`;
+  return `/media/veltra-floor-explorer/frames-v3/frame_${String(index).padStart(4, "0")}.webp`;
 }
 
 export function stageIndexForFrame(frame: number) {
