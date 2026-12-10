@@ -112,8 +112,8 @@ export function GlobalScrollReveal() {
             if (entry.isIntersecting) reveal(entry.target);
           }
         },
-        // Reveal a bit early so images aren't blank while scrolling on mobile
-        { root: null, rootMargin: "12% 0px 18% 0px", threshold: [0, 0.02, 0.08] },
+        // Start while the unit is still entering so the full fade+rise plays
+        { root: null, rootMargin: "8% 0px 20% 0px", threshold: [0, 0.05, 0.12] },
       );
       return observer;
     };

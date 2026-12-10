@@ -74,14 +74,15 @@ export function Reveal({
   kind = "fadeUp",
   immediate = false,
   active = true,
-  amount = 0.22,
+  amount = 0.15,
 }: RevealProps) {
   const reduce = useReducedMotion();
   const clipRef = useRef<HTMLDivElement>(null);
   const clipInView = useInView(clipRef, {
     once: true,
-    amount: Math.max(amount, 0.35),
-    margin: "0px 0px -6% 0px",
+    amount: Math.min(amount, 0.2),
+    // Start the entrance while the block is still arriving — avoids a late tiny hop.
+    margin: "0px 0px -12% 0px",
   });
   const variants =
     kind === "fadeUp" && delay > 0 ? fadeUp(delay) : kindVariants[kind];
@@ -98,7 +99,7 @@ export function Reveal({
     className: cn(className),
     variants,
     initial: (immediate ? false : "hidden") as false | "hidden",
-    viewport: { once: true, amount },
+    viewport: { once: true, amount, margin: "0px 0px -10% 0px" as const },
     style: kind === "rule" ? ({ transformOrigin: "left center" } as const) : undefined,
     "data-motion-reveal": true,
   };
@@ -323,7 +324,7 @@ export function RevealEditorial({
       className={className}
       variants={editorialClipStagger}
       initial="hidden"
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: 0.15, margin: "0px 0px -10% 0px" }}
       data-motion-reveal
       {...animateProp(immediate, active)}
     >

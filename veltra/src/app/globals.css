@@ -72,11 +72,11 @@ html {
 /* Global scroll reveal — every content unit appears when scrolled into view */
 .scroll-reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 36px, 0);
   filter: blur(0);
   transition:
-    opacity 0.65s var(--ease-out) var(--reveal-delay, 0s),
-    transform 0.65s var(--ease-out) var(--reveal-delay, 0s);
+    opacity 0.75s var(--ease-out) var(--reveal-delay, 0s),
+    transform 0.75s var(--ease-out) var(--reveal-delay, 0s);
   will-change: opacity, transform;
 }
 
@@ -88,13 +88,29 @@ html {
 img.scroll-reveal,
 .media-frame.scroll-reveal,
 [class*="aspect-"].scroll-reveal {
-  transform: translate3d(0, 18px, 0) scale(1.02);
+  transform: translate3d(0, 28px, 0) scale(1.03);
 }
 
 img.scroll-reveal.scroll-reveal-visible,
 .media-frame.scroll-reveal.scroll-reveal-visible,
 [class*="aspect-"].scroll-reveal.scroll-reveal-visible {
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Mobile: longer travel so reveals read as real entrances, not tiny hops */
+@media (max-width: 1023px) {
+  .scroll-reveal {
+    transform: translate3d(0, 48px, 0);
+    transition:
+      opacity 0.85s var(--ease-out) var(--reveal-delay, 0s),
+      transform 0.85s var(--ease-out) var(--reveal-delay, 0s);
+  }
+
+  img.scroll-reveal,
+  .media-frame.scroll-reveal,
+  [class*="aspect-"].scroll-reveal {
+    transform: translate3d(0, 36px, 0) scale(1.04);
+  }
 }
 
 body {

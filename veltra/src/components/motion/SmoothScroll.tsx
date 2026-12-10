@@ -73,9 +73,12 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       root
       options={{
         autoRaf: false,
-        lerp: 0.1,
+        lerp: 0.12,
         wheelMultiplier: 0.95,
-        touchMultiplier: 1.05,
+        // Snappier touch so mobile reveals aren't fighting a heavy scroll lag.
+        touchMultiplier: 1.2,
+        syncTouch: true,
+        syncTouchLerp: 0.14,
         anchors: false,
         // Never swallow clicks on links / form controls
         prevent: (node) => {

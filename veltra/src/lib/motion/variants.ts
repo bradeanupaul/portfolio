@@ -3,11 +3,11 @@ import type { Transition, Variants } from "motion/react";
 export const easeOut: Transition["ease"] = [0.22, 1, 0.36, 1];
 
 export const editorialClip: Variants = {
-  // Transform-only so GlobalScrollReveal can fade leaf nodes without a parent opacity trap
-  hidden: { y: 24 },
+  hidden: { opacity: 0, y: 36 },
   show: {
+    opacity: 1,
     y: 0,
-    transition: { duration: 0.72, ease: easeOut },
+    transition: { duration: 0.75, ease: easeOut },
   },
 };
 
@@ -44,18 +44,20 @@ export const listCascade: Variants = {
 };
 
 export const listCascadeItem: Variants = {
-  hidden: { y: 14 },
+  hidden: { opacity: 0, y: 28 },
   show: {
+    opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: easeOut },
+    transition: { duration: 0.55, ease: easeOut },
   },
 };
 
 export const pageEnter: Variants = {
-  hidden: { y: 12 },
+  hidden: { opacity: 0, y: 22 },
   show: {
+    opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: easeOut },
+    transition: { duration: 0.55, ease: easeOut },
   },
 };
 
@@ -68,11 +70,11 @@ export const sectionRuleDraw: Variants = {
 };
 
 export const fadeUp = (delay = 0): Variants => ({
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 40 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, delay, ease: easeOut },
+    transition: { duration: 0.75, delay, ease: easeOut },
   },
 });
 
