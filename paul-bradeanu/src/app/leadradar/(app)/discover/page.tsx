@@ -12,7 +12,7 @@ export default function LeadRadarDiscoverPage() {
       <PageHeader
         kicker="Discovery"
         title="Căutare firme"
-        subtitle="Caută live, filtrează fără contact, rulează PageSpeed pe site-uri și sortează după oportunitate."
+        subtitle="Caută live, filtrează fără contact și sortează după oportunitate."
       />
       <DiscoverClient placesReady={placesReady} />
     </div>

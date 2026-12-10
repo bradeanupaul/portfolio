@@ -7,10 +7,14 @@ import {
   Gauge,
   Globe2,
   Loader2,
+  MapPin,
   Phone,
   Play,
   Radar,
+  Search,
   SkipForward,
+  Star,
+  Target,
   XCircle,
 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
@@ -20,14 +24,15 @@ import {
   DISCOVER_PRESETS,
   type PlacesHit,
 } from "@/lib/leadradar/places";
-import { pagespeedReportUrl } from "@/lib/leadradar/scoring";
 import { normalizeWebsiteUrl } from "@/lib/leadradar/phone";
+import { pagespeedReportUrl } from "@/lib/leadradar/scoring";
 
-type LogLine =
-  | { kind: "status"; text: string }
-  | { kind: "query"; text: string }
-  | { kind: "error"; text: string }
-  | { kind: "done"; text: string };
+type LogLine = {
+  id: string;
+  kind: "status" | "query" | "error" | "done" | "psi";
+  text: string;
+  stage?: string;
+};
 
 type PsiScores = {
   performance: number | null;
@@ -46,6 +51,8 @@ type ResultRow = {
   pagespeed?: { scores: PsiScores; url?: string } | null;
 };
 
+let logSeq = 0;
+
 export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
   const [presetId, setPresetId] = useState(DISCOVER_PRESETS[0]!.id);
   const [cities, setCities] = useState<string[]>(["Cluj-Napoca"]);
@@ -54,6 +61,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
   const [running, setRunning] = useState(false);
   const [logs, setLogs] = useState<LogLine[]>([]);
   const [results, setResults] = useState<ResultRow[]>([]);
+  const [liveStage, setLiveStage] = useState<string | null>(null);
   const [summary, setSummary] = useState<{
     found: number;
     imported: number;
@@ -88,8 +96,10 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
     });
   }
 
-  function pushLog(line: LogLine) {
-    setLogs((prev) => [...prev.slice(-80), line]);
+  function pushLog(line: Omit<LogLine, "id">) {
+    const entry: LogLine = { ...line, id: `l-${++logSeq}` };
+    setLogs((prev) => [...prev.slice(-60), entry]);
+    if (line.stage) setLiveStage(line.stage);
     requestAnimationFrame(() => {
       logEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
     });
@@ -101,7 +111,8 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
     setLogs([]);
     setResults([]);
     setSummary(null);
-    pushLog({ kind: "status", text: "Conectez la Google Places…" });
+    setLiveStage("boot");
+    pushLog({ kind: "status", stage: "boot", text: "Conectez la Google Places…" });
 
     try {
       const res = await fetch("/api/leadradar/discover/search", {
@@ -125,6 +136,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
           text: data?.message ?? `Eroare HTTP ${res.status}`,
         });
         setRunning(false);
+        setLiveStage(null);
         return;
       }
 
@@ -149,6 +161,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
             const event = JSON.parse(raw) as {
               type: string;
               message?: string;
+              stage?: string;
               query?: string;
               index?: number;
               total?: number;
@@ -160,20 +173,28 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
               score?: number;
               hit?: PlacesHit;
               pagespeed?: { scores: PsiScores; url?: string } | null;
-              queries?: number;
             };
 
             if (event.type === "status" && event.message) {
-              pushLog({ kind: "status", text: event.message });
+              const isPsi =
+                event.stage === "pagespeed" ||
+                /măsor|audit|pagespeed/i.test(event.message);
+              pushLog({
+                kind: isPsi ? "psi" : "status",
+                stage: event.stage,
+                text: event.message,
+              });
             } else if (event.type === "query_start") {
               pushLog({
                 kind: "query",
-                text: `(${event.index}/${event.total}) Caut: ${event.query}`,
+                stage: "places",
+                text: `(${event.index}/${event.total}) ${event.query}`,
               });
             } else if (event.type === "query_done") {
               pushLog({
                 kind: "status",
-                text: `Gata „${event.query}” · ${event.found ?? 0} cu contact`,
+                stage: "places",
+                text: `Gata · ${event.found ?? 0} cu contact`,
               });
             } else if (event.type === "hit" && event.hit) {
               setResults((prev) => [
@@ -200,8 +221,10 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
                 ignored:
                   typeof event.ignored === "number" ? event.ignored : 0,
               });
+              setLiveStage("done");
               pushLog({
                 kind: "done",
+                stage: "done",
                 text: `Terminat · ${event.found ?? 0} utile · ${event.imported ?? 0} în CRM · ${event.skipped ?? 0} duplicate · ${event.ignored ?? 0} fără contact`,
               });
             }
@@ -214,13 +237,14 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
       pushLog({ kind: "error", text: "Conexiunea s-a întrerupt." });
     } finally {
       setRunning(false);
+      setLiveStage((s) => (s === "done" ? s : null));
     }
   }
 
   return (
     <div className="space-y-5">
       {!placesReady ? (
-        <div className="lr-panel border-[color-mix(in_srgb,var(--lr-danger)_35%,transparent)] px-4 py-3 text-sm text-[var(--lr-danger)]">
+        <div className="lr-panel border-[color-mix(in_srgb,var(--lr-accent)_35%,transparent)] px-4 py-3 text-sm text-[var(--lr-accent-deep)]">
           Pe Vercel lipsește <code>GOOGLE_PLACES_API_KEY</code>. Adaug-o în
           Environment Variables și redeploy.
         </div>
@@ -256,10 +280,27 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
             />
             Salvează automat în Prospecte (status Nou)
           </label>
-          <p className="px-1 text-xs leading-relaxed text-[var(--lr-muted)]">
-            Scor mare = firmă slab digital (fără site sau site aiurea). Fără
-            telefon/email → ignorate. Site-urile trec prin PageSpeed la căutare.
-          </p>
+          <ul className="lr-discover-rules">
+            <li>
+              <Target className="h-3.5 w-3.5" aria-hidden />
+              <span>
+                <strong>Scor mare</strong> = firmă slab digital (fără site sau
+                site aiurea)
+              </span>
+            </li>
+            <li>
+              <Phone className="h-3.5 w-3.5" aria-hidden />
+              <span>
+                <strong>Fără telefon/email</strong> → ignorate
+              </span>
+            </li>
+            <li>
+              <Gauge className="h-3.5 w-3.5" aria-hidden />
+              <span>
+                Site-urile trec automat prin <strong>PageSpeed</strong>
+              </span>
+            </li>
+          </ul>
         </div>
 
         <div>
@@ -295,12 +336,14 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
           disabled={!placesReady || running}
           className="lr-btn lr-btn-primary disabled:opacity-60"
         >
-          {running ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-          ) : (
-            <Play className="h-4 w-4" aria-hidden strokeWidth={2.2} />
-          )}
-          {running ? "Caut + PageSpeed…" : "Caută live acum"}
+          <span className="lr-btn-icon" aria-hidden>
+            {running ? (
+              <Loader2 className="lr-spin h-4 w-4" strokeWidth={2.25} />
+            ) : (
+              <Play className="h-4 w-4" strokeWidth={2.2} />
+            )}
+          </span>
+          {running ? "Caut…" : "Caută live acum"}
         </button>
         {summary ? (
           <p className="text-sm text-[var(--lr-muted)]">
@@ -321,50 +364,66 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
         ) : null}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-        <section className="lr-panel flex min-h-[280px] flex-col overflow-hidden p-0">
-          <header className="flex items-center gap-2 border-b border-[var(--lr-line-soft)] px-4 py-3">
-            <Radar className="h-4 w-4 text-[var(--lr-accent-hover)]" />
-            <h2 className="lr-section-title">Live</h2>
+      <div className="grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
+        <section className="lr-panel flex min-h-[300px] flex-col overflow-hidden p-0">
+          <header className="flex items-center justify-between gap-3 border-b border-[var(--lr-line-soft)] px-4 py-3">
+            <div className="flex items-center gap-2">
+              <span className={`lr-live-pulse ${running ? "is-on" : ""}`}>
+                <Radar className="h-4 w-4" />
+              </span>
+              <h2 className="lr-section-title">Live</h2>
+            </div>
+            {running || liveStage ? (
+              <span className="lr-live-stage">
+                {stageLabel(liveStage, running)}
+              </span>
+            ) : null}
           </header>
-          <div className="lr-no-scroll max-h-[420px] flex-1 space-y-1.5 overflow-y-auto px-3 py-3 font-mono text-[12px] leading-relaxed">
-            {logs.length === 0 ? (
-              <p className="px-1 text-[var(--lr-muted)]">
-                Alege filtrele și apasă „Caută live acum”. Vezi aici fiecare
-                interogare și audit PageSpeed în timp real.
-              </p>
-            ) : (
-              logs.map((line, i) => (
-                <p
-                  key={`${i}-${line.text.slice(0, 24)}`}
-                  className={
-                    line.kind === "error"
-                      ? "text-[var(--lr-danger)]"
-                      : line.kind === "done"
-                        ? "font-semibold text-[var(--lr-ok)]"
-                        : line.kind === "query"
-                          ? "text-[var(--lr-accent-hover)]"
-                          : "text-[var(--lr-muted)]"
-                  }
-                >
-                  {line.text}
-                </p>
-              ))
-            )}
-            <div ref={logEndRef} />
+          <div className="relative flex-1 overflow-hidden">
+            {running ? <div className="lr-live-scan" aria-hidden /> : null}
+            <div className="lr-no-scroll relative z-[1] max-h-[440px] space-y-2 overflow-y-auto px-3 py-3">
+              {logs.length === 0 ? (
+                <div className="lr-live-empty">
+                  <Search className="h-5 w-5 text-[var(--lr-accent)]" />
+                  <p>
+                    Alege filtrele și apasă „Caută live acum”. Fluxul apare aici
+                    în timp real.
+                  </p>
+                </div>
+              ) : (
+                logs.map((line) => (
+                  <div
+                    key={line.id}
+                    className={`lr-live-row lr-live-row--${line.kind}`}
+                  >
+                    <span className="lr-live-dot" aria-hidden />
+                    <p>{line.text}</p>
+                  </div>
+                ))
+              )}
+              <div ref={logEndRef} />
+            </div>
           </div>
         </section>
 
         <section className="lr-panel overflow-hidden p-0">
           <header className="border-b border-[var(--lr-line-soft)] px-4 py-3">
-            <h2 className="lr-section-title">Rezultate</h2>
-            <p className="lr-section-hint">
-              Sortate pe măsură ce vin — scor mare = interes mare
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="lr-section-title">Rezultate</h2>
+              {rankedResults.length > 0 ? (
+                <span className="text-xs font-semibold tabular-nums text-[var(--lr-accent)]">
+                  {rankedResults.filter((r) => !r.ignored && !r.skipped).length}
+                </span>
+              ) : null}
+            </div>
+            <p className="lr-section-hint mt-1 flex items-center gap-1.5">
+              <Target className="h-3 w-3 text-[var(--lr-accent)]" aria-hidden />
+              Scor mare = interes mare
             </p>
           </header>
-          <ul className="lr-no-scroll max-h-[420px] space-y-2 overflow-y-auto p-3">
+          <ul className="lr-no-scroll max-h-[440px] space-y-2.5 overflow-y-auto p-3">
             {rankedResults.length === 0 ? (
-              <li className="rounded-2xl border border-dashed border-[var(--lr-line)] px-4 py-10 text-center text-sm text-[var(--lr-muted)]">
+              <li className="rounded-2xl border border-dashed border-[var(--lr-line)] px-4 py-12 text-center text-sm text-[var(--lr-muted)]">
                 Încă nimic — pornește o căutare.
               </li>
             ) : (
@@ -382,124 +441,123 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
   );
 }
 
+function stageLabel(stage: string | null, running: boolean): string {
+  if (!running && stage === "done") return "Gata";
+  if (stage === "pagespeed") return "Audit site";
+  if (stage === "places") return "Places";
+  if (stage === "boot") return "Conectare";
+  if (running) return "În curs";
+  return "";
+}
+
 function ResultCard({ row }: { row: ResultRow }) {
   const site = normalizeWebsiteUrl(row.hit.website);
   const psi = row.pagespeed?.scores;
   const reportHref = site ? pagespeedReportUrl(site) : null;
+  const muted = row.ignored || row.skipped;
 
   return (
-    <li className="lr-soft-row overflow-hidden p-0">
-      <div className="flex items-stretch gap-0">
+    <li
+      className={`lr-discover-card ${muted ? "is-muted" : ""} ${row.imported ? "is-saved" : ""}`}
+    >
+      <div className="lr-discover-card-media">
         {row.hit.photoUrl ? (
-          <div className="relative w-[88px] shrink-0 self-stretch overflow-hidden bg-[var(--lr-chip-bg)] sm:w-[104px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={row.hit.photoUrl}
-              alt=""
-              className="h-full w-full object-cover"
-              loading="lazy"
-            />
-          </div>
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={row.hit.photoUrl} alt="" loading="lazy" />
         ) : (
-          <div className="flex w-[72px] shrink-0 items-center justify-center bg-[var(--lr-chip-bg)] text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)] sm:w-[88px]">
-            Fără foto
+          <div className="lr-discover-card-ph">
+            <MapPin className="h-4 w-4" />
+            <span>Fără foto</span>
           </div>
         )}
-        <div className="min-w-0 flex-1 px-3.5 py-3">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">{row.hit.name}</p>
-              <p className="mt-0.5 truncate text-xs text-[var(--lr-muted)]">
-                {row.hit.address ??
-                  [row.hit.city, row.hit.county].filter(Boolean).join(", ") ??
-                  "—"}
-              </p>
-              <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-[var(--lr-muted)]">
-                {row.hit.phone ? (
-                  <span className="inline-flex items-center gap-1">
-                    <Phone className="h-3 w-3" /> {row.hit.phone}
-                  </span>
-                ) : null}
-                {row.hit.website ? (
-                  <a
-                    href={row.hit.website}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[var(--lr-accent-hover)] hover:underline"
-                  >
-                    <Globe2 className="h-3 w-3" /> Site
-                  </a>
-                ) : (
-                  <span className="font-semibold text-[var(--lr-accent-hover)]">
-                    Fără site
-                  </span>
-                )}
-                {row.hit.mapsUrl ? (
-                  <a
-                    href={row.hit.mapsUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 hover:underline"
-                  >
-                    <ExternalLink className="h-3 w-3" /> Maps
-                  </a>
-                ) : null}
-                {row.hit.rating != null ? (
-                  <span>
-                    ★ {row.hit.rating.toFixed(1)}
-                    {row.hit.userRatingCount != null
-                      ? ` (${row.hit.userRatingCount})`
-                      : ""}
-                  </span>
-                ) : null}
-              </div>
-              {psi ? (
-                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--lr-muted)]">
-                    <Gauge className="h-3 w-3" /> PSI
-                  </span>
-                  <PsiChip label="Perf" value={psi.performance} />
-                  <PsiChip label="SEO" value={psi.seo} />
-                  <PsiChip label="A11y" value={psi.accessibility} />
-                  <PsiChip label="BP" value={psi.bestPractices} />
-                  {reportHref ? (
-                    <a
-                      href={reportHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-[11px] font-semibold text-[var(--lr-accent-hover)] hover:underline"
-                    >
-                      Raport complet
-                    </a>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-            <div className="flex shrink-0 flex-col items-end gap-2">
-              {typeof row.score === "number" ? (
-                <span
-                  className="lr-chip tabular-nums"
-                  title="Scor oportunitate — mai mare = mai interesant"
-                >
-                  {row.score}
-                </span>
-              ) : null}
-              {row.ignored ? (
-                <span title={row.reason ?? "Ignorat"}>
-                  <XCircle className="h-4 w-4 text-[var(--lr-danger)]" />
-                </span>
-              ) : row.skipped ? (
-                <span title="Duplicat / deja în CRM">
-                  <SkipForward className="h-4 w-4 text-[var(--lr-muted)]" />
-                </span>
-              ) : row.imported ? (
-                <span title="Salvat în CRM">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--lr-ok)]" />
-                </span>
-              ) : null}
-            </div>
+      </div>
+
+      <div className="lr-discover-card-body">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate text-[0.925rem] font-semibold tracking-[-0.01em]">
+              {row.hit.name}
+            </p>
+            <p className="mt-0.5 truncate text-xs text-[var(--lr-muted)]">
+              {row.hit.address ??
+                [row.hit.city, row.hit.county].filter(Boolean).join(", ") ??
+                "—"}
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5">
+            {typeof row.score === "number" ? (
+              <span
+                className="lr-discover-score"
+                title="Scor oportunitate — mai mare = mai interesant"
+              >
+                {row.score}
+              </span>
+            ) : null}
+            {row.ignored ? (
+              <span title={row.reason ?? "Ignorat"}>
+                <XCircle className="h-4 w-4 text-[var(--lr-muted)]" />
+              </span>
+            ) : row.skipped ? (
+              <span title="Duplicat">
+                <SkipForward className="h-4 w-4 text-[var(--lr-muted)]" />
+              </span>
+            ) : row.imported ? (
+              <span title="Salvat în CRM">
+                <CheckCircle2 className="h-4 w-4 text-[var(--lr-accent)]" />
+              </span>
+            ) : null}
           </div>
         </div>
+
+        <div className="lr-discover-meta">
+          {row.hit.phone ? (
+            <span>
+              <Phone className="h-3 w-3" /> {row.hit.phone}
+            </span>
+          ) : null}
+          {row.hit.website ? (
+            <a href={row.hit.website} target="_blank" rel="noreferrer">
+              <Globe2 className="h-3 w-3" /> Site
+            </a>
+          ) : (
+            <span className="is-accent">Fără site</span>
+          )}
+          {row.hit.mapsUrl ? (
+            <a href={row.hit.mapsUrl} target="_blank" rel="noreferrer">
+              <ExternalLink className="h-3 w-3" /> Maps
+            </a>
+          ) : null}
+          {row.hit.rating != null ? (
+            <span>
+              <Star className="h-3 w-3" /> {row.hit.rating.toFixed(1)}
+              {row.hit.userRatingCount != null
+                ? ` (${row.hit.userRatingCount})`
+                : ""}
+            </span>
+          ) : null}
+        </div>
+
+        {psi ? (
+          <div className="lr-discover-psi">
+            <span className="lr-discover-psi-label">
+              <Gauge className="h-3 w-3" /> PSI
+            </span>
+            <PsiChip label="Perf" value={psi.performance} />
+            <PsiChip label="SEO" value={psi.seo} />
+            <PsiChip label="A11y" value={psi.accessibility} />
+            <PsiChip label="BP" value={psi.bestPractices} />
+            {reportHref ? (
+              <a
+                href={reportHref}
+                target="_blank"
+                rel="noreferrer"
+                className="lr-discover-psi-link"
+              >
+                Raport
+              </a>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </li>
   );
@@ -512,27 +570,13 @@ function PsiChip({
   label: string;
   value: number | null | undefined;
 }) {
-  const tone =
-    value == null
-      ? undefined
-      : value >= 90
-        ? "ok"
-        : value >= 50
-          ? "mid"
-          : "bad";
+  const weak = typeof value === "number" && value < 50;
+  const strong = typeof value === "number" && value >= 90;
   return (
     <span
-      className="inline-flex items-center gap-1 rounded-full bg-[var(--lr-chip-bg)] px-2 py-0.5 text-[11px] tabular-nums"
-      data-tone={tone}
-      style={
-        tone === "bad"
-          ? { color: "var(--lr-danger)" }
-          : tone === "ok"
-            ? { color: "var(--lr-ok)" }
-            : undefined
-      }
+      className={`lr-discover-psi-chip ${weak ? "is-weak" : ""} ${strong ? "is-strong" : ""}`}
     >
-      <span className="text-[var(--lr-muted)]">{label}</span>
+      <span>{label}</span>
       <strong>{value ?? "—"}</strong>
     </span>
   );

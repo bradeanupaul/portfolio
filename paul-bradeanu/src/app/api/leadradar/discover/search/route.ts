@@ -21,6 +21,8 @@ import { z } from "zod";
 export const instant = false;
 export const maxDuration = 300;
 
+const PSI_CONCURRENCY = 4;
+
 const bodySchema = z.object({
   presetId: z.string().min(1).max(40),
   cities: z.array(z.string().min(1).max(80)).min(1).max(8),
@@ -30,7 +32,7 @@ const bodySchema = z.object({
 });
 
 type SseEvent =
-  | { type: "status"; message: string }
+  | { type: "status"; message: string; stage?: string }
   | { type: "query_start"; query: string; index: number; total: number }
   | {
       type: "hit";
@@ -55,6 +57,28 @@ type SseEvent =
 
 function encode(event: SseEvent): string {
   return `data: ${JSON.stringify(event)}\n\n`;
+}
+
+async function mapPool<T, R>(
+  items: T[],
+  concurrency: number,
+  worker: (item: T, index: number) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  async function run() {
+    while (next < items.length) {
+      const i = next;
+      next += 1;
+      results[i] = await worker(items[i]!, i);
+    }
+  }
+  const runners = Array.from(
+    { length: Math.min(concurrency, Math.max(items.length, 1)) },
+    () => run(),
+  );
+  await Promise.all(runners);
+  return results;
 }
 
 export async function POST(request: Request) {
@@ -119,12 +143,83 @@ export async function POST(request: Request) {
       let ignored = 0;
       const seen = new Set<string>();
 
+      async function finalizeHit(hit: PlacesHit, pagespeed: PageSpeedResult | null) {
+        const site = normalizeWebsiteUrl(hit.website);
+        const score = computeOpportunityScore({
+          hasWebsite: Boolean(site),
+          rating: hit.rating,
+          reviewCount: hit.userRatingCount,
+          pagespeed: pagespeed && !pagespeed.rawError ? pagespeed.scores : null,
+        });
+
+        let didImport = false;
+        if (importToCrm) {
+          try {
+            await createBusiness({
+              name: hit.name,
+              industry: presetId === "custom" ? "general" : presetId,
+              city: hit.city ?? cities[0] ?? undefined,
+              county: hit.county ?? undefined,
+              phone: hit.phone ?? undefined,
+              website: hit.website ?? undefined,
+              crmStatus: "nou",
+              source: "google-places",
+              tags: [
+                presetId,
+                "places",
+                site ? "has-site" : "no-site",
+                `opp-${score}`,
+              ],
+              score,
+              metadata: {
+                googlePlaceId: hit.placeId,
+                mapsUrl: hit.mapsUrl,
+                address: hit.address,
+                rating: hit.rating,
+                userRatingCount: hit.userRatingCount,
+                types: hit.types,
+                photoName: hit.photoName,
+                photoUrl: hit.photoUrl,
+                opportunity: {
+                  noWebsite: !site,
+                  scoredAt: new Date().toISOString(),
+                },
+                ...(pagespeed && !pagespeed.rawError
+                  ? {
+                      pagespeed: {
+                        ...pagespeed,
+                        checkedAt: new Date().toISOString(),
+                        checkedBy: "discover",
+                      },
+                    }
+                  : {}),
+              },
+            });
+            didImport = true;
+            imported += 1;
+          } catch {
+            send({
+              type: "error",
+              message: `Nu am putut salva „${hit.name}” în CRM.`,
+            });
+          }
+        }
+
+        send({
+          type: "hit",
+          hit,
+          imported: didImport,
+          skipped: false,
+          score,
+          pagespeed: pagespeed && !pagespeed.rawError ? pagespeed : null,
+        });
+      }
+
       try {
         send({
           type: "status",
-          message: psiReady
-            ? `Căutare live · scor oportunitate · PageSpeed pe site-uri · ${queries.length} interogări`
-            : `Căutare live · scor oportunitate · PageSpeed indisponibil · ${queries.length} interogări`,
+          stage: "boot",
+          message: `Pornesc ${queries.length} interogări pe Google Places`,
         });
 
         const existing = await listBusinesses();
@@ -155,7 +250,9 @@ export async function POST(request: Request) {
             continue;
           }
 
+          const queue: PlacesHit[] = [];
           let queryFound = 0;
+
           for (const hit of result.hits) {
             const idKey = `id:${hit.placeId}`;
             const nameKey = `name:${hit.name.toLowerCase()}|${(hit.city ?? "").toLowerCase()}`;
@@ -188,93 +285,49 @@ export async function POST(request: Request) {
             seen.add(nameKey);
             found += 1;
             queryFound += 1;
+            queue.push(hit);
+          }
 
-            const site = normalizeWebsiteUrl(hit.website);
-            let pagespeed: PageSpeedResult | null = null;
+          const withoutSite = queue.filter((h) => !normalizeWebsiteUrl(h.website));
+          const withSite = queue.filter((h) => Boolean(normalizeWebsiteUrl(h.website)));
 
-            if (site && psiReady) {
+          for (const hit of withoutSite) {
+            await finalizeHit(hit, null);
+          }
+
+          if (withSite.length > 0) {
+            if (psiReady) {
               send({
                 type: "status",
-                message: `PageSpeed · ${hit.name}`,
+                stage: "pagespeed",
+                message: `Audit paralel pe ${withSite.length} site-uri (×${Math.min(PSI_CONCURRENCY, withSite.length)})`,
               });
-              pagespeed = await runPageSpeed(site, "mobile");
-              if (pagespeed.rawError) {
+              await mapPool(withSite, PSI_CONCURRENCY, async (hit) => {
                 send({
-                  type: "error",
-                  message: `PageSpeed „${hit.name}”: ${pagespeed.rawError}`,
+                  type: "status",
+                  stage: "pagespeed",
+                  message: `Măsor viteza · ${hit.name}`,
                 });
+                const site = normalizeWebsiteUrl(hit.website)!;
+                const pagespeed = await runPageSpeed(site, "mobile");
+                if (pagespeed.rawError) {
+                  send({
+                    type: "error",
+                    message: `Audit „${hit.name}”: ${pagespeed.rawError}`,
+                  });
+                }
+                await finalizeHit(hit, pagespeed);
+              });
+            } else {
+              send({
+                type: "status",
+                stage: "pagespeed",
+                message: "Audit indisponibil — scor fără PageSpeed",
+              });
+              for (const hit of withSite) {
+                await finalizeHit(hit, null);
               }
             }
-
-            const score = computeOpportunityScore({
-              hasWebsite: Boolean(site),
-              rating: hit.rating,
-              reviewCount: hit.userRatingCount,
-              pagespeed: pagespeed && !pagespeed.rawError ? pagespeed.scores : null,
-            });
-
-            let didImport = false;
-            if (importToCrm) {
-              try {
-                await createBusiness({
-                  name: hit.name,
-                  industry: presetId === "custom" ? "general" : presetId,
-                  city: hit.city ?? cities[0] ?? undefined,
-                  county: hit.county ?? undefined,
-                  phone: hit.phone ?? undefined,
-                  website: hit.website ?? undefined,
-                  crmStatus: "nou",
-                  source: "google-places",
-                  tags: [
-                    presetId,
-                    "places",
-                    site ? "has-site" : "no-site",
-                    `opp-${score}`,
-                  ],
-                  score,
-                  metadata: {
-                    googlePlaceId: hit.placeId,
-                    mapsUrl: hit.mapsUrl,
-                    address: hit.address,
-                    rating: hit.rating,
-                    userRatingCount: hit.userRatingCount,
-                    types: hit.types,
-                    photoName: hit.photoName,
-                    photoUrl: hit.photoUrl,
-                    opportunity: {
-                      noWebsite: !site,
-                      scoredAt: new Date().toISOString(),
-                    },
-                    ...(pagespeed && !pagespeed.rawError
-                      ? {
-                          pagespeed: {
-                            ...pagespeed,
-                            checkedAt: new Date().toISOString(),
-                            checkedBy: "discover",
-                          },
-                        }
-                      : {}),
-                  },
-                });
-                didImport = true;
-                imported += 1;
-              } catch {
-                send({
-                  type: "error",
-                  message: `Nu am putut salva „${hit.name}” în CRM.`,
-                });
-              }
-            }
-
-            send({
-              type: "hit",
-              hit,
-              imported: didImport,
-              skipped: false,
-              score,
-              pagespeed:
-                pagespeed && !pagespeed.rawError ? pagespeed : null,
-            });
           }
 
           send({ type: "query_done", query, found: queryFound });
