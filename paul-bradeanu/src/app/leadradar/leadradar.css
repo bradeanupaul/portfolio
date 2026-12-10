@@ -1217,64 +1217,8 @@
   color: var(--lr-fg);
 }
 
-@keyframes lr-enter {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes lr-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-[data-lr-root] .lr-enter {
-  animation: lr-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-[data-lr-root] .lr-rise {
-  animation: lr-rise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-[data-lr-root] .lr-stat-row > :nth-child(1) { animation-delay: 0.08s; }
-[data-lr-root] .lr-stat-row > :nth-child(2) { animation-delay: 0.14s; }
-[data-lr-root] .lr-stat-row > :nth-child(3) { animation-delay: 0.2s; }
-[data-lr-root] .lr-stat-row > :nth-child(4) { animation-delay: 0.26s; }
-
-[data-lr-root] .lr-spend-grid > :nth-child(1) { animation-delay: 0.16s; }
-[data-lr-root] .lr-spend-grid > :nth-child(2) { animation-delay: 0.22s; }
-[data-lr-root] .lr-spend-grid > :nth-child(3) { animation-delay: 0.28s; }
-[data-lr-root] .lr-spend-grid > :nth-child(4) { animation-delay: 0.34s; }
-
-[data-lr-root] .lr-rise-group > :nth-child(1) { animation-delay: 0.1s; }
-[data-lr-root] .lr-rise-group > :nth-child(2) { animation-delay: 0.18s; }
-[data-lr-root] .lr-rise-group > :nth-child(3) { animation-delay: 0.26s; }
-[data-lr-root] .lr-rise-group > :nth-child(4) { animation-delay: 0.34s; }
-[data-lr-root] .lr-rise-group > :nth-child(5) { animation-delay: 0.42s; }
-[data-lr-root] .lr-rise-group > :nth-child(6) { animation-delay: 0.5s; }
-
-@media (prefers-reduced-motion: reduce) {
-  [data-lr-root] .lr-enter,
-  [data-lr-root] .lr-rise,
-  [data-lr-root] .lr-stat-row > *,
-  [data-lr-root] .lr-spend-grid > *,
-  [data-lr-root] .lr-rise-group > * {
-    animation-duration: 0.5s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.45s !important;
-  }
-}
+/* Card enter animations are handled by motion/react (Rise / CardMotion).
+   Do not add CSS transform animations here — they fight Framer and cause tremble. */
 
 /* Costs — journal + pricing. Separate flow boxes; the journal never collapses
    over the pricing block. */
@@ -1482,17 +1426,16 @@
   border-radius: 0.85rem;
   border: 1px solid transparent;
   background: color-mix(in srgb, var(--lr-chip-bg) 80%, transparent);
-  animation: lr-live-in 0.35s ease both;
+  /* Opacity-only — transform here fought Motion and made rows shiver. */
+  animation: lr-live-in 0.28s ease both;
 }
 
 @keyframes lr-live-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -1558,7 +1501,6 @@
   border: 1px solid var(--lr-line-soft);
   background: var(--lr-bg-raised);
   box-shadow: var(--lr-shadow);
-  animation: lr-live-in 0.4s ease both;
 }
 
 [data-lr-root][data-lr-theme="light"] .lr-discover-card {
@@ -1566,7 +1508,8 @@
 }
 
 [data-lr-root] .lr-discover-card.is-muted {
-  opacity: 0.62;
+  /* Opacity is driven by CardMotion so Motion doesn't fight this rule. */
+  filter: grayscale(0.12);
 }
 
 [data-lr-root] .lr-discover-card.is-saved {

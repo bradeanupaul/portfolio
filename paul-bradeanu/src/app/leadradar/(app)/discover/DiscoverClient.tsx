@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef } from "react";
 import { Select } from "@/components/leadradar/ui/Select";
-import { Rise } from "@/components/leadradar/ui/rise";
+import { CardMotion, Rise } from "@/components/leadradar/ui/rise";
 import {
   useDiscoverSession,
   type DiscoverResultRow,
@@ -83,8 +83,9 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
         </div>
       ) : null}
 
-      <Rise
-        delay={0.04}
+      <CardMotion
+        index={0}
+        baseDelay={0.03}
         className="lr-panel relative z-20 grid shrink-0 gap-4 overflow-visible p-4 lg:grid-cols-[1.1fr_1fr]"
       >
         <div className="space-y-3">
@@ -163,9 +164,9 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
             })}
           </div>
         </div>
-      </Rise>
+      </CardMotion>
 
-      <div className="flex shrink-0 flex-wrap items-center gap-3">
+      <Rise delay={0.08} className="flex shrink-0 flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={() => startSearch(placesReady)}
@@ -207,13 +208,15 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
             ) : null}
           </p>
         ) : null}
-      </div>
+      </Rise>
 
-      <Rise
-        delay={0.12}
-        className="grid min-h-[22rem] flex-1 gap-4 overflow-visible lg:grid-cols-[0.95fr_1.05fr]"
-      >
-        <section className="lr-panel lr-scroll-card min-h-0 p-0">
+      <div className="grid min-h-[22rem] flex-1 gap-4 overflow-visible lg:grid-cols-[0.95fr_1.05fr]">
+        <CardMotion
+          as="section"
+          index={1}
+          baseDelay={0.06}
+          className="lr-panel lr-scroll-card min-h-0 p-0"
+        >
           <header className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--lr-line-soft)] px-4 py-3">
             <div className="flex items-center gap-2">
               <span className={`lr-live-pulse ${running ? "is-on" : ""}`}>
@@ -252,9 +255,14 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
               <div ref={logEndRef} />
             </div>
           </div>
-        </section>
+        </CardMotion>
 
-        <section className="lr-panel lr-scroll-card min-h-0 p-0">
+        <CardMotion
+          as="section"
+          index={2}
+          baseDelay={0.06}
+          className="lr-panel lr-scroll-card min-h-0 p-0"
+        >
           <header className="shrink-0 border-b border-[var(--lr-line-soft)] px-4 py-3">
             <div className="flex items-center justify-between gap-3">
               <h2 className="lr-section-title">Rezultate</h2>
@@ -275,16 +283,17 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
                 Încă nimic — pornește o căutare.
               </li>
             ) : (
-              rankedResults.map((row) => (
+              rankedResults.map((row, index) => (
                 <ResultCard
                   key={`${row.hit.placeId}-${row.reason ?? "ok"}`}
                   row={row}
+                  index={index}
                 />
               ))
             )}
           </ul>
-        </section>
-      </Rise>
+        </CardMotion>
+      </div>
     </div>
   );
 }
@@ -298,14 +307,24 @@ function stageLabel(stage: string | null, running: boolean): string {
   return "";
 }
 
-function ResultCard({ row }: { row: DiscoverResultRow }) {
+function ResultCard({
+  row,
+  index = 0,
+}: {
+  row: DiscoverResultRow;
+  index?: number;
+}) {
   const site = normalizeWebsiteUrl(row.hit.website);
   const psi = row.pagespeed?.scores;
   const reportHref = site ? pagespeedReportUrl(site) : null;
   const muted = row.ignored || row.skipped;
 
   return (
-    <li
+    <CardMotion
+      as="li"
+      index={Math.min(index, 10)}
+      baseDelay={0.02}
+      opacity={muted ? 0.62 : 1}
       className={`lr-discover-card ${muted ? "is-muted" : ""} ${row.imported ? "is-saved" : ""}`}
     >
       <div className="lr-discover-card-media">
@@ -407,7 +426,7 @@ function ResultCard({ row }: { row: DiscoverResultRow }) {
           </div>
         ) : null}
       </div>
-    </li>
+    </CardMotion>
   );
 }
 

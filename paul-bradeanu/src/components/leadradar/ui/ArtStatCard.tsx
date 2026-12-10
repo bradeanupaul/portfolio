@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
-import { riseTransition } from "@/components/leadradar/ui/rise";
+import { CardMotion } from "@/components/leadradar/ui/rise";
 
 type ArtStatCardProps = {
   image: string;
@@ -19,13 +18,7 @@ export function ArtStatCard({
   index = 0,
 }: ArtStatCardProps) {
   return (
-    <motion.div
-      className="lr-art-stat lr-rise"
-      style={{ animationDelay: `${0.08 + index * 0.06}s` }}
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={riseTransition(0.08 + index * 0.06)}
-    >
+    <CardMotion className="lr-art-stat" index={index} baseDelay={0.06}>
       <div className="lr-art-stat-body">
         <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]">
           {label}
@@ -46,6 +39,6 @@ export function ArtStatCard({
         <img src={image} alt="" loading="lazy" decoding="async" />
         <span className="lr-art-stat-glow" />
       </div>
-    </motion.div>
+    </CardMotion>
   );
 }

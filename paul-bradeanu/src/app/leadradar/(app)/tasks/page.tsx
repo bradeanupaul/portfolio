@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CalendarClock } from "lucide-react";
 import { PageHeader } from "@/components/leadradar/PageHeader";
-import { Rise } from "@/components/leadradar/ui/rise";
+import { CardMotion, Rise } from "@/components/leadradar/ui/rise";
 import { listBusinesses } from "@/lib/leadradar/store";
 
 export const instant = false;
@@ -41,8 +41,9 @@ export default async function LeadRadarTasksPage() {
           </p>
         </Rise>
       ) : (
-        <Rise delay={0.08} className="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
+        <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
           <TaskList
+            index={0}
             title="De contactat"
             hint="Status Nou sau Contactat"
             empty="Nimeni în Nou / Contactat"
@@ -53,6 +54,7 @@ export default async function LeadRadarTasksPage() {
             }))}
           />
           <TaskList
+            index={1}
             title="Programate"
             hint="Follow-up setat pe lead"
             empty="Niciun follow-up setat"
@@ -62,7 +64,7 @@ export default async function LeadRadarTasksPage() {
               meta: String(b.metadata?.nextFollowUp ?? ""),
             }))}
           />
-        </Rise>
+        </div>
       )}
     </div>
   );
@@ -73,14 +75,21 @@ function TaskList({
   hint,
   empty,
   items,
+  index = 0,
 }: {
   title: string;
   hint: string;
   empty: string;
   items: { id: string; title: string; meta: string }[];
+  index?: number;
 }) {
   return (
-    <section className="lr-panel lr-scroll-card min-h-0 p-0">
+    <CardMotion
+      as="section"
+      index={index}
+      baseDelay={0.06}
+      className="lr-panel lr-scroll-card min-h-0 p-0"
+    >
       <header className="shrink-0 border-b border-[var(--lr-line-soft)] px-4 py-3.5">
         <h2 className="lr-section-title">{title}</h2>
         <p className="lr-section-hint">{hint}</p>
@@ -105,6 +114,6 @@ function TaskList({
           ))
         )}
       </ul>
-    </section>
+    </CardMotion>
   );
 }

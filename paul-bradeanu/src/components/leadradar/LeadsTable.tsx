@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { Plus, Search, Trash2 } from "lucide-react";
 import {
@@ -13,7 +12,7 @@ import {
 import type { Business } from "@/lib/leadradar/types";
 import { useLeadsSession } from "@/components/leadradar/session";
 import { Select } from "@/components/leadradar/ui/Select";
-import { riseTransition } from "@/components/leadradar/ui/rise";
+import { CardMotion, Rise } from "@/components/leadradar/ui/rise";
 import { cn } from "@/lib/utils";
 
 type LeadsTableProps = {
@@ -132,14 +131,11 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
   }
 
   return (
-    <motion.div
-      className="lr-rise flex min-h-0 flex-1 flex-col gap-4 overflow-visible"
-      style={{ animationDelay: "0.06s" }}
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={riseTransition(0.06)}
-    >
-      <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-visible">
+      <Rise
+        delay={0.05}
+        className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
         <div className="relative max-w-md flex-1">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--lr-muted)]"
@@ -186,7 +182,7 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
             Adaugă prospect
           </button>
         </div>
-      </div>
+      </Rise>
       {error ? (
         <p
           className="rounded-full bg-[rgba(251,113,133,0.14)] px-4 py-2 text-sm text-[var(--lr-danger)]"
@@ -195,7 +191,7 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
           {error}
         </p>
       ) : null}
-      <div className="lr-panel-flush lr-scroll-card min-h-0 flex-1">
+      <Rise delay={0.1} className="lr-panel-flush lr-scroll-card min-h-0 flex-1">
         <div className="lr-scroll-card-body overflow-x-auto">
           <table className="min-w-full text-left text-sm">
             <thead className="sticky top-0 z-[1] bg-[var(--lr-bg-raised)] text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]">
@@ -224,9 +220,12 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
                   </td>
                 </tr>
               ) : (
-                filtered.map((lead) => (
-                  <tr
+                filtered.map((lead, index) => (
+                  <CardMotion
                     key={lead.id}
+                    as="tr"
+                    index={Math.min(index, 14)}
+                    baseDelay={0.14}
                     className="border-t border-[var(--lr-line-soft)] transition hover:bg-[var(--lr-accent-soft)]/50"
                   >
                     <td className="px-4 py-3.5">
@@ -271,13 +270,13 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
                         <Trash2 className="h-4 w-4" strokeWidth={2.1} />
                       </button>
                     </td>
-                  </tr>
+                  </CardMotion>
                 ))
               )}
             </tbody>
           </table>
         </div>
-      </div>
-    </motion.div>
+      </Rise>
+    </div>
   );
 }

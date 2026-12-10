@@ -7,12 +7,11 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
-import { motion } from "motion/react";
 import { useMemo, type ComponentType } from "react";
 import { useCostsSession } from "@/components/leadradar/session";
 import { ArtStatCard } from "@/components/leadradar/ui/ArtStatCard";
 import { DateField } from "@/components/leadradar/ui/DateField";
-import { Rise, riseTransition } from "@/components/leadradar/ui/rise";
+import { CardMotion, Rise } from "@/components/leadradar/ui/rise";
 import { Select } from "@/components/leadradar/ui/Select";
 import {
   AI_ACTION_HINTS,
@@ -150,13 +149,13 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
         />
       </section>
 
-      <Rise delay={0.1} className="shrink-0 overflow-visible">
-        <div className="mb-3">
+      <div className="shrink-0 overflow-visible">
+        <Rise delay={0.1} className="mb-3">
           <h2 className="lr-section-title">Unde s-au dus banii</h2>
           <p className="lr-section-hint">
             Cost pe tip de acțiune, după tarifele Gemini din listă
           </p>
-        </div>
+        </Rise>
         {totals.byAction.length === 0 ? (
           <p className="px-1 py-4 text-sm text-[var(--lr-muted)]">
             Nicio cheltuială pe filtrul ăsta.
@@ -167,13 +166,11 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
               const key = row.key as AiAction;
               const Icon = ACTION_ICONS[key] ?? Sparkles;
               return (
-                <motion.article
+                <CardMotion
                   key={row.key}
-                  className="lr-spend-card lr-rise"
-                  style={{ animationDelay: `${0.16 + index * 0.06}s` }}
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={riseTransition(0.16 + index * 0.06)}
+                  className="lr-spend-card"
+                  index={index}
+                  baseDelay={0.12}
                 >
                   <div className="lr-spend-card-top">
                     <div className="flex min-w-0 items-center gap-3">
@@ -205,12 +202,12 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
                       <strong>{row.output.toLocaleString("ro-RO")}</strong>
                     </span>
                   </div>
-                </motion.article>
+                </CardMotion>
               );
             })}
           </div>
         )}
-      </Rise>
+      </div>
 
       <div className="lr-costs-foot">
       <Rise delay={0.18} className="lr-journal">

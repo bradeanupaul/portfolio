@@ -10,6 +10,7 @@ import {
   type CrmStatus,
 } from "@/lib/leadradar/crm-status";
 import type { Business } from "@/lib/leadradar/types";
+import { CardMotion } from "@/components/leadradar/ui/rise";
 
 const ORDER_KEY = "leadradar.pipeline.columnOrder";
 
@@ -127,7 +128,7 @@ export function PipelineBoard({ businesses }: PipelineBoardProps) {
   return (
     <LayoutGroup>
       <div className="lr-pipeline">
-        {order.map((status) => {
+        {order.map((status, colIndex) => {
           const colItems = byStatus[status] ?? [];
           const colActive =
             overCol === status &&
@@ -135,8 +136,11 @@ export function PipelineBoard({ businesses }: PipelineBoardProps) {
             !(drag?.type === "column" && drag.status === status);
 
           return (
-            <section
+            <CardMotion
               key={status}
+              as="section"
+              index={colIndex}
+              baseDelay={0.05}
               className="lr-pipe-col"
               data-over={colActive || undefined}
               data-dragging={
@@ -301,7 +305,7 @@ export function PipelineBoard({ businesses }: PipelineBoardProps) {
                   <li className="lr-pipe-gap" />
                 ) : null}
               </ul>
-            </section>
+            </CardMotion>
           );
         })}
       </div>
