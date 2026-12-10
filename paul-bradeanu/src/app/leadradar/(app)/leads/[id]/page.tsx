@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, MessageCircle } from "lucide-react";
 import { LeadAiPanel } from "@/components/leadradar/LeadAiPanel";
+import { Rise } from "@/components/leadradar/ui/rise";
 import { LeadDetailForm } from "@/components/leadradar/LeadDetailForm";
 import { LeadNotesPanel } from "@/components/leadradar/LeadNotesPanel";
 import { LeadPlacePhoto } from "@/components/leadradar/LeadPlacePhoto";
@@ -66,6 +67,7 @@ export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
         Înapoi la listă
       </Link>
 
+      <Rise delay={0.04}>
       <header className="lr-panel lr-lead-hero">
         {photoUrl ? <LeadPlacePhoto src={photoUrl} alt={photoAlt} /> : null}
         <div className="lr-lead-hero-body">
@@ -121,7 +123,9 @@ export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
           ) : null}
         </div>
       </header>
+      </Rise>
 
+      <Rise delay={0.1}>
       <section className="lr-panel lr-duo relative z-20" aria-label="Contact și editare">
         <div className="min-w-0">
           <h2 className="lr-section-title">Contact</h2>
@@ -186,13 +190,17 @@ export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
         </div>
         <LeadDetailForm lead={lead} />
       </section>
+      </Rise>
 
+      <Rise delay={0.16}>
       <LeadAiPanel
         lead={lead}
         pagespeedReady={isPageSpeedConfigured()}
         outreachReady={isGeminiConfigured("OUTREACH")}
       />
+      </Rise>
 
+      <Rise delay={0.22}>
       <section className="lr-panel lr-panel-quiet lr-duo" aria-label="Note și istoric">
         <LeadNotesPanel businessId={lead.id} initialNotes={notes} />
         <div className="min-w-0">
@@ -218,6 +226,7 @@ export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
           )}
         </div>
       </section>
+      </Rise>
     </div>
   );
 }

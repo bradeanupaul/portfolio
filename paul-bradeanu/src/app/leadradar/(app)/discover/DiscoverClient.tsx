@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef } from "react";
 import { Select } from "@/components/leadradar/ui/Select";
+import { Rise } from "@/components/leadradar/ui/rise";
 import {
   useDiscoverSession,
   type DiscoverResultRow,
@@ -82,7 +83,10 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
         </div>
       ) : null}
 
-      <div className="lr-panel relative z-20 grid gap-4 overflow-visible p-4 lg:grid-cols-[1.1fr_1fr]">
+      <Rise
+        delay={0.04}
+        className="lr-panel relative z-20 grid shrink-0 gap-4 overflow-visible p-4 lg:grid-cols-[1.1fr_1fr]"
+      >
         <div className="space-y-3">
           <Select
             label="Tip căutare"
@@ -159,9 +163,9 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
             })}
           </div>
         </div>
-      </div>
+      </Rise>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex shrink-0 flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={() => startSearch(placesReady)}
@@ -205,7 +209,10 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
         ) : null}
       </div>
 
-      <div className="grid min-h-[22rem] flex-1 gap-4 lg:grid-cols-[0.95fr_1.05fr]">
+      <Rise
+        delay={0.12}
+        className="grid min-h-[22rem] flex-1 gap-4 overflow-visible lg:grid-cols-[0.95fr_1.05fr]"
+      >
         <section className="lr-panel lr-scroll-card min-h-0 p-0">
           <header className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--lr-line-soft)] px-4 py-3">
             <div className="flex items-center gap-2">
@@ -262,7 +269,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
               Scor mare = interes mare
             </p>
           </header>
-          <ul className="lr-scroll-card-body space-y-2.5 p-3">
+          <ul className="lr-scroll-card-body lr-shadow-inset space-y-3">
             {rankedResults.length === 0 ? (
               <li className="rounded-2xl border border-dashed border-[var(--lr-line)] px-4 py-12 text-center text-sm text-[var(--lr-muted)]">
                 Încă nimic — pornește o căutare.
@@ -277,7 +284,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
             )}
           </ul>
         </section>
-      </div>
+      </Rise>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/leadradar/PageHeader";
 import { ArtStatCard } from "@/components/leadradar/ui/ArtStatCard";
+import { RiseGroup, RiseItem } from "@/components/leadradar/ui/rise";
 import {
   CRM_STATUSES,
   CRM_STATUS_LABELS,
@@ -40,26 +41,30 @@ export default async function LeadRadarOverviewPage() {
         }
       />
 
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="lr-stat-row grid gap-4 overflow-visible sm:grid-cols-2 lg:grid-cols-4">
         <ArtStatCard
+          index={0}
           image="/leadradar/lr-dash-prospects.jpg"
           label="Prospecte"
           value={String(businesses.length)}
           hint="Total în CRM"
         />
         <ArtStatCard
+          index={1}
           image="/leadradar/lr-dash-score.jpg"
           label="Scor ≥ 70"
           value={String(highPriority)}
           hint="Prioritate înaltă"
         />
         <ArtStatCard
+          index={2}
           image="/leadradar/lr-dash-website.jpg"
           label="Fără website"
           value={String(noWebsite)}
           hint="Oportunitate site"
         />
         <ArtStatCard
+          index={3}
           image="/leadradar/lr-dash-new.jpg"
           label="Status Nou"
           value={String(byStatus.nou ?? 0)}
@@ -67,8 +72,9 @@ export default async function LeadRadarOverviewPage() {
         />
       </section>
 
-      <section className="grid gap-4 lg:grid-cols-5">
-        <div className="lr-panel p-5 lg:col-span-2">
+      <RiseGroup className="grid gap-4 lg:grid-cols-5">
+        <RiseItem className="h-full lg:col-span-2">
+        <div className="lr-panel h-full p-5">
           <div className="mb-4">
             <h2 className="lr-section-title">Distribuție pe status</h2>
             <p className="lr-section-hint">Câte prospecte sunt în fiecare etapă</p>
@@ -93,8 +99,10 @@ export default async function LeadRadarOverviewPage() {
             })}
           </ul>
         </div>
+        </RiseItem>
 
-        <div className="lr-panel p-5 lg:col-span-3">
+        <RiseItem className="h-full lg:col-span-3">
+        <div className="lr-panel h-full p-5">
           <div className="mb-3 flex items-start justify-between gap-3">
             <div>
               <h2 className="lr-section-title">Ultimele actualizări</h2>
@@ -133,7 +141,8 @@ export default async function LeadRadarOverviewPage() {
             )}
           </ul>
         </div>
-      </section>
+        </RiseItem>
+      </RiseGroup>
     </div>
   );
 }

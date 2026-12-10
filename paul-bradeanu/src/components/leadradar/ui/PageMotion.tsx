@@ -1,19 +1,24 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+import { riseEase } from "@/components/leadradar/ui/rise";
 
-export function PageMotion({ children }: { children: React.ReactNode }) {
+export function PageMotion({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+
   return (
-    <motion.div
-      key={pathname}
-      className="flex h-full min-h-0 flex-col"
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
+    <MotionConfig reducedMotion="never">
+      <motion.div
+        key={pathname}
+        className="lr-enter flex h-full min-h-0 flex-col"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: riseEase }}
+      >
+        {children}
+      </motion.div>
+    </MotionConfig>
   );
 }

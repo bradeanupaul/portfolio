@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CalendarClock } from "lucide-react";
 import { PageHeader } from "@/components/leadradar/PageHeader";
+import { Rise } from "@/components/leadradar/ui/rise";
 import { listBusinesses } from "@/lib/leadradar/store";
 
 export const instant = false;
@@ -27,7 +28,7 @@ export default async function LeadRadarTasksPage() {
       />
 
       {followUps.length === 0 && needsContact.length === 0 ? (
-        <div className="lr-panel border-dashed px-6 py-16 text-center">
+        <Rise delay={0.06} className="lr-panel border-dashed px-6 py-16 text-center">
           <CalendarClock
             className="mx-auto mb-4 h-7 w-7 text-[var(--lr-accent-hover)]"
             aria-hidden
@@ -38,9 +39,9 @@ export default async function LeadRadarTasksPage() {
             Setează un follow-up pe un prospect sau mută statusul în Nou /
             Contactat.
           </p>
-        </div>
+        </Rise>
       ) : (
-        <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
+        <Rise delay={0.08} className="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
           <TaskList
             title="De contactat"
             hint="Status Nou sau Contactat"
@@ -61,7 +62,7 @@ export default async function LeadRadarTasksPage() {
               meta: String(b.metadata?.nextFollowUp ?? ""),
             }))}
           />
-        </div>
+        </Rise>
       )}
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { Plus, Search, Trash2 } from "lucide-react";
 import {
@@ -12,6 +13,7 @@ import {
 import type { Business } from "@/lib/leadradar/types";
 import { useLeadsSession } from "@/components/leadradar/session";
 import { Select } from "@/components/leadradar/ui/Select";
+import { riseTransition } from "@/components/leadradar/ui/rise";
 import { cn } from "@/lib/utils";
 
 type LeadsTableProps = {
@@ -130,7 +132,13 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden">
+    <motion.div
+      className="lr-rise flex min-h-0 flex-1 flex-col gap-4 overflow-visible"
+      style={{ animationDelay: "0.06s" }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={riseTransition(0.06)}
+    >
       <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative max-w-md flex-1">
           <Search
@@ -270,6 +278,6 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
           </table>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

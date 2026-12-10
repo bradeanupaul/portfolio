@@ -19,6 +19,8 @@
   --lr-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.35);
   --lr-shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(37, 140, 255, 0.06);
   --lr-glow: 0 0 48px rgba(37, 140, 255, 0.12);
+  --lr-gutter: 20px;
+  --lr-gutter-b: 32px;
   --lr-font: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
   --lr-display: var(--font-syne), Syne, var(--lr-font);
 
@@ -552,12 +554,18 @@
 
 @media (min-width: 1280px) {
   [data-lr-root] .lr-art-stat {
-    grid-template-columns: minmax(0, 1fr) 8rem;
+    grid-template-columns: minmax(0, 1fr) 7rem;
     min-height: 8.5rem;
   }
 
   [data-lr-root] .lr-art-stat-media {
     min-height: 8.5rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  [data-lr-root] .lr-art-stat {
+    grid-template-columns: minmax(0, 1fr) 8rem;
   }
 }
 
@@ -996,26 +1004,39 @@
   }
 }
 
-/* Page fill + internal scroll cards */
+/* Page fill + internal scroll cards.
+   Box-shadow is clipped by any ancestor overflow. The gutter lives INSIDE
+   the scrollport (padding), so shadows paint before the clip edge. */
 [data-lr-root] .lr-page {
   display: flex;
   min-height: 0;
+  min-width: 0;
   flex: 1;
   flex-direction: column;
   gap: 1rem;
   overflow: hidden;
+  padding: 0 var(--lr-gutter) var(--lr-gutter-b);
+}
+
+/* Pages whose content already scrolls in .lr-page-scroll must not add a second
+   inset, and must not pull that scroller outside the clip edge. */
+[data-lr-root] .lr-page:has(> .lr-page-scroll) {
+  padding: 0;
+}
+
+[data-lr-root] .lr-page:has(> .lr-page-scroll) > header {
+  padding-inline: var(--lr-gutter);
 }
 
 [data-lr-root] .lr-page-scroll {
   display: flex;
   min-height: 0;
+  min-width: 0;
   flex: 1;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.25rem;
   overflow: auto;
-  overflow-x: hidden;
-  padding: 0.35rem 0.55rem 0.85rem 0.15rem;
-  margin: -0.35rem -0.15rem -0.35rem 0;
+  padding: var(--lr-gutter) var(--lr-gutter) var(--lr-gutter-b);
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--lr-accent) 45%, transparent)
@@ -1023,19 +1044,22 @@
 }
 
 [data-lr-root] .lr-page-scroll::-webkit-scrollbar,
-[data-lr-root] .lr-scroll-card-body::-webkit-scrollbar {
+[data-lr-root] .lr-scroll-card-body::-webkit-scrollbar,
+[data-lr-root] .lr-journal-body::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 [data-lr-root] .lr-page-scroll::-webkit-scrollbar-thumb,
-[data-lr-root] .lr-scroll-card-body::-webkit-scrollbar-thumb {
+[data-lr-root] .lr-scroll-card-body::-webkit-scrollbar-thumb,
+[data-lr-root] .lr-journal-body::-webkit-scrollbar-thumb {
   border-radius: 999px;
   background: color-mix(in srgb, var(--lr-accent) 40%, transparent);
 }
 
 [data-lr-root] .lr-page-scroll::-webkit-scrollbar-track,
-[data-lr-root] .lr-scroll-card-body::-webkit-scrollbar-track {
+[data-lr-root] .lr-scroll-card-body::-webkit-scrollbar-track,
+[data-lr-root] .lr-journal-body::-webkit-scrollbar-track {
   background: transparent;
 }
 
@@ -1043,31 +1067,41 @@
   display: flex;
   min-height: 0;
   flex-direction: column;
-  overflow: visible;
+  overflow: hidden;
+  border-radius: 1.35rem;
 }
 
 [data-lr-root] .lr-scroll-card-body {
   min-height: 0;
   flex: 1;
   overflow: auto;
-  overflow-x: auto;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--lr-accent) 45%, transparent)
     transparent;
-  border-radius: 0 0 1.25rem 1.25rem;
 }
 
 [data-lr-root] .lr-panel.lr-scroll-card,
 [data-lr-root] .lr-panel-flush.lr-scroll-card {
+  overflow: hidden;
+}
+
+/* Padding on a scrollport that contains elevated cards (discover results, pipeline). */
+[data-lr-root] .lr-shadow-inset {
+  padding: var(--lr-gutter);
+  padding-bottom: var(--lr-gutter-b);
+}
+
+[data-lr-root] .lr-stat-row,
+[data-lr-root] .lr-spend-grid,
+[data-lr-root] .lr-costs-foot {
   overflow: visible;
 }
 
 [data-lr-root] .lr-spend-grid {
   display: grid;
-  gap: 0.75rem;
+  gap: 1rem;
   grid-template-columns: 1fr;
   overflow: visible;
-  padding: 0.2rem;
 }
 
 @media (min-width: 640px) {
@@ -1086,24 +1120,38 @@
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  container-type: inline-size;
   border-radius: 1.15rem;
-  border: 1px solid var(--lr-line-soft);
-  background:
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--lr-accent-soft) 55%, var(--lr-bg-raised)),
-      var(--lr-bg-raised)
-    );
+  border: 1px solid var(--lr-line);
+  background-color: var(--lr-bg-raised);
+  background-image: none;
   padding: 1rem 1.05rem 1.05rem;
-  box-shadow: 0 1px 2px rgba(15, 40, 80, 0.04),
-    0 8px 20px rgba(15, 40, 80, 0.06);
+  box-shadow: var(--lr-shadow);
+}
+
+[data-lr-root][data-lr-theme="light"] .lr-spend-card {
+  background-color: #ffffff;
 }
 
 [data-lr-root] .lr-spend-card-top {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.45rem;
+}
+
+[data-lr-root] .lr-spend-card-top > :first-child {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@container (min-width: 340px) {
+  [data-lr-root] .lr-spend-card-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
 }
 
 [data-lr-root] .lr-spend-icon {
@@ -1122,6 +1170,8 @@
   font-size: 1.05rem;
   font-weight: 750;
   letter-spacing: -0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   color: var(--lr-accent-hover);
 }
@@ -1137,8 +1187,18 @@
   flex-direction: column;
   gap: 0.15rem;
   border-radius: 0.75rem;
-  background: var(--lr-chip-bg);
+  border: 1px solid var(--lr-line-soft);
+  background: transparent;
   padding: 0.45rem 0.55rem;
+}
+
+[data-lr-root][data-lr-theme="light"] .lr-spend-meta span {
+  background: #ffffff;
+  border-color: rgba(15, 40, 80, 0.08);
+}
+
+[data-lr-root][data-lr-theme="dark"] .lr-spend-meta span {
+  background: rgba(255, 255, 255, 0.04);
 }
 
 [data-lr-root] .lr-spend-meta em {
@@ -1155,6 +1215,161 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--lr-fg);
+}
+
+@keyframes lr-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-lr-root] .lr-enter {
+  animation: lr-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-lr-root] .lr-rise {
+  animation: lr-rise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-lr-root] .lr-stat-row > :nth-child(1) { animation-delay: 0.08s; }
+[data-lr-root] .lr-stat-row > :nth-child(2) { animation-delay: 0.14s; }
+[data-lr-root] .lr-stat-row > :nth-child(3) { animation-delay: 0.2s; }
+[data-lr-root] .lr-stat-row > :nth-child(4) { animation-delay: 0.26s; }
+
+[data-lr-root] .lr-spend-grid > :nth-child(1) { animation-delay: 0.16s; }
+[data-lr-root] .lr-spend-grid > :nth-child(2) { animation-delay: 0.22s; }
+[data-lr-root] .lr-spend-grid > :nth-child(3) { animation-delay: 0.28s; }
+[data-lr-root] .lr-spend-grid > :nth-child(4) { animation-delay: 0.34s; }
+
+[data-lr-root] .lr-rise-group > :nth-child(1) { animation-delay: 0.1s; }
+[data-lr-root] .lr-rise-group > :nth-child(2) { animation-delay: 0.18s; }
+[data-lr-root] .lr-rise-group > :nth-child(3) { animation-delay: 0.26s; }
+[data-lr-root] .lr-rise-group > :nth-child(4) { animation-delay: 0.34s; }
+[data-lr-root] .lr-rise-group > :nth-child(5) { animation-delay: 0.42s; }
+[data-lr-root] .lr-rise-group > :nth-child(6) { animation-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-lr-root] .lr-enter,
+  [data-lr-root] .lr-rise,
+  [data-lr-root] .lr-stat-row > *,
+  [data-lr-root] .lr-spend-grid > *,
+  [data-lr-root] .lr-rise-group > * {
+    animation-duration: 0.5s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.45s !important;
+  }
+}
+
+/* Costs — journal + pricing. Separate flow boxes; the journal never collapses
+   over the pricing block. */
+[data-lr-root] .lr-costs-foot {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+  overflow: visible;
+}
+
+[data-lr-root] .lr-journal {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: clamp(16rem, 36vh, 22rem);
+  overflow: hidden;
+  border-radius: 1.35rem;
+  border: 1px solid var(--lr-line);
+  background-color: var(--lr-bg-raised);
+  background-image: none;
+  box-shadow: var(--lr-shadow);
+}
+
+[data-lr-root][data-lr-theme="light"] .lr-journal,
+[data-lr-root][data-lr-theme="light"] .lr-formula {
+  background-color: #ffffff;
+}
+
+[data-lr-root] .lr-journal-head {
+  flex: 0 0 auto;
+  padding: 1rem 1.2rem 0.9rem;
+  border-bottom: 1px solid var(--lr-line-soft);
+}
+
+[data-lr-root] .lr-journal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--lr-accent) 45%, transparent)
+    transparent;
+}
+
+[data-lr-root] .lr-journal-body thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--lr-bg-raised);
+  box-shadow: inset 0 -1px 0 var(--lr-line-soft);
+}
+
+[data-lr-root][data-lr-theme="light"] .lr-journal-body thead th {
+  background: #ffffff;
+}
+
+[data-lr-root] .lr-journal-body tbody tr:hover {
+  background: color-mix(in srgb, var(--lr-accent-soft) 55%, transparent);
+}
+
+[data-lr-root] .lr-formula {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  border-radius: 1.35rem;
+  border: 1px solid var(--lr-line);
+  background-color: var(--lr-bg-raised);
+  background-image: none;
+  box-shadow: var(--lr-shadow);
+  padding: 1.15rem 1.3rem 1.3rem;
+}
+
+[data-lr-root] .lr-formula-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-lr-root] .lr-formula-list li {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--lr-line-soft);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--lr-muted);
+}
+
+[data-lr-root] .lr-formula-list li:first-child {
+  border-top: 0;
+  padding-top: 0.15rem;
 }
 
 /* —— Discover —— */

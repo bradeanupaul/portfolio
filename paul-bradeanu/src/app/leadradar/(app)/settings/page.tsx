@@ -1,4 +1,5 @@
 import { PageHeader } from "@/components/leadradar/PageHeader";
+import { RiseGroup, RiseItem } from "@/components/leadradar/ui/rise";
 import { isLeadRadarAuthConfigured } from "@/lib/leadradar/auth";
 import { leadRadarStoreMode } from "@/lib/leadradar/store";
 
@@ -16,34 +17,46 @@ export default function LeadRadarSettingsPage() {
         subtitle="Starea serviciilor. Secretele stau doar în Vercel / .env."
       />
 
-      <dl className="grid gap-3 sm:grid-cols-2">
-        <SettingRow
-          label="Bază de date"
-          value={mode === "demo" ? "Local (memorie)" : "Cloud"}
-        />
-        <SettingRow
-          label="Login admin"
-          value={authConfigured ? "Configurat" : "Lipsesc variabile .env"}
-        />
-        <SettingRow
-          label="Chei Gemini"
-          value={
-            process.env.GEMINI_API_KEY_OUTREACH || process.env.GEMINI_API_KEY
-              ? "Setate"
-              : "Lipsă"
-          }
-        />
-        <SettingRow
-          label="Places / PageSpeed"
-          value={
-            process.env.GOOGLE_PLACES_API_KEY || process.env.PAGESPEED_API_KEY
-              ? "Setate"
-              : "Lipsă"
-          }
-        />
-        <SettingRow label="Worker" value="Vezi statusul live în sidebar" />
-        <SettingRow label="Indexare" value="noindex pe /leadradar" />
-      </dl>
+      <RiseGroup className="grid gap-4 sm:grid-cols-2">
+        <RiseItem>
+          <SettingRow
+            label="Bază de date"
+            value={mode === "demo" ? "Local (memorie)" : "Cloud"}
+          />
+        </RiseItem>
+        <RiseItem>
+          <SettingRow
+            label="Login admin"
+            value={authConfigured ? "Configurat" : "Lipsesc variabile .env"}
+          />
+        </RiseItem>
+        <RiseItem>
+          <SettingRow
+            label="Chei Gemini"
+            value={
+              process.env.GEMINI_API_KEY_OUTREACH || process.env.GEMINI_API_KEY
+                ? "Setate"
+                : "Lipsă"
+            }
+          />
+        </RiseItem>
+        <RiseItem>
+          <SettingRow
+            label="Places / PageSpeed"
+            value={
+              process.env.GOOGLE_PLACES_API_KEY || process.env.PAGESPEED_API_KEY
+                ? "Setate"
+                : "Lipsă"
+            }
+          />
+        </RiseItem>
+        <RiseItem>
+          <SettingRow label="Worker" value="Vezi statusul live în sidebar" />
+        </RiseItem>
+        <RiseItem>
+          <SettingRow label="Indexare" value="noindex pe /leadradar" />
+        </RiseItem>
+      </RiseGroup>
     </div>
   );
 }

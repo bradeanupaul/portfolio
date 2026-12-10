@@ -7,10 +7,12 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
+import { motion } from "motion/react";
 import { useMemo, type ComponentType } from "react";
 import { useCostsSession } from "@/components/leadradar/session";
 import { ArtStatCard } from "@/components/leadradar/ui/ArtStatCard";
 import { DateField } from "@/components/leadradar/ui/DateField";
+import { Rise, riseTransition } from "@/components/leadradar/ui/rise";
 import { Select } from "@/components/leadradar/ui/Select";
 import {
   AI_ACTION_HINTS,
@@ -89,7 +91,10 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
 
   return (
     <div className="lr-page-scroll">
-      <div className="lr-panel relative z-30 grid shrink-0 gap-3 overflow-visible p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Rise
+        delay={0.04}
+        className="lr-panel relative z-30 grid shrink-0 gap-3 overflow-visible p-4 sm:grid-cols-2 lg:grid-cols-4"
+      >
         <DateField label="De la" value={from} onChange={setFrom} />
         <DateField label="Până la" value={to} onChange={setTo} />
         <Select
@@ -112,28 +117,32 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
           className="relative z-[70]"
           options={modelOptions}
         />
-      </div>
+      </Rise>
 
-      <section className="relative z-0 grid shrink-0 gap-3 px-0.5 py-1 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="lr-stat-row relative z-0 grid shrink-0 gap-4 overflow-visible sm:grid-cols-2 lg:grid-cols-4">
         <ArtStatCard
+          index={0}
           image={STAT_ART.calls}
           label="Apeluri AI"
           value={String(totals.calls)}
           hint="În filtrul curent"
         />
         <ArtStatCard
+          index={1}
           image={STAT_ART.input}
           label="Tokeni input"
           value={totals.input.toLocaleString("ro-RO")}
           hint="Prompt + context"
         />
         <ArtStatCard
+          index={2}
           image={STAT_ART.output}
           label="Tokeni output"
           value={totals.output.toLocaleString("ro-RO")}
           hint="Răspuns generat"
         />
         <ArtStatCard
+          index={3}
           image={STAT_ART.cost}
           label="Cost total"
           value={formatUsd(totals.cost)}
@@ -141,8 +150,8 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
         />
       </section>
 
-      <section className="shrink-0 px-0.5 py-1">
-        <div className="mb-3 px-1">
+      <Rise delay={0.1} className="shrink-0 overflow-visible">
+        <div className="mb-3">
           <h2 className="lr-section-title">Unde s-au dus banii</h2>
           <p className="lr-section-hint">
             Cost pe tip de acțiune, după tarifele Gemini din listă
@@ -154,29 +163,34 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
           </p>
         ) : (
           <div className="lr-spend-grid">
-            {totals.byAction.map((row) => {
+            {totals.byAction.map((row, index) => {
               const key = row.key as AiAction;
               const Icon = ACTION_ICONS[key] ?? Sparkles;
               return (
-                <article key={row.key} className="lr-spend-card">
+                <motion.article
+                  key={row.key}
+                  className="lr-spend-card lr-rise"
+                  style={{ animationDelay: `${0.16 + index * 0.06}s` }}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={riseTransition(0.16 + index * 0.06)}
+                >
                   <div className="lr-spend-card-top">
-                    <div className="flex min-w-0 items-start gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
                       <span className="lr-spend-icon">
                         <Icon className="h-4 w-4" strokeWidth={2.2} />
                       </span>
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold">
-                          {AI_ACTION_LABELS[key]}
-                        </p>
-                        <p className="mt-0.5 text-xs leading-relaxed text-[var(--lr-muted)]">
-                          {AI_ACTION_HINTS[key]}
-                        </p>
-                      </div>
+                      <p className="min-w-0 text-sm font-semibold leading-snug">
+                        {AI_ACTION_LABELS[key]}
+                      </p>
                     </div>
-                    <p className="lr-spend-cost shrink-0">
+                    <p className="lr-spend-cost">
                       {formatUsd(row.cost)}
                     </p>
                   </div>
+                  <p className="text-xs leading-relaxed text-[var(--lr-muted)]">
+                    {AI_ACTION_HINTS[key]}
+                  </p>
                   <div className="lr-spend-meta">
                     <span>
                       <em>Apeluri</em>
@@ -191,21 +205,22 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
                       <strong>{row.output.toLocaleString("ro-RO")}</strong>
                     </span>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>
         )}
-      </section>
+      </Rise>
 
-      <section className="lr-panel lr-scroll-card min-h-[14rem] flex-1 p-0">
-        <header className="shrink-0 px-4 py-3">
+      <div className="lr-costs-foot">
+      <Rise delay={0.18} className="lr-journal">
+        <header className="lr-journal-head">
           <h2 className="lr-section-title">Jurnal apeluri</h2>
           <p className="lr-section-hint">
             Fiecare linie = un apel facturat, cu tokeni și cost exact
           </p>
         </header>
-        <div className="lr-scroll-card-body">
+        <div className="lr-journal-body">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="sticky top-0 z-[1] bg-[var(--lr-bg-raised)] text-[11px] uppercase tracking-[0.06em] text-[var(--lr-muted)]">
               <tr>
@@ -268,11 +283,14 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
             </tbody>
           </table>
         </div>
-      </section>
+      </Rise>
 
-      <section className="shrink-0 px-1 pb-2 pt-1">
+      <Rise delay={0.26} className="lr-formula">
         <h2 className="lr-section-title">Cum calculăm</h2>
-        <ul className="mt-3 space-y-2 text-sm text-[var(--lr-muted)]">
+        <p className="lr-section-hint">
+          Tarifele aplicate pe fiecare linie din jurnal
+        </p>
+        <ul className="lr-formula-list">
           {Object.values(GEMINI_PRICING).map((p) => (
             <li key={p.model}>
               <span className="font-semibold text-[var(--lr-fg)]">{p.label}</span>
@@ -288,7 +306,8 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
             , rotunjită la 8 zecimale USD.
           </li>
         </ul>
-      </section>
+      </Rise>
+      </div>
     </div>
   );
 }
