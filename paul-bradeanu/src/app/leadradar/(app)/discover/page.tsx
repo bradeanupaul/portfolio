@@ -12,7 +12,7 @@ export default function LeadRadarDiscoverPage() {
       <PageHeader
         kicker="Discovery"
         title="Căutare firme"
-        subtitle="Caută pe Google Places acum, pe live — vezi rezultatele pe loc și le bagi în CRM."
+        subtitle="Caută live, filtrează fără contact, rulează PageSpeed pe site-uri și sortează după oportunitate."
       />
       <DiscoverClient placesReady={placesReady} />
     </div>
