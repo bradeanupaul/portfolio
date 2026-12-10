@@ -19,7 +19,7 @@ export default async function LeadRadarTasksPage() {
     .slice(0, 12);
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="w-full space-y-6">
       <PageHeader
         kicker="Acțiuni"
         title="Follow-up"

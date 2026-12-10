@@ -8,7 +8,7 @@ export default async function LeadRadarLeadsPage() {
   const items = await listBusinesses();
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="w-full space-y-6">
       <PageHeader
         kicker="CRM"
         title="Prospecte"

@@ -24,7 +24,7 @@ const STAT_ART = {
   calls: "/leadradar/lr-stat-calls.jpg",
   input: "/leadradar/lr-stat-input.jpg",
   output: "/leadradar/lr-stat-output.jpg",
-  cost: "/leadradar/lr-stat-cost.jpg",
+  cost: "/leadradar/lr-stat-cost.jpg?v=2",
 } as const;
 
 export function CostsPanel({ initialItems }: CostsPanelProps) {
@@ -96,7 +96,7 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
         />
       </div>
 
-      <section className="relative z-0 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="relative z-0 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <ArtStatCard
           image={STAT_ART.calls}
           label="Apeluri AI"

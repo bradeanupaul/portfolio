@@ -27,7 +27,7 @@ export default async function LeadRadarOverviewPage() {
   const maxStatus = Math.max(1, ...CRM_STATUSES.map((s) => byStatus[s]));
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
+    <div className="w-full space-y-8">
       <PageHeader
         kicker="Prezentare"
         title="Dashboard"
@@ -40,7 +40,7 @@ export default async function LeadRadarOverviewPage() {
         }
       />
 
-      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <ArtStatCard
           image="/leadradar/lr-dash-prospects.jpg"
           label="Prospecte"

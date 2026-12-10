@@ -133,8 +133,8 @@ function LeadRadarShellInner({
 
   return (
     <div className="min-h-screen antialiased">
-      <div className="mx-auto flex min-h-screen w-full max-w-[1440px]">
-        <aside className="relative z-10 hidden w-[248px] shrink-0 flex-col px-3 py-5 lg:flex">
+      <div className="flex min-h-screen w-full">
+        <aside className="relative z-10 hidden w-[220px] shrink-0 flex-col px-2 py-4 xl:w-[248px] xl:px-3 xl:py-5 lg:flex">
           <div className="mb-6 flex items-center gap-3 px-2">
             <span
               className="flex h-10 w-10 items-center justify-center rounded-2xl text-white shadow-[0_10px_28px_rgba(37,140,255,0.4)]"
@@ -180,7 +180,7 @@ function LeadRadarShellInner({
 
         <div className="flex min-w-0 flex-1 flex-col pb-20 lg:pb-0">
           <header
-            className="sticky top-0 z-20 mx-3 mt-3 flex h-12 items-center gap-2 rounded-full px-3 backdrop-blur-xl sm:h-14 sm:gap-3 sm:px-4 md:mx-5"
+            className="sticky top-0 z-20 mx-2 mt-2 flex h-12 items-center gap-2 rounded-full px-3 backdrop-blur-xl sm:mx-3 sm:mt-3 sm:h-14 sm:gap-3 sm:px-4 lg:mx-4"
             style={{
               background:
                 "color-mix(in srgb, var(--lr-bg-raised) 78%, transparent)",
@@ -219,7 +219,7 @@ function LeadRadarShellInner({
             </div>
           </header>
 
-          <main className="flex-1 overflow-x-clip px-3 py-5 sm:px-5 sm:py-7 md:px-6">
+          <main className="w-full flex-1 overflow-x-clip px-2 py-4 sm:px-3 sm:py-5 md:px-4 lg:px-5 lg:py-6">
             <PageMotion>{children}</PageMotion>
           </main>
         </div>

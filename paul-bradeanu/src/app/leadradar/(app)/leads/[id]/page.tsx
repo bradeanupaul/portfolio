@@ -57,7 +57,7 @@ export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
       : `Fotografie ${lead.name}`;
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-5">
+    <div className="flex w-full flex-col gap-5">
       <Link
         href="/leadradar/leads"
         className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-[var(--lr-muted)] hover:text-[var(--lr-accent-hover)]"

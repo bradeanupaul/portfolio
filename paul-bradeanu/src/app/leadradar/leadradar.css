@@ -509,7 +509,7 @@
 [data-lr-root] .lr-art-stat {
   display: flex;
   align-items: stretch;
-  min-height: 8.25rem;
+  min-height: 7.5rem;
   overflow: hidden;
   border-radius: 1.35rem;
   border: 1px solid var(--lr-line-soft);
@@ -524,20 +524,40 @@
 [data-lr-root] .lr-art-stat-media {
   position: relative;
   order: 2;
-  width: 42%;
-  min-width: 6rem;
-  max-width: 8rem;
+  width: min(42%, 10.5rem);
+  min-width: 5.25rem;
   align-self: stretch;
   flex-shrink: 0;
   overflow: hidden;
   background:
-    linear-gradient(160deg, rgba(62, 160, 255, 0.28), rgba(20, 118, 239, 0.12)),
+    linear-gradient(160deg, rgba(62, 160, 255, 0.22), rgba(20, 118, 239, 0.1)),
     #1a7cf0;
 }
 
 [data-lr-root] .lr-art-stat-media img {
   object-fit: cover;
-  object-position: center;
+  object-position: 55% 42%;
+}
+
+@media (min-width: 1280px) {
+  [data-lr-root] .lr-art-stat {
+    min-height: 8.5rem;
+  }
+
+  [data-lr-root] .lr-art-stat-media {
+    width: min(40%, 12rem);
+  }
+}
+
+@media (max-width: 639px) {
+  [data-lr-root] .lr-art-stat {
+    min-height: 6.75rem;
+  }
+
+  [data-lr-root] .lr-art-stat-media {
+    width: 34%;
+    min-width: 4.75rem;
+  }
 }
 
 /* Fade image into white/card on the LEFT edge (text side) */
