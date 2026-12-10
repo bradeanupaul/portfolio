@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, MessageCircle } from "lucide-react";
 import { LeadAiPanel } from "@/components/leadradar/LeadAiPanel";
+import { LeadPageSpeedPanel } from "@/components/leadradar/LeadPageSpeedPanel";
 import { Rise } from "@/components/leadradar/ui/rise";
 import { LeadDetailForm } from "@/components/leadradar/LeadDetailForm";
 import { LeadNotesPanel } from "@/components/leadradar/LeadNotesPanel";
@@ -196,15 +197,27 @@ export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
       <Rise delay={0.16}>
       <LeadAiPanel
         lead={lead}
-        pagespeedReady={isPageSpeedConfigured()}
         outreachReady={isGeminiConfigured("OUTREACH")}
       />
       </Rise>
 
       <Rise delay={0.22}>
-      <section className="lr-panel lr-panel-quiet lr-duo" aria-label="Note și istoric">
+      <section
+        className="lr-panel lr-panel-quiet lr-duo"
+        aria-label="Note și PageSpeed"
+      >
         <LeadNotesPanel businessId={lead.id} initialNotes={notes} />
-        <div className="min-w-0">
+        <LeadPageSpeedPanel
+          lead={lead}
+          pagespeedReady={isPageSpeedConfigured()}
+          embedded
+        />
+      </section>
+      </Rise>
+
+      <Rise delay={0.28}>
+      <section className="lr-panel lr-panel-quiet" aria-label="Istoric">
+        <div className="px-5 py-5">
           <h2 className="lr-section-title">Istoric</h2>
           <p className="lr-section-hint">Schimbări de status și evenimente</p>
           {activities.length === 0 ? (
