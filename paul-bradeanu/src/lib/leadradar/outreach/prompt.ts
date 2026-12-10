@@ -3,7 +3,7 @@ import type { OutreachContext } from "@/lib/leadradar/outreach/types";
 import { WORD_TARGETS } from "@/lib/leadradar/outreach/types";
 
 /** Compact production system prompt — versioned. */
-export const OUTREACH_SYSTEM_PROMPT_VERSION = "pb-outreach-v4";
+export const OUTREACH_SYSTEM_PROMPT_VERSION = "pb-outreach-v5";
 
 export const OUTREACH_SYSTEM_PROMPT = `Ești Paul Brădeanu. Scrii un mesaj de outreach în română, la persoana I, ca dezvoltator software independent (freelancer). Nu ești agenție, nu ești LeadRadar, nu ești student.
 
@@ -31,7 +31,7 @@ Structură obligatorie (mesaj inițial)
 2) Context: de ce scrii acestui business (observație verificată din date — fără critici dure).
 3) Beneficii practice (2–3), pe baza argumentelor selectate — pe limba unui patron, nu jargon.
 4) Poziționare: colaborări noi + prețuri accesibile pentru că lucrezi independent (dacă e activat).
-5) Link portofoliu (și demo dacă e activat) — nu întreba „vreți exemple?”.
+5) Link portofoliu (și demo relevant dacă e activat — folosește demoUrl/demoLabel exact, fără URL inventat) — nu întreba „vreți exemple?”.
 6) Închidere naturală (discuție dacă le place), fără presiune.
 
 Interdicții
@@ -79,6 +79,7 @@ ${JSON.stringify(
     portfolioUrl: ctx.portfolioUrl,
     includeDemoLink: ctx.settings.includeDemoLink,
     demoUrl: ctx.demoUrl,
+    demoLabel: ctx.demoLabel,
     includeEmoji: ctx.settings.includeEmoji,
     includeTechnicalMetrics: ctx.settings.includeTechnicalMetrics,
     customInstruction: ctx.settings.customInstruction || null,

@@ -91,6 +91,8 @@ export type OutreachContext = {
   settings: OutreachSettings;
   portfolioUrl: string;
   demoUrl: string | null;
+  /** Short Romanian phrase describing the recommended portfolio demo */
+  demoLabel: string | null;
 };
 
 export const DEFAULT_OUTREACH_SETTINGS: OutreachSettings = {
@@ -110,10 +112,63 @@ export const DEFAULT_OUTREACH_SETTINGS: OutreachSettings = {
 };
 
 export const PORTFOLIO_URL = "https://www.paulbradeanu.com/";
-export const DEMO_BY_INDUSTRY: Record<string, string> = {
-  hotel: "https://www.paulbradeanu.com/veltra",
-  hospitality: "https://www.paulbradeanu.com/veltra",
-  restaurant: "https://www.paulbradeanu.com/",
+
+export type PortfolioDemo = {
+  url: string;
+  /** Used in outreach copy when “Include demo relevant” is on */
+  blurb: string;
+};
+
+/** Live demos on paulbradeanu.com — pick by lead industry. */
+export const PORTFOLIO_DEMOS = {
+  bellaNotte: {
+    url: "https://www.paulbradeanu.com/bella-notte",
+    blurb:
+      "un website demonstrativ de restaurant (Bella Notte), cu meniu și rezervări online",
+  },
+  veltra: {
+    url: "https://www.paulbradeanu.com/veltra",
+    blurb:
+      "un website demonstrativ pentru unități de cazare (VELTRA), cu prezentare pe etaje și rezervări pe camere",
+  },
+  aureliaEstates: {
+    url: "https://www.paulbradeanu.com/aurelia-estates",
+    blurb:
+      "un website demonstrativ de agenție imobiliară (Aurelia Estates), cu listări și programare vizionare",
+  },
+  elanSkin: {
+    url: "https://www.paulbradeanu.com/elan-skin",
+    blurb:
+      "un website demonstrativ de e-commerce beauty (ÉLAN Skin), cu catalog și checkout",
+  },
+  vantaInk: {
+    url: "https://www.paulbradeanu.com/vanta-ink",
+    blurb:
+      "un website demonstrativ de studio tattoo (VANTA INK), cu portofoliu și programare consultație",
+  },
+  kernAutomotive: {
+    url: "https://www.paulbradeanu.com/kern-automotive",
+    blurb:
+      "un website demonstrativ pentru service auto (KERN Automotive), cu prezentare de servicii",
+  },
+} as const satisfies Record<string, PortfolioDemo>;
+
+/**
+ * Industry id (discover / lead.industry) → portfolio demo.
+ * Bars/pubs/cafes/bakeries → Bella Notte; hotels → Veltra; etc.
+ */
+export const DEMO_BY_INDUSTRY: Record<string, PortfolioDemo> = {
+  hotel: PORTFOLIO_DEMOS.veltra,
+  hospitality: PORTFOLIO_DEMOS.veltra,
+  restaurant: PORTFOLIO_DEMOS.bellaNotte,
+  bar: PORTFOLIO_DEMOS.bellaNotte,
+  cafe: PORTFOLIO_DEMOS.bellaNotte,
+  bakery: PORTFOLIO_DEMOS.bellaNotte,
+  salon: PORTFOLIO_DEMOS.elanSkin,
+  retail: PORTFOLIO_DEMOS.elanSkin,
+  realestate: PORTFOLIO_DEMOS.aureliaEstates,
+  auto: PORTFOLIO_DEMOS.kernAutomotive,
+  tattoo: PORTFOLIO_DEMOS.vantaInk,
 };
 
 export const WORD_TARGETS: Record<

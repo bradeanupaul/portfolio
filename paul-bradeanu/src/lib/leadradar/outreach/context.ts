@@ -147,7 +147,10 @@ export function buildOutreachContext(
     settings,
     portfolioUrl: PORTFOLIO_URL,
     demoUrl: settings.includeDemoLink
-      ? (DEMO_BY_INDUSTRY[industry] ?? null)
+      ? (DEMO_BY_INDUSTRY[industry]?.url ?? null)
+      : null,
+    demoLabel: settings.includeDemoLink
+      ? (DEMO_BY_INDUSTRY[industry]?.blurb ?? null)
       : null,
   };
 }

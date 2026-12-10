@@ -26,7 +26,9 @@ export type {
 export {
   DEFAULT_OUTREACH_SETTINGS,
   DEMO_BY_INDUSTRY,
+  PORTFOLIO_DEMOS,
   PORTFOLIO_URL,
   WORD_TARGETS,
 } from "./types";
+export type { PortfolioDemo } from "./types";
 export { validateOutreachMessage } from "./validate";

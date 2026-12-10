@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, MessageCircle } from "lucide-react";
+import { ArrowLeft, ExternalLink, MapPin, MessageCircle } from "lucide-react";
 import { LeadAiPanel } from "@/components/leadradar/LeadAiPanel";
 import { LeadPageSpeedPanel } from "@/components/leadradar/LeadPageSpeedPanel";
 import { Rise } from "@/components/leadradar/ui/rise";
@@ -89,7 +89,7 @@ export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
             <h1 className="lr-title">{lead.name}</h1>
             <p className="lr-subtitle">{locationLine(lead)}</p>
           </div>
-          {siteUrl || waUrl ? (
+          {siteUrl || waUrl || mapsUrl ? (
             <div className="lr-lead-actions">
               {siteUrl ? (
                 <a
@@ -104,6 +104,17 @@ export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
                     strokeWidth={2.2}
                   />
                   Vezi site-ul
+                </a>
+              ) : null}
+              {mapsUrl ? (
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="lr-btn lr-btn-ghost"
+                >
+                  <MapPin className="h-4 w-4" aria-hidden strokeWidth={2.2} />
+                  Deschide pe Google Maps
                 </a>
               ) : null}
               {waUrl ? (

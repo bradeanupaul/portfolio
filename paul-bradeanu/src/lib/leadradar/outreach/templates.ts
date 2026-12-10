@@ -111,24 +111,29 @@ function pricingParagraph(ctx: OutreachContext, seed: number): string {
 
 function portfolioParagraph(ctx: OutreachContext, seed: number): string {
   if (!ctx.settings.includePortfolio) return "";
-  const demo =
+  const demoBlurb =
     ctx.demoUrl && ctx.settings.includeDemoLink
-      ? pick(
-          [
-            " Am realizat inclusiv un website demonstrativ pentru unități de cazare, pe care îl puteți găsi în portofoliu.",
-            " Am și un exemplu demonstrativ dedicat acestui tip de afacere în portofoliu.",
-          ],
-          seed,
-        )
+      ? ctx.demoLabel
+        ? ` Am realizat inclusiv ${ctx.demoLabel}, pe care îl puteți găsi aici: ${ctx.demoUrl}.`
+        : pick(
+            [
+              " Am și un exemplu demonstrativ dedicat acestui tip de afacere în portofoliu.",
+              " Am realizat inclusiv un website demonstrativ relevant pentru acest tip de afacere, pe care îl puteți găsi în portofoliu.",
+            ],
+            seed,
+          )
       : "";
   const intro = pick(
     [
-      `Vă las aici portofoliul meu, unde puteți vedea mai multe exemple și stilul în care lucrez.${demo}`,
-      `Vă las mai jos portofoliul meu, unde puteți vedea atât website-uri de prezentare, cât și proiecte cu funcționalități mai complexe.${demo}`,
+      `Vă las aici portofoliul meu, unde puteți vedea mai multe exemple și stilul în care lucrez.${demoBlurb}`,
+      `Vă las mai jos portofoliul meu, unde puteți vedea atât website-uri de prezentare, cât și proiecte cu funcționalități mai complexe.${demoBlurb}`,
     ],
     seed + 2,
   );
-  const links = [ctx.portfolioUrl, ctx.demoUrl && ctx.settings.includeDemoLink ? ctx.demoUrl : null]
+  const links = [
+    ctx.portfolioUrl,
+    ctx.demoUrl && ctx.settings.includeDemoLink && !ctx.demoLabel ? ctx.demoUrl : null,
+  ]
     .filter(Boolean)
     .join("\n");
   return `${intro}\n\n${links}`;
