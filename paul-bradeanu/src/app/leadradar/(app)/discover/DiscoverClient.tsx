@@ -26,7 +26,10 @@ import {
   type DiscoverLimit,
   type DiscoverResultRow,
 } from "@/components/leadradar/session";
-import { DiscoverPresetIcon } from "@/lib/leadradar/discover-icons";
+import {
+  DiscoverPresetIcon,
+  SiteStatusIcon,
+} from "@/lib/leadradar/discover-icons";
 import { DISCOVER_PRESETS } from "@/lib/leadradar/places";
 import { siteStatusLabel } from "@/lib/leadradar/labels";
 import { normalizeWebsiteUrl } from "@/lib/leadradar/phone";
@@ -385,7 +388,8 @@ function ResultCard({
             </a>
           ) : (
             <span className="is-accent">
-              {siteStatusLabel(false).emoji} {siteStatusLabel(false).text}
+              <SiteStatusIcon hasWebsite={false} className="h-3 w-3" />{" "}
+              {siteStatusLabel(false).text}
             </span>
           )}
           {row.hit.mapsUrl ? (

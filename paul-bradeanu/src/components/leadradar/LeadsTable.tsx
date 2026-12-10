@@ -19,7 +19,7 @@ import {
 import { ConfirmDialog } from "@/components/leadradar/ui/ConfirmDialog";
 import { Select } from "@/components/leadradar/ui/Select";
 import { CardMotion, Rise } from "@/components/leadradar/ui/rise";
-import { formatIndustrySiteLine } from "@/lib/leadradar/labels";
+import { IndustrySiteLine } from "@/lib/leadradar/labels";
 import { cn } from "@/lib/utils";
 
 type LeadsTableProps = {
@@ -506,7 +506,10 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
                           {lead.name}
                         </Link>
                         <p className="text-xs text-[var(--lr-muted)]">
-                          {formatIndustrySiteLine(lead.industry, lead.website)}
+                          <IndustrySiteLine
+                            industry={lead.industry}
+                            website={lead.website}
+                          />
                         </p>
                       </td>
                       <td className="px-4 py-3.5 text-[var(--lr-muted)]">
