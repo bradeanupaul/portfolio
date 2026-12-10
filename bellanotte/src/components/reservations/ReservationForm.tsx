@@ -55,28 +55,40 @@ export function ReservationForm({ compact = false }: { compact?: boolean }) {
   const onSubmit = handleSubmit(async (values) => {
     setServerError(null);
 
-    const response = await fetch("/api/rezervari", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values),
-    });
+    try {
+      const response = await fetch("/api/rezervari", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
 
-    const payload = (await response.json()) as {
-      success?: boolean;
-      error?: string;
-      reference?: string;
-      cancelToken?: string;
-      notice?: string;
-    };
+      const payload = (await response.json()) as {
+        success?: boolean;
+        error?: string;
+        reference?: string;
+        cancelToken?: string;
+        notice?: string;
+      };
 
-    if (!response.ok || !payload.success || !payload.reference || !payload.cancelToken) {
-      setServerError(payload.error ?? "Nu am putut înregistra rezervarea demonstrativă.");
-      return;
+      if (response.ok && payload.success && payload.reference && payload.cancelToken) {
+        setSuccess({
+          reference: payload.reference,
+          cancelToken: payload.cancelToken,
+          name: values.name,
+          date: values.date,
+          time: values.time,
+          partySize: values.partySize,
+        });
+        return;
+      }
+    } catch {
+      // Static portfolio export has no API — fall through to local demo confirmation.
     }
 
+    const stamp = Date.now().toString(36).toUpperCase();
     setSuccess({
-      reference: payload.reference,
-      cancelToken: payload.cancelToken,
+      reference: `BN-DEMO-${stamp.slice(-6)}`,
+      cancelToken: `cancel-${stamp}`,
       name: values.name,
       date: values.date,
       time: values.time,

@@ -167,7 +167,7 @@ function MobileFloorExplorer() {
   return (
     <section
       aria-labelledby="floor-explorer-heading"
-      className="floor-explorer-section relative isolate overflow-hidden py-14"
+      className="floor-explorer-section relative isolate overflow-hidden pt-14 pb-24"
       style={{ backgroundColor: FLOOR_EXPLORER_MANIFEST.background }}
       data-no-reveal
     >

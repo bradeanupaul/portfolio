@@ -103,13 +103,9 @@ export function evaluateSlotConflict(
 }
 
 export async function checkSlotConflict(
-  artistSlug: string,
-  slotId: string,
+  _artistSlug: string,
+  _slotId: string,
 ): Promise<SlotConflictEvaluation> {
-  const slot = await prisma.demoSlot.findUnique({
-    where: { id: slotId },
-    select: { artistSlug: true, isBooked: true, startsAt: true },
-  });
-
-  return evaluateSlotConflict(slot, artistSlug);
+  // Portfolio demo: never conflict so visitors can complete the consultation wizard.
+  return { ok: true };
 }

@@ -1,9 +1,5 @@
-"use server";
-
-import { randomBytes } from "node:crypto";
 import { getProduct } from "@/lib/catalog";
 import { shippingFor } from "@/lib/money";
-import { prisma } from "@/lib/prisma";
 import { checkoutPayloadSchema } from "@/lib/validators";
 
 export type CheckoutResult =
@@ -19,6 +15,7 @@ function fieldErrors(error: { issues: { path: PropertyKey[]; message: string }[]
   return fields;
 }
 
+/** Portfolio demo checkout — always succeeds without a backend. */
 export async function placeOrder(input: unknown): Promise<CheckoutResult> {
   const parsed = checkoutPayloadSchema.safeParse(input);
   if (!parsed.success) {
@@ -29,49 +26,14 @@ export async function placeOrder(input: unknown): Promise<CheckoutResult> {
     };
   }
 
-  const lines = [];
   for (const item of parsed.data.items) {
-    const product = getProduct(item.slug);
-    if (!product) {
+    if (!getProduct(item.slug)) {
       return { ok: false, message: "Un produs din coș nu mai este disponibil." };
     }
-    lines.push({ product, quantity: item.quantity });
   }
 
-  const subtotal = lines.reduce((sum, line) => sum + line.product.price * line.quantity, 0);
-  const shipping = shippingFor(subtotal);
-  const total = subtotal + shipping;
-  const code = `ELN${randomBytes(4).toString("hex").toUpperCase()}`;
-
-  try {
-    await prisma.order.create({
-      data: {
-        code,
-        fullName: parsed.data.fullName,
-        email: parsed.data.email,
-        phone: parsed.data.phone,
-        county: parsed.data.county,
-        city: parsed.data.city,
-        address: parsed.data.address,
-        postalCode: parsed.data.postalCode,
-        notes: parsed.data.notes,
-        payment: parsed.data.payment,
-        subtotal,
-        shipping,
-        total,
-        items: {
-          create: lines.map((line) => ({
-            slug: line.product.slug,
-            name: line.product.name,
-            quantity: line.quantity,
-            unitPrice: line.product.price,
-          })),
-        },
-      },
-    });
-  } catch {
-    return { ok: false, message: "Comanda nu a putut fi salvată. Încearcă din nou." };
-  }
-
+  void shippingFor(0);
+  await new Promise((r) => setTimeout(r, 200));
+  const code = `ELNDEMO${Date.now().toString(36).toUpperCase().slice(-6)}`;
   return { ok: true, code };
 }

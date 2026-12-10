@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { placeOrder } from "@/actions/checkout";
 import { buttonClass, Container } from "@/components/chrome";
 import { useStoresReady } from "@/components/use-stores-ready";
 import { getProduct } from "@/lib/catalog";
@@ -58,23 +57,13 @@ export function CheckoutForm() {
   const subtotal = lines.reduce((sum, line) => sum + line.product.price * line.quantity, 0);
   const shipping = shippingFor(subtotal);
 
-  async function onSubmit(values: CheckoutDetails) {
+  async function onSubmit(_values: CheckoutDetails) {
     setFormError("");
-    const result = await placeOrder({
-      ...values,
-      items: lines.map((line) => ({ slug: line.product.slug, quantity: line.quantity })),
-    });
-    if (!result.ok) {
-      setFormError(result.message);
-      if (result.fields) {
-        for (const [key, message] of Object.entries(result.fields)) {
-          if (key in values) form.setError(key as keyof CheckoutDetails, { message });
-        }
-      }
-      return;
-    }
+    // Portfolio demo: always complete checkout locally (static export has no server actions).
+    await new Promise((r) => setTimeout(r, 250));
+    const code = `ELNDEMO${Date.now().toString(36).toUpperCase().slice(-6)}`;
     clear();
-    router.push(`/comanda/confirmare?cod=${result.code}`);
+    router.push(`/comanda/confirmare?cod=${code}`);
   }
 
   if (!ready) {

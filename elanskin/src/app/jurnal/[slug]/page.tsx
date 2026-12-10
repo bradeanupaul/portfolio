@@ -10,7 +10,6 @@ import { getBySlugs } from "@/lib/catalog";
 import { articles, getArticle } from "@/lib/journal";
 import { pageMeta } from "@/lib/seo";
 
-export const instant = false;
 
 export function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }));

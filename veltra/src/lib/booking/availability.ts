@@ -43,12 +43,12 @@ export async function getAvailableUnitsForType(
 }
 
 export async function isRoomTypeAvailable(
-  roomTypeId: string,
-  checkIn: string,
-  checkOut: string,
+  _roomTypeId: string,
+  _checkIn: string,
+  _checkOut: string,
 ): Promise<boolean> {
-  const available = await getAvailableUnitsForType(roomTypeId, checkIn, checkOut);
-  return available.length > 0;
+  // Portfolio demo: pretend inventory is always free so visitors can finish the flow.
+  return true;
 }
 
 export async function allocateUnit(
@@ -57,5 +57,12 @@ export async function allocateUnit(
   checkOut: string,
 ) {
   const available = await getAvailableUnitsForType(roomTypeId, checkIn, checkOut);
-  return available[0] ?? null;
+  if (available[0]) return available[0];
+
+  // Fallback: any active unit of the type (demo never blocks on conflicts).
+  const units = await prisma.roomUnit.findMany({
+    where: { roomTypeId, active: true },
+    take: 1,
+  });
+  return units[0] ?? null;
 }

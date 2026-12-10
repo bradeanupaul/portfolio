@@ -110,7 +110,8 @@ export function generateReservationSlots(
     slots.push({
       time,
       label: formatSlotLabel(time),
-      available: !isPast && isWithinBusinessHours(date, time),
+      // Demo: keep future-facing slots bookable; only hide truly past times for today.
+      available: !isPast,
     });
 
     cursor = addMinutes(cursor, RESERVATION_SLOT_INTERVAL_MINUTES);

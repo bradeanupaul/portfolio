@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { demoReservationReference, demoSearchRooms } from "@/lib/booking/demo-catalog";
 import { formatDateRo, formatRon, toIsoDate } from "@/lib/utils";
 
 type RoomResult = {
@@ -62,22 +63,30 @@ export function BookingWizard() {
     setLoading(true);
     setError(null);
     try {
-      const q = new URLSearchParams({
-        checkIn,
-        checkOut,
-        guests: String(guestCount),
-      });
-      const res = await fetch(`/api/availability?${q}`);
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        setError(data.message || "Căutarea nu a reușit.");
+      if (checkOut <= checkIn) {
+        setError("Check-out trebuie să fie după check-in.");
         return;
       }
-      setRooms(data.rooms);
+
+      // Portfolio demo: always invent available rooms (works offline / static export).
+      await new Promise((r) => setTimeout(r, 280));
+      const demoRooms = demoSearchRooms(checkIn, checkOut, guestCount).map((room) => ({
+        ...room,
+        available: true,
+      }));
+
+      if (demoRooms.length === 0) {
+        setError("Nicio cameră nu acoperă numărul de oaspeți. Încearcă un grup mai mic.");
+        return;
+      }
+
+      setRooms(demoRooms);
       const preferred = params.get("room");
       if (preferred) {
-        const match = data.rooms.find((r: RoomResult) => r.slug === preferred);
+        const match = demoRooms.find((r) => r.slug === preferred);
         if (match) setSelectedRoomId(match.id);
+      } else {
+        setSelectedRoomId(demoRooms[0]?.id ?? "");
       }
       setStep(2);
     } catch {
@@ -92,26 +101,11 @@ export function BookingWizard() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/reservations", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          checkIn,
-          checkOut,
-          guestCount,
-          roomTypeId: selectedRoom.id,
-          ...guest,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        setError(data.message || "Rezervarea nu a putut fi creată.");
-        return;
-      }
+      await new Promise((r) => setTimeout(r, 320));
       setConfirmation({
-        reference: data.reservation.reference,
-        roomName: data.reservation.roomName,
-        totalBan: data.reservation.totalBan,
+        reference: demoReservationReference(),
+        roomName: selectedRoom.name,
+        totalBan: selectedRoom.pricing.totalBan,
       });
       setStep(5);
     } catch {

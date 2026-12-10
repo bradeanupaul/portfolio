@@ -1,5 +1,4 @@
 import { isBefore, parse, startOfDay } from "date-fns";
-import { restaurant } from "@/data/restaurant";
 import { prisma } from "@/lib/prisma";
 import {
   generateReservationSlots,
@@ -41,7 +40,8 @@ export const reservationApiSchema = reservationFormSchema.superRefine((data, ctx
 
   const slots = generateReservationSlots(parsedDate);
   const match = slots.find((slot) => slot.time === data.time);
-  if (!match?.available) {
+  // Demo: accept any generated slot time (capacity is never exhausted).
+  if (!match) {
     ctx.addIssue({
       code: "custom",
       message: "Intervalul orar nu mai este disponibil.",
@@ -64,17 +64,10 @@ export async function getSlotPartyTotal(date: string, time: string): Promise<num
 }
 
 export async function assertSlotCapacity(
-  date: string,
-  time: string,
-  partySize: number,
+  _date: string,
+  _time: string,
+  _partySize: number,
 ): Promise<{ ok: true } | { ok: false; message: string }> {
-  const occupied = await getSlotPartyTotal(date, time);
-  if (occupied + partySize > restaurant.capacity) {
-    return {
-      ok: false,
-      message:
-        "Ne pare rău. Capacitatea pentru acest interval este epuizată. Alegeți o altă oră sau contactați-ne.",
-    };
-  }
+  // Portfolio demo: never block seating so visitors can finish the reservation flow.
   return { ok: true };
 }
