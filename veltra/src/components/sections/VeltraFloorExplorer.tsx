@@ -39,6 +39,181 @@ function usePrefersReducedMotion() {
   );
 }
 
+function useIsMobile() {
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      const mq = window.matchMedia("(max-width: 767px)");
+      mq.addEventListener("change", onStoreChange);
+      return () => mq.removeEventListener("change", onStoreChange);
+    },
+    () => window.matchMedia("(max-width: 767px)").matches,
+    () => true,
+  );
+}
+
+/** Phone: static floor cards + prev/next — no scrub house, no scroll lock. */
+function MobileFloorExplorer() {
+  const [navIndex, setNavIndex] = useState(0);
+  const stage = FLOOR_NAV_STAGES[navIndex] ?? FLOOR_NAV_STAGES[0]!;
+  const last = FLOOR_NAV_STAGES.length - 1;
+
+  const go = (dir: -1 | 1) => {
+    setNavIndex((i) => Math.min(last, Math.max(0, i + dir)));
+  };
+
+  return (
+    <section
+      aria-labelledby="floor-explorer-heading"
+      className="floor-explorer-section relative py-10"
+      style={{ backgroundColor: FLOOR_EXPLORER_MANIFEST.background }}
+      data-no-reveal
+    >
+      <div className="hero-shell">
+        <p className="floor-explorer-kicker text-[0.72rem] font-semibold tracking-[0.22em] uppercase">
+          Planul lodjei
+        </p>
+        <h2
+          id="floor-explorer-heading"
+          className="floor-explorer-title mt-2 font-serif text-[clamp(1.65rem,6.2vw,2.4rem)] leading-[1.05] text-balance"
+        >
+          Patru niveluri, de la mansardă la parter
+        </h2>
+
+        <div className="mt-6 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            disabled={navIndex === 0}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-[#F4F1E9]/28 text-[#F4F1E9] disabled:opacity-30"
+            aria-label="Etajul anterior"
+          >
+            ←
+          </button>
+          <p className="text-center font-serif text-[1.15rem] text-[#F4F1E9]">
+            <span className="mr-2 font-sans text-[0.72rem] tracking-[0.16em] text-[#C79D78] uppercase">
+              {stage.mark}
+            </span>
+            {stage.label}
+          </p>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            disabled={navIndex === last}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-[#F4F1E9]/28 text-[#F4F1E9] disabled:opacity-30"
+            aria-label="Etajul următor"
+          >
+            →
+          </button>
+        </div>
+
+        <ol className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Niveluri lodje">
+          {FLOOR_NAV_STAGES.map((s, i) => (
+            <li key={s.id}>
+              <button
+                type="button"
+                aria-current={i === navIndex ? "step" : undefined}
+                onClick={() => setNavIndex(i)}
+                className={cn(
+                  "min-h-10 border px-3 text-[0.88rem]",
+                  i === navIndex
+                    ? "border-[#C79D78] text-[#F4F1E9]"
+                    : "border-[#F4F1E9]/2 text-[#F4F1E9]/55",
+                )}
+              >
+                {s.label}
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={stage.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="mt-7"
+          >
+            <Image
+              src={stage.poster}
+              alt=""
+              width={960}
+              height={720}
+              className="mx-auto h-auto w-full max-w-md object-contain"
+            />
+
+            <h3 className="floor-explorer-title mt-6 font-serif text-[clamp(1.45rem,5.4vw,2.1rem)] leading-[1.1] text-balance">
+              {stage.headline}
+            </h3>
+            <p className="floor-explorer-body mt-3 max-w-[40ch] text-[0.95rem] leading-[1.55]">
+              {stage.description}
+            </p>
+            <p className="mt-4 font-serif text-[1.15rem] leading-snug text-[#F4F1E9]/92">
+              {stage.highlight}
+            </p>
+
+            <ul className="mt-5 grid gap-y-3.5">
+              {stage.spaces.map((space) => (
+                <li key={space.name} className="flex gap-3">
+                  <span className="mt-0.5 text-[#C79D78]" aria-hidden>
+                    <DetailIcon name={space.icon} />
+                  </span>
+                  <span>
+                    <span className="block text-[1.02rem] font-medium text-[#F4F1E9]">{space.name}</span>
+                    <span className="floor-explorer-detail mt-0.5 block text-[0.92rem] leading-snug">
+                      {space.note}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="floor-explorer-detail mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[0.88rem] tracking-wide">
+              {stage.facts.map((fact, i) => (
+                <span key={fact} className="inline-flex items-center gap-2.5">
+                  {i > 0 ? <span className="text-[#C79D78]/55" aria-hidden>·</span> : null}
+                  {fact}
+                </span>
+              ))}
+            </p>
+
+            <div className="mt-6 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                disabled={navIndex === 0}
+                className="inline-flex min-h-11 flex-1 items-center justify-center border border-[#F4F1E9]/28 text-[0.92rem] text-[#F4F1E9] disabled:opacity-30"
+              >
+                ← Înapoi
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                disabled={navIndex === last}
+                className="inline-flex min-h-11 flex-1 items-center justify-center border border-[#F4F1E9]/28 text-[0.92rem] text-[#F4F1E9] disabled:opacity-30"
+              >
+                Înainte →
+              </button>
+            </div>
+
+            <div className="mt-5">
+              <Button
+                href={stage.ctaHref}
+                variant="sand"
+                arrow
+                className="fac-cta min-h-11 rounded-none px-5 text-[0.95rem]"
+              >
+                {stage.ctaLabel}
+              </Button>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
+
 function DetailIcon({ name }: { name: FloorSpace["icon"] }) {
   const common = {
     viewBox: "0 0 24 24",
@@ -221,6 +396,7 @@ function drawFrame(
 }
 
 export function VeltraFloorExplorer() {
+  const isMobile = useIsMobile();
   const reduced = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -268,7 +444,7 @@ export function VeltraFloorExplorer() {
   );
 
   useEffect(() => {
-    if (reduced) return;
+    if (isMobile || reduced) return;
     const host = sectionRef.current;
     if (!host) return;
 
@@ -364,10 +540,10 @@ export function VeltraFloorExplorer() {
       cancelled = true;
       io.disconnect();
     };
-  }, [reduced, showFrame]);
+  }, [isMobile, reduced, showFrame]);
 
   useEffect(() => {
-    if (!ready || reduced || failed) return;
+    if (isMobile || !ready || reduced || failed) return;
     gsap.registerPlugin(ScrollTrigger);
     const section = sectionRef.current;
     if (!section) return;
@@ -438,7 +614,7 @@ export function VeltraFloorExplorer() {
       triggerRef.current = null;
       window.removeEventListener("resize", onResize);
     };
-  }, [ready, reduced, failed, maxFrame, showFrame, manualStage]);
+  }, [isMobile, ready, reduced, failed, maxFrame, showFrame, manualStage]);
 
   const seekToStage = (stage: FloorStage) => {
     const index = FLOOR_STAGES.findIndex((s) => s.id === stage.id);
@@ -460,6 +636,10 @@ export function VeltraFloorExplorer() {
       setManualStage((current) => (current === index ? null : current));
     }, 1100);
   };
+
+  if (isMobile) {
+    return <MobileFloorExplorer />;
+  }
 
   if (reduced || failed) {
     return (

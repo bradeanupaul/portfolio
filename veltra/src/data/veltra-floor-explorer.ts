@@ -23,6 +23,8 @@ export type FloorStage = {
   poster: string;
 };
 
+const BASE = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
+
 export const FLOOR_EXPLORER_MANIFEST = {
   frameCount: 191,
   fps: 12,
@@ -30,7 +32,7 @@ export const FLOOR_EXPLORER_MANIFEST = {
   format: "webp" as const,
   background: "#013125",
   /** frames-v5: re-extracted from originals, soft fringe cleanup (cache-bust). */
-  pathPattern: "/media/veltra-floor-explorer/frames-v5/frame_{index}.webp",
+  pathPattern: `${BASE}/media/veltra-floor-explorer/frames-v5/frame_{index}.webp`,
 };
 
 /**
@@ -57,7 +59,7 @@ export const FLOOR_STAGES: FloorStage[] = [
     ctaHref: "/camere",
     frameStart: 0,
     frameEnd: 64,
-    poster: "/media/veltra-floor-explorer/posters/intro.webp",
+    poster: `${BASE}/media/veltra-floor-explorer/posters/intro.webp`,
   },
   {
     id: "mansarda",
@@ -78,7 +80,7 @@ export const FLOOR_STAGES: FloorStage[] = [
     ctaHref: "/camere",
     frameStart: 65,
     frameEnd: 100,
-    poster: "/media/veltra-floor-explorer/posters/mansarda.webp",
+    poster: `${BASE}/media/veltra-floor-explorer/posters/mansarda.webp`,
   },
   {
     id: "etaj-2",
@@ -99,7 +101,7 @@ export const FLOOR_STAGES: FloorStage[] = [
     ctaHref: "/camere",
     frameStart: 101,
     frameEnd: 128,
-    poster: "/media/veltra-floor-explorer/posters/etaj2.webp",
+    poster: `${BASE}/media/veltra-floor-explorer/posters/etaj2.webp`,
   },
   {
     id: "etaj-1",
@@ -120,7 +122,7 @@ export const FLOOR_STAGES: FloorStage[] = [
     ctaHref: "/camere",
     frameStart: 129,
     frameEnd: 148,
-    poster: "/media/veltra-floor-explorer/posters/etaj1.webp",
+    poster: `${BASE}/media/veltra-floor-explorer/posters/etaj1.webp`,
   },
   {
     id: "parter",
@@ -141,7 +143,7 @@ export const FLOOR_STAGES: FloorStage[] = [
     ctaHref: "/restaurant",
     frameStart: 149,
     frameEnd: 190,
-    poster: "/media/veltra-floor-explorer/posters/parter.webp",
+    poster: `${BASE}/media/veltra-floor-explorer/posters/parter.webp`,
   },
 ];
 
@@ -154,7 +156,7 @@ export const FLOOR_NAV_STAGES = [
 ];
 
 export function frameSrc(index: number) {
-  return `/media/veltra-floor-explorer/frames-v5/frame_${String(index).padStart(4, "0")}.webp`;
+  return `${BASE}/media/veltra-floor-explorer/frames-v5/frame_${String(index).padStart(4, "0")}.webp`;
 }
 
 export function stageIndexForFrame(frame: number) {

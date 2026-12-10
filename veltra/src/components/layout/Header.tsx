@@ -148,61 +148,45 @@ export function Header() {
           })}
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 md:gap-3 lg:ml-2">
+        <div className="relative z-[60] ml-auto flex shrink-0 items-center gap-2 md:gap-3 lg:ml-2">
           <Button
             href="/rezervari"
             variant={onDarkRoute ? "sand" : "copper"}
             arrow
-            className="hidden md:inline-flex"
+            className={cn(
+              "inline-flex !min-h-10 !px-3.5 !text-[0.82rem] md:!min-h-11 md:!px-5 md:!text-[0.95rem]",
+              // Keep a booking CTA on phones; full copper/sand styles still apply.
+            )}
           >
             Rezervă acum
           </Button>
           <button
             type="button"
             className={cn(
-              "inline-flex h-11 w-11 items-center justify-center rounded-full border md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
-              solid
-                ? "border-pine/20 text-pine focus-visible:outline-clay"
-                : onDarkRoute || isHome
-                  ? "border-ivory/40 text-ivory focus-visible:outline-sand"
-                  : "border-pine/20 text-pine focus-visible:outline-clay",
+              // Always high-contrast on phones so it never disappears over light or dark heroes.
+              "relative z-[60] inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-pine/30 bg-[color-mix(in_srgb,var(--hero-beige)_94%,white)] text-pine shadow-[0_1px_2px_rgba(27,42,37,0.12)] md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay",
             )}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Închide meniul" : "Deschide meniul"}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="flex w-5 flex-col gap-1.5">
+            <span className="flex w-5 flex-col gap-1.5" aria-hidden>
               <span
                 className={cn(
-                  "h-0.5 w-full rounded-full transition",
-                  solid
-                    ? "bg-pine"
-                    : onDarkRoute || (isHome && isNarrow)
-                      ? "bg-ivory"
-                      : "bg-pine",
+                  "h-0.5 w-full rounded-full bg-pine transition",
                   open && "translate-y-[3.5px] rotate-45",
                 )}
               />
               <span
                 className={cn(
-                  "h-0.5 w-full rounded-full transition",
-                  solid
-                    ? "bg-pine"
-                    : onDarkRoute || (isHome && isNarrow)
-                      ? "bg-ivory"
-                      : "bg-pine",
+                  "h-0.5 w-full rounded-full bg-pine transition",
                   open && "opacity-0",
                 )}
               />
               <span
                 className={cn(
-                  "h-0.5 w-full rounded-full transition",
-                  solid
-                    ? "bg-pine"
-                    : onDarkRoute || (isHome && isNarrow)
-                      ? "bg-ivory"
-                      : "bg-pine",
+                  "h-0.5 w-full rounded-full bg-pine transition",
                   open && "-translate-y-[3.5px] -rotate-45",
                 )}
               />
