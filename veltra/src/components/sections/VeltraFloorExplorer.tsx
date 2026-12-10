@@ -115,7 +115,7 @@ function DetailIcon({ name }: { name: FloorSpace["icon"] }) {
   return icons[name];
 }
 
-/** Crop once from the intact lodge (frame 0). Per-frame bounds cause scrub jitter. */
+/** Content bbox for one frame (green plate treated as empty). */
 function measureOpaqueBounds(img: HTMLImageElement): Bounds {
   const w = img.naturalWidth;
   const h = img.naturalHeight;
@@ -127,7 +127,6 @@ function measureOpaqueBounds(img: HTMLImageElement): Bounds {
   if (!ctx) return full;
   ctx.drawImage(img, 0, 0);
   const data = ctx.getImageData(0, 0, w, h).data;
-  // Frames are flattened onto section green; treat near-green + transparent as empty.
   const bg = FLOOR_EXPLORER_MANIFEST.background;
   const br = Number.parseInt(bg.slice(1, 3), 16);
   const bgG = Number.parseInt(bg.slice(3, 5), 16);
@@ -145,10 +144,7 @@ function measureOpaqueBounds(img: HTMLImageElement): Bounds {
       const b = data[i + 2] ?? 0;
       const a = data[i + 3] ?? 0;
       if (a < 24) continue;
-      const dr = Math.abs(r - br);
-      const dg = Math.abs(g - bgG);
-      const db = Math.abs(b - bb);
-      if (dr + dg + db < 48) continue;
+      if (Math.abs(r - br) + Math.abs(g - bgG) + Math.abs(b - bb) < 48) continue;
       if (x < minX) minX = x;
       if (y < minY) minY = y;
       if (x > maxX) maxX = x;
@@ -156,10 +152,10 @@ function measureOpaqueBounds(img: HTMLImageElement): Bounds {
     }
   }
   if (maxX <= minX || maxY <= minY) return full;
-  // Tight crop — strip the empty green plate around the lodge.
-  const padX = Math.max(2, Math.round(w * 0.006));
-  const padTop = Math.max(2, Math.round(h * 0.006));
-  const padBottom = Math.max(2, Math.round(h * 0.01));
+  // Side crop tight; keep a little bottom so stairs/ground never clip.
+  const padX = Math.max(2, Math.round(w * 0.008));
+  const padTop = Math.max(2, Math.round(h * 0.01));
+  const padBottom = Math.max(8, Math.round(h * 0.04));
   const x = Math.max(0, minX - padX);
   const y = Math.max(0, minY - padTop);
   return {
@@ -168,6 +164,14 @@ function measureOpaqueBounds(img: HTMLImageElement): Bounds {
     w: Math.min(w - x, maxX - minX + padX * 2),
     h: Math.min(h - y, maxY - minY + padTop + padBottom),
   };
+}
+
+function unionBounds(a: Bounds, b: Bounds): Bounds {
+  const x = Math.min(a.x, b.x);
+  const y = Math.min(a.y, b.y);
+  const right = Math.max(a.x + a.w, b.x + b.w);
+  const bottom = Math.max(a.y + a.h, b.y + b.h);
+  return { x, y, w: right - x, h: bottom - y };
 }
 
 function drawFrame(
@@ -203,15 +207,17 @@ function drawFrame(
   ctx.fillRect(0, 0, cssW, cssH);
 
   const b = stableBounds;
-  // Mobile: cover the stage (crop empty plate). Desktop: contained with air.
+  // Always contain the full lodge — cover was clipping the base on phones.
   const compact = cssW < 1024;
   const contain = Math.min(cssW / b.w, cssH / b.h);
-  const cover = Math.max(cssW / b.w, cssH / b.h);
-  const fit = compact ? cover * 1.04 : contain * 0.9;
+  const fit = compact ? contain * 0.94 : contain * 0.9;
   const dw = b.w * fit;
   const dh = b.h * fit;
   const dx = (cssW - dw) / 2;
-  const dy = compact ? (cssH - dh) / 2 : Math.max(0, (cssH - dh) * 0.18);
+  // Bias slightly up, but keep bottom clearance inside the stage.
+  const dy = compact
+    ? Math.max(4, Math.min((cssH - dh) * 0.12, cssH - dh - 6))
+    : Math.max(0, (cssH - dh) * 0.18);
   ctx.drawImage(img, b.x, b.y, b.w, b.h, dx, dy, dw, dh);
 }
 
@@ -276,21 +282,33 @@ export function VeltraFloorExplorer() {
     let loaded = 0;
     let firstReady = false;
 
+    // Cutaway frames sit lower than the closed exterior — union these so the base never clips.
+    const boundsSamples = new Set<number>([0, 30, 65, 100, 150, 190]);
+
     const onLoad = (i: number, img: HTMLImageElement) => {
       if (cancelled) return;
       images[i] = img;
       loaded += 1;
+      if (img.naturalWidth && (i === 0 || boundsSamples.has(i))) {
+        const next = measureOpaqueBounds(img);
+        stableBoundsRef.current = stableBoundsRef.current
+          ? unionBounds(stableBoundsRef.current, next)
+          : next;
+      }
       if (!firstReady && i === 0 && img.naturalWidth) {
         firstReady = true;
-        stableBoundsRef.current = measureOpaqueBounds(img);
         setReady(true);
         showFrame(0);
+      }
+      if (boundsSamples.has(i) && stableBoundsRef.current) {
+        showFrame(frameRef.current);
       }
       if (loaded >= FLOOR_EXPLORER_MANIFEST.frameCount) showFrame(frameRef.current);
     };
 
     const priority = new Set<number>([
       0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+      ...boundsSamples,
       ...FLOOR_STAGES.flatMap((s) => [s.frameStart, s.frameEnd]),
     ]);
 
@@ -362,16 +380,16 @@ export function VeltraFloorExplorer() {
     ];
     const snapThreshold = 0.035;
 
-    // Mobile: keep pin for frame scrub, but never snap — snap freezes touch scroll.
-    const mobile = window.innerWidth < 768;
+    // Mobile Safari (esp. private): pin freezes scrolling — scrub without pin.
+    const mobile = window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches;
 
     const trigger = ScrollTrigger.create({
       trigger: section,
-      start: "top top+=40",
-      end: () => (mobile ? "+=180%" : "+=380%"),
-      pin: true,
-      scrub: mobile ? 0.55 : 1.2,
-      anticipatePin: 1,
+      start: mobile ? "top 80%" : "top top+=40",
+      end: () => (mobile ? "bottom top" : "+=380%"),
+      pin: !mobile,
+      scrub: mobile ? 0.35 : 1.2,
+      anticipatePin: mobile ? 0 : 1,
       invalidateOnRefresh: true,
       ...(mobile
         ? {}
@@ -486,10 +504,10 @@ export function VeltraFloorExplorer() {
     <div ref={sectionRef} className="floor-explorer-pin-host" data-no-reveal>
     <section
       aria-labelledby="floor-explorer-heading"
-      className="floor-explorer-section relative overflow-hidden md:min-h-[100svh]"
+      className="floor-explorer-section relative overflow-x-clip md:min-h-[100svh] md:overflow-hidden"
       style={{ backgroundColor: FLOOR_EXPLORER_MANIFEST.background }}
     >
-      <div className="floor-explorer-edges pointer-events-none absolute inset-0" aria-hidden>
+      <div className="floor-explorer-edges pointer-events-none absolute inset-0 hidden md:block" aria-hidden>
         <svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
           <path
             d="M0 28 C360 78, 720 12, 1080 64 C1260 88, 1380 52, 1440 72"
@@ -506,7 +524,7 @@ export function VeltraFloorExplorer() {
         </svg>
       </div>
 
-      <div className="hero-shell relative grid grid-cols-1 items-start gap-5 py-8 pt-[calc(var(--header-h)+0.65rem)] pb-10 md:min-h-[100svh] md:content-center md:items-center md:gap-6 md:py-10 lg:grid-cols-[minmax(16rem,0.38fr)_minmax(0,0.62fr)] lg:gap-8 xl:gap-10">
+      <div className="hero-shell relative grid grid-cols-1 items-start gap-3 py-5 pt-[calc(var(--header-h)+0.2rem)] pb-8 md:min-h-[100svh] md:content-center md:items-center md:gap-6 md:py-10 md:pt-[calc(var(--header-h)+0.65rem)] lg:grid-cols-[minmax(16rem,0.38fr)_minmax(0,0.62fr)] lg:gap-8 xl:gap-10">
         {/* Left: rail + stage copy — on mobile AFTER visual (order-2) */}
         <div className="order-2 flex min-h-0 flex-col justify-center lg:order-1">
           <p className="floor-explorer-kicker text-[0.72rem] font-semibold tracking-[0.22em] uppercase md:text-[0.8rem]">
@@ -614,13 +632,13 @@ export function VeltraFloorExplorer() {
         {/* Right: lodge + rich floor brief */}
         <div className="order-1 flex w-full flex-col justify-center lg:order-2 lg:max-w-[44rem] lg:justify-self-end xl:max-w-[48rem]">
           <div
-            className="relative aspect-[3/2] w-full overflow-hidden sm:aspect-[8/5] lg:aspect-auto lg:h-[min(62svh,36rem)]"
+            className="relative aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-auto lg:h-[min(62svh,36rem)]"
             style={{ backgroundColor: FLOOR_EXPLORER_MANIFEST.background }}
           >
             <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" width={1280} height={720} aria-hidden />
             {!ready ? (
               <div
-                className="absolute inset-0 flex items-center justify-center overflow-hidden"
+                className="absolute inset-0 flex items-start justify-center overflow-hidden"
                 style={{ backgroundColor: FLOOR_EXPLORER_MANIFEST.background }}
               >
                 <Image
@@ -628,7 +646,7 @@ export function VeltraFloorExplorer() {
                   alt=""
                   width={1280}
                   height={720}
-                  className="h-full w-full object-cover opacity-90 lg:object-contain"
+                  className="h-full w-full object-contain object-top opacity-90"
                   aria-hidden
                   priority
                 />
