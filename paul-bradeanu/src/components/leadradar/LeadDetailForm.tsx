@@ -21,8 +21,37 @@ export function LeadDetailForm({ lead }: LeadDetailFormProps) {
   const [phone, setPhone] = useState(lead.phone ?? "");
   const [email, setEmail] = useState(lead.email ?? "");
   const [pending, setPending] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  async function onDelete() {
+    if (
+      !window.confirm(
+        `Ștergi prospectul „${lead.name}”? Acțiunea scoate lead-ul din listă.`,
+      )
+    ) {
+      return;
+    }
+    setDeleting(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/leadradar/businesses/${lead.id}`, {
+        method: "DELETE",
+      });
+      const data = (await res.json()) as { ok?: boolean; message?: string };
+      if (!res.ok || !data.ok) {
+        setError(data.message ?? "Ștergerea a eșuat.");
+        return;
+      }
+      router.push("/leadradar/leads");
+      router.refresh();
+    } catch {
+      setError("Rețeaua a eșuat la ștergere.");
+    } finally {
+      setDeleting(false);
+    }
+  }
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -115,10 +144,18 @@ export function LeadDetailForm({ lead }: LeadDetailFormProps) {
       <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[var(--lr-line-soft)] pt-4">
         <button
           type="submit"
-          disabled={pending}
+          disabled={pending || deleting}
           className="lr-btn lr-btn-primary disabled:opacity-60"
         >
           {pending ? "Salvez…" : "Salvează"}
+        </button>
+        <button
+          type="button"
+          disabled={pending || deleting}
+          onClick={() => void onDelete()}
+          className="lr-btn lr-btn-ghost disabled:opacity-60"
+        >
+          {deleting ? "Șterg…" : "Șterge prospect"}
         </button>
         {error ? (
           <p className="text-sm text-[var(--lr-danger)]" role="alert">

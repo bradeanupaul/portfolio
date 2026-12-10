@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-
 type ArtStatCardProps = {
   image: string;
   label: string;
@@ -22,14 +20,8 @@ export function ArtStatCard({ image, label, value, hint }: ArtStatCardProps) {
         <p className="mt-1 text-xs text-[var(--lr-muted)]">{hint}</p>
       </div>
       <div className="lr-art-stat-media" aria-hidden>
-        <Image
-          src={image}
-          alt=""
-          fill
-          sizes="(max-width: 640px) 90px, (max-width: 1280px) 140px, 180px"
-          className="object-cover object-center"
-          priority={false}
-        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={image} alt="" loading="lazy" decoding="async" />
         <span className="lr-art-stat-glow" />
       </div>
     </div>

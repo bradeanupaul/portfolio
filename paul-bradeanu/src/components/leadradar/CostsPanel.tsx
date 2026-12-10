@@ -28,7 +28,7 @@ type CostsPanelProps = {
 };
 
 const STAT_ART = {
-  calls: "/leadradar/lr-stat-calls.jpg",
+  calls: "/leadradar/lr-stat-calls-v3.jpg",
   input: "/leadradar/lr-stat-input.jpg",
   output: "/leadradar/lr-stat-output.jpg",
   cost: "/leadradar/lr-stat-cost.jpg",
@@ -114,7 +114,7 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
         />
       </div>
 
-      <section className="relative z-0 grid shrink-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="relative z-0 grid shrink-0 gap-3 px-0.5 py-1 sm:grid-cols-2 lg:grid-cols-4">
         <ArtStatCard
           image={STAT_ART.calls}
           label="Apeluri AI"
@@ -141,67 +141,65 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
         />
       </section>
 
-      <section className="lr-panel lr-scroll-card min-h-[14rem] shrink-0 p-0 sm:min-h-[16rem]">
-        <header className="shrink-0 border-b border-[var(--lr-line-soft)] px-5 py-4">
+      <section className="shrink-0 px-0.5 py-1">
+        <div className="mb-3 px-1">
           <h2 className="lr-section-title">Unde s-au dus banii</h2>
           <p className="lr-section-hint">
             Cost pe tip de acțiune, după tarifele Gemini din listă
           </p>
-        </header>
-        <div className="lr-scroll-card-body p-4">
-          {totals.byAction.length === 0 ? (
-            <p className="px-1 py-6 text-sm text-[var(--lr-muted)]">
-              Nicio cheltuială pe filtrul ăsta.
-            </p>
-          ) : (
-            <div className="lr-spend-grid">
-              {totals.byAction.map((row) => {
-                const key = row.key as AiAction;
-                const Icon = ACTION_ICONS[key] ?? Sparkles;
-                return (
-                  <article key={row.key} className="lr-spend-card">
-                    <div className="lr-spend-card-top">
-                      <div className="flex min-w-0 items-start gap-3">
-                        <span className="lr-spend-icon">
-                          <Icon className="h-4 w-4" strokeWidth={2.2} />
-                        </span>
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold">
-                            {AI_ACTION_LABELS[key]}
-                          </p>
-                          <p className="mt-0.5 text-xs leading-relaxed text-[var(--lr-muted)]">
-                            {AI_ACTION_HINTS[key]}
-                          </p>
-                        </div>
-                      </div>
-                      <p className="lr-spend-cost shrink-0">
-                        {formatUsd(row.cost)}
-                      </p>
-                    </div>
-                    <div className="lr-spend-meta">
-                      <span>
-                        <em>Apeluri</em>
-                        <strong>{row.count}</strong>
-                      </span>
-                      <span>
-                        <em>Input</em>
-                        <strong>{row.input.toLocaleString("ro-RO")}</strong>
-                      </span>
-                      <span>
-                        <em>Output</em>
-                        <strong>{row.output.toLocaleString("ro-RO")}</strong>
-                      </span>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          )}
         </div>
+        {totals.byAction.length === 0 ? (
+          <p className="px-1 py-4 text-sm text-[var(--lr-muted)]">
+            Nicio cheltuială pe filtrul ăsta.
+          </p>
+        ) : (
+          <div className="lr-spend-grid">
+            {totals.byAction.map((row) => {
+              const key = row.key as AiAction;
+              const Icon = ACTION_ICONS[key] ?? Sparkles;
+              return (
+                <article key={row.key} className="lr-spend-card">
+                  <div className="lr-spend-card-top">
+                    <div className="flex min-w-0 items-start gap-3">
+                      <span className="lr-spend-icon">
+                        <Icon className="h-4 w-4" strokeWidth={2.2} />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold">
+                          {AI_ACTION_LABELS[key]}
+                        </p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-[var(--lr-muted)]">
+                          {AI_ACTION_HINTS[key]}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="lr-spend-cost shrink-0">
+                      {formatUsd(row.cost)}
+                    </p>
+                  </div>
+                  <div className="lr-spend-meta">
+                    <span>
+                      <em>Apeluri</em>
+                      <strong>{row.count}</strong>
+                    </span>
+                    <span>
+                      <em>Input</em>
+                      <strong>{row.input.toLocaleString("ro-RO")}</strong>
+                    </span>
+                    <span>
+                      <em>Output</em>
+                      <strong>{row.output.toLocaleString("ro-RO")}</strong>
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </section>
 
-      <section className="lr-panel lr-scroll-card min-h-[16rem] flex-1 p-0">
-        <header className="shrink-0 border-b border-[var(--lr-line-soft)] px-4 py-3">
+      <section className="lr-panel lr-scroll-card min-h-[14rem] flex-1 p-0">
+        <header className="shrink-0 px-4 py-3">
           <h2 className="lr-section-title">Jurnal apeluri</h2>
           <p className="lr-section-hint">
             Fiecare linie = un apel facturat, cu tokeni și cost exact
@@ -272,7 +270,7 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
         </div>
       </section>
 
-      <section className="lr-panel shrink-0 p-5">
+      <section className="shrink-0 px-1 pb-2 pt-1">
         <h2 className="lr-section-title">Cum calculăm</h2>
         <ul className="mt-3 space-y-2 text-sm text-[var(--lr-muted)]">
           {Object.values(GEMINI_PRICING).map((p) => (

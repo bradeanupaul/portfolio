@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Search } from "lucide-react";
+import { Plus, Search, Trash2 } from "lucide-react";
 import {
   CRM_STATUSES,
   CRM_STATUS_COLORS,
@@ -23,6 +23,7 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
   const { query, setQuery, statusFilter, setStatusFilter } = useLeadsSession();
   const [creating, setCreating] = useState(false);
   const [rescoring, setRescoring] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -72,6 +73,33 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
       setError("Rețeaua a eșuat.");
     } finally {
       setCreating(false);
+    }
+  }
+
+  async function deleteLead(id: string, name: string) {
+    if (
+      !window.confirm(
+        `Ștergi prospectul „${name}”? Acțiunea scoate lead-ul din listă.`,
+      )
+    ) {
+      return;
+    }
+    setError(null);
+    setDeletingId(id);
+    try {
+      const res = await fetch(`/api/leadradar/businesses/${id}`, {
+        method: "DELETE",
+      });
+      const data = (await res.json()) as { ok?: boolean; message?: string };
+      if (!res.ok || !data.ok) {
+        setError(data.message ?? "Ștergerea a eșuat.");
+        return;
+      }
+      setItems((prev) => prev.filter((item) => item.id !== id));
+    } catch {
+      setError("Rețeaua a eșuat la ștergere.");
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -167,17 +195,21 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
                 <th className="px-4 py-3.5">Firmă</th>
                 <th className="px-4 py-3.5">Oraș</th>
                 <th className="px-4 py-3.5">Status</th>
-                <th className="px-4 py-3.5" title="Mai mare = mai interesant (site slab / lipsă)">
+                <th
+                  className="px-4 py-3.5"
+                  title="Mai mare = mai interesant (site slab / lipsă)"
+                >
                   Oport.
                 </th>
                 <th className="px-4 py-3.5">Modificat</th>
+                <th className="px-4 py-3.5 text-right"> </th>
               </tr>
             </thead>
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={5}
+                    colSpan={6}
                     className="px-4 py-12 text-center text-[var(--lr-muted)]"
                   >
                     Niciun rezultat pentru filtrele astea.
@@ -218,6 +250,18 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
                     </td>
                     <td className="px-4 py-3.5 text-xs text-[var(--lr-muted)]">
                       {new Date(lead.updatedAt).toLocaleString("ro-RO")}
+                    </td>
+                    <td className="px-3 py-3.5 text-right">
+                      <button
+                        type="button"
+                        className="lr-icon-btn"
+                        aria-label={`Șterge ${lead.name}`}
+                        title="Șterge prospect"
+                        disabled={deletingId === lead.id}
+                        onClick={() => void deleteLead(lead.id, lead.name)}
+                      >
+                        <Trash2 className="h-4 w-4" strokeWidth={2.1} />
+                      </button>
                     </td>
                   </tr>
                 ))

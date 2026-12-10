@@ -192,6 +192,19 @@ export async function updateBusiness(
   return rowToBusiness(row);
 }
 
+export async function deleteBusiness(id: string): Promise<boolean> {
+  if (leadRadarStoreMode() === "demo") {
+    const before = demoStore.businesses.length;
+    demoStore.businesses = demoStore.businesses.filter((b) => b.id !== id);
+    return demoStore.businesses.length < before;
+  }
+  const row = await rpc<DbBusinessRow | null>("lr_delete_business", {
+    p_secret: getLeadRadarSecret(),
+    p_id: id,
+  });
+  return Boolean(row);
+}
+
 export type NoteRow = {
   id: string;
   business_id: string;
