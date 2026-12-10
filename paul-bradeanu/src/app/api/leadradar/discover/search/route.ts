@@ -10,13 +10,60 @@ import {
   searchPlacesText,
   type PlacesHit,
 } from "@/lib/leadradar/places";
-import { normalizeWebsiteUrl } from "@/lib/leadradar/phone";
+import {
+  normalizeWebsiteUrl,
+  phoneToWhatsAppDigits,
+} from "@/lib/leadradar/phone";
 import {
   computeOpportunityScore,
   hasUsableContact,
 } from "@/lib/leadradar/scoring";
 import { createBusiness, listBusinesses } from "@/lib/leadradar/store";
+import type { Business } from "@/lib/leadradar/types";
 import { z } from "zod";
+
+function websiteHostKey(raw: string | null | undefined): string | null {
+  const url = normalizeWebsiteUrl(raw);
+  if (!url) return null;
+  try {
+    return `web:${new URL(url).hostname.replace(/^www\./i, "").toLowerCase()}`;
+  } catch {
+    return null;
+  }
+}
+
+function keysForHit(hit: PlacesHit): string[] {
+  const keys = [
+    `id:${hit.placeId}`,
+    `name:${hit.name.trim().toLowerCase()}|${(hit.city ?? "").trim().toLowerCase()}`,
+  ];
+  const phone = phoneToWhatsAppDigits(hit.phone);
+  if (phone) keys.push(`phone:${phone}`);
+  const web = websiteHostKey(hit.website);
+  if (web) keys.push(web);
+  return keys;
+}
+
+function keysForBusiness(b: Business): string[] {
+  const keys = [
+    `name:${b.name.trim().toLowerCase()}|${(b.city ?? "").trim().toLowerCase()}`,
+  ];
+  const pid = b.metadata?.googlePlaceId;
+  if (typeof pid === "string" && pid) keys.push(`id:${pid}`);
+  const phone = phoneToWhatsAppDigits(b.phone);
+  if (phone) keys.push(`phone:${phone}`);
+  const web = websiteHostKey(b.website);
+  if (web) keys.push(web);
+  return keys;
+}
+
+function anySeen(seen: Set<string>, keys: string[]): boolean {
+  return keys.some((k) => seen.has(k));
+}
+
+function markSeen(seen: Set<string>, keys: string[]) {
+  for (const k of keys) seen.add(k);
+}
 
 export const instant = false;
 export const maxDuration = 300;
@@ -28,7 +75,8 @@ const bodySchema = z.object({
   cities: z.array(z.string().min(1).max(80)).min(1).max(8),
   customQuery: z.string().max(120).optional(),
   importToCrm: z.boolean().optional().default(true),
-  maxPerQuery: z.number().int().min(5).max(20).optional().default(10),
+  /** Target unique places per text query (paged; Google max ~60). */
+  maxPerQuery: z.number().int().min(10).max(60).optional().default(40),
 });
 
 type SseEvent =
@@ -224,12 +272,13 @@ export async function POST(request: Request) {
 
         const existing = await listBusinesses();
         for (const b of existing) {
-          const pid = b.metadata?.googlePlaceId;
-          if (typeof pid === "string" && pid) seen.add(`id:${pid}`);
-          seen.add(
-            `name:${b.name.toLowerCase()}|${(b.city ?? "").toLowerCase()}`,
-          );
+          markSeen(seen, keysForBusiness(b));
         }
+        send({
+          type: "status",
+          stage: "boot",
+          message: `${existing.length} prospecte în CRM — le sar automat la re-căutare`,
+        });
 
         for (let i = 0; i < queries.length; i += 1) {
           const query = queries[i]!;
@@ -240,53 +289,88 @@ export async function POST(request: Request) {
             total: queries.length,
           });
 
-          const result = await searchPlacesText(query, {
-            pageSize: maxPerQuery,
+          send({
+            type: "status",
+            stage: "places",
+            message: `Places · ${query} (țintă ${maxPerQuery} noi / query)`,
           });
 
-          if (result.rawError) {
-            send({ type: "error", message: `${query}: ${result.rawError}` });
+          const queue: PlacesHit[] = [];
+          let queryFound = 0;
+          let querySkipped = 0;
+          let queryIgnored = 0;
+          let pages = 0;
+          let pageToken: string | undefined;
+          // Always allow up to 3 Places pages so CRM duplicates don't starve the limit.
+          const maxPages = 3;
+          let lastError: string | undefined;
+
+          while (pages < maxPages && queue.length < maxPerQuery) {
+            const remaining = maxPerQuery - queue.length;
+            const page = await searchPlacesText(query, {
+              pageSize: Math.min(20, Math.max(remaining, 5)),
+              pageToken,
+            });
+            pages += 1;
+
+            if (page.rawError) {
+              lastError = page.rawError;
+              break;
+            }
+
+            for (const hit of page.hits) {
+              const keys = keysForHit(hit);
+              if (anySeen(seen, keys)) {
+                querySkipped += 1;
+                skipped += 1;
+                continue;
+              }
+
+              if (!hasUsableContact(hit)) {
+                queryIgnored += 1;
+                ignored += 1;
+                markSeen(seen, keys);
+                send({
+                  type: "hit",
+                  hit,
+                  imported: false,
+                  skipped: false,
+                  ignored: true,
+                  reason: "fără contact",
+                });
+                continue;
+              }
+
+              markSeen(seen, keys);
+              found += 1;
+              queryFound += 1;
+              queue.push(hit);
+              if (queue.length >= maxPerQuery) break;
+            }
+
+            if (!page.nextPageToken || queue.length >= maxPerQuery) break;
+            pageToken = page.nextPageToken;
+            await new Promise((r) => setTimeout(r, 350));
+          }
+
+          if (lastError && queue.length === 0 && queryFound === 0) {
+            send({ type: "error", message: `${query}: ${lastError}` });
             send({ type: "query_done", query, found: 0 });
             continue;
           }
 
-          const queue: PlacesHit[] = [];
-          let queryFound = 0;
-
-          for (const hit of result.hits) {
-            const idKey = `id:${hit.placeId}`;
-            const nameKey = `name:${hit.name.toLowerCase()}|${(hit.city ?? "").toLowerCase()}`;
-            if (seen.has(idKey) || seen.has(nameKey)) {
-              skipped += 1;
-              send({
-                type: "hit",
-                hit,
-                imported: false,
-                skipped: true,
-                reason: "duplicat",
-              });
-              continue;
-            }
-
-            if (!hasUsableContact(hit)) {
-              ignored += 1;
-              send({
-                type: "hit",
-                hit,
-                imported: false,
-                skipped: false,
-                ignored: true,
-                reason: "fără contact",
-              });
-              continue;
-            }
-
-            seen.add(idKey);
-            seen.add(nameKey);
-            found += 1;
-            queryFound += 1;
-            queue.push(hit);
+          if (lastError) {
+            send({
+              type: "error",
+              message: `${query}: ${lastError} (am păstrat ce era deja încărcat)`,
+            });
           }
+
+          send({
+            type: "status",
+            stage: "places",
+            message: `${query}: ${queryFound} noi · ${querySkipped} deja în Prospecte · ${queryIgnored} fără contact · ${pages} pag.`,
+          });
 
           const withoutSite = queue.filter((h) => !normalizeWebsiteUrl(h.website));
           const withSite = queue.filter((h) => Boolean(normalizeWebsiteUrl(h.website)));

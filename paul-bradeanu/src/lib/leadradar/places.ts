@@ -24,27 +24,36 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
   {
     id: "restaurant",
     label: "Restaurante",
-    queries: ["restaurant {oras}", "pizzerie {oras}"],
+    queries: [
+      "restaurant {oras}",
+      "pizzerie {oras}",
+      "bistro {oras}",
+      "trattoria {oras}",
+    ],
   },
   {
     id: "cafe",
     label: "Cafenele & coffee shop",
-    queries: ["cafenea {oras}", "coffee shop {oras}"],
+    queries: ["cafenea {oras}", "coffee shop {oras}", "patiserie {oras}"],
   },
   {
     id: "hotel",
     label: "Hoteluri & pensiuni",
-    queries: ["hotel {oras}", "pensiune {oras}"],
+    queries: ["hotel {oras}", "pensiune {oras}", "apartament hotel {oras}"],
   },
   {
     id: "bar",
     label: "Baruri & pub-uri",
-    queries: ["bar {oras}", "pub {oras}"],
+    queries: ["bar {oras}", "pub {oras}", "wine bar {oras}"],
   },
   {
     id: "salon",
-    label: "Salowane & beauty",
-    queries: ["salon frizerie {oras}", "salon unghii {oras}"],
+    label: "Saloane & beauty",
+    queries: [
+      "salon frizerie {oras}",
+      "salon unghii {oras}",
+      "salon coafor {oras}",
+    ],
   },
   {
     id: "custom",
@@ -234,6 +243,52 @@ export async function searchPlacesText(
   return {
     hits,
     nextPageToken: json.nextPageToken ?? null,
+  };
+}
+
+/**
+ * Places Text Search returns max 20/page. Keep paging until we hit
+ * `target` unique place IDs or run out of pages (Google soft-caps ~3).
+ */
+export async function searchPlacesPaged(
+  textQuery: string,
+  opts?: { target?: number; maxPages?: number },
+): Promise<{ hits: PlacesHit[]; pages: number; rawError?: string }> {
+  const target = Math.min(Math.max(opts?.target ?? 40, 1), 60);
+  const maxPages = Math.min(Math.max(opts?.maxPages ?? 3, 1), 3);
+  const byId = new Map<string, PlacesHit>();
+  let pageToken: string | undefined;
+  let pages = 0;
+  let rawError: string | undefined;
+
+  while (pages < maxPages && byId.size < target) {
+    const remaining = target - byId.size;
+    const pageSize = Math.min(20, Math.max(remaining, 5));
+    const result = await searchPlacesText(textQuery, {
+      pageSize,
+      pageToken,
+    });
+    pages += 1;
+
+    if (result.rawError) {
+      rawError = result.rawError;
+      break;
+    }
+
+    for (const hit of result.hits) {
+      if (!byId.has(hit.placeId)) byId.set(hit.placeId, hit);
+    }
+
+    if (!result.nextPageToken) break;
+    pageToken = result.nextPageToken;
+    // Google asks for a short pause before using nextPageToken.
+    await new Promise((r) => setTimeout(r, 350));
+  }
+
+  return {
+    hits: [...byId.values()].slice(0, target),
+    pages,
+    rawError,
   };
 }
 

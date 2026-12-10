@@ -22,6 +22,7 @@ import { Select } from "@/components/leadradar/ui/Select";
 import { CardMotion, Rise } from "@/components/leadradar/ui/rise";
 import {
   useDiscoverSession,
+  type DiscoverLimit,
   type DiscoverResultRow,
 } from "@/components/leadradar/session";
 import {
@@ -38,6 +39,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
     cities,
     customQuery,
     importToCrm,
+    maxPerQuery,
     running,
     logs,
     results,
@@ -46,6 +48,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
     setPresetId,
     setCustomQuery,
     setImportToCrm,
+    setMaxPerQuery,
     toggleCity,
     startSearch,
     clearResults,
@@ -108,6 +111,17 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
               />
             </label>
           ) : null}
+          <Select
+            label="Limită rezultate noi / interogare"
+            value={String(maxPerQuery)}
+            onChange={(v) => setMaxPerQuery(Number(v) as DiscoverLimit)}
+            options={[
+              { value: "10", label: "10 — rapid" },
+              { value: "20", label: "20 — echilibrat" },
+              { value: "40", label: "40 — generos" },
+              { value: "60", label: "60 — maxim Places" },
+            ]}
+          />
           <label className="flex items-center gap-2 px-1 text-sm">
             <input
               type="checkbox"
@@ -134,7 +148,8 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
             <li>
               <Gauge className="h-3.5 w-3.5" aria-hidden />
               <span>
-                Site-urile trec automat prin <strong>PageSpeed</strong>
+                Deja în Prospecte → <strong>sărite</strong> (fără re-import /
+                PageSpeed)
               </span>
             </li>
           </ul>
@@ -142,7 +157,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
 
         <div>
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]">
-            Orașe (max 6)
+            Orașe (max 8) — mai multe orașe = mai multe rezultate
           </p>
           <div className="flex flex-wrap gap-1.5">
             {DISCOVER_CITIES.map((city) => {

@@ -43,11 +43,14 @@ export type DiscoverSummary = {
   ignored: number;
 };
 
+export type DiscoverLimit = 10 | 20 | 40 | 60;
+
 type DiscoverSession = {
   presetId: string;
   cities: string[];
   customQuery: string;
   importToCrm: boolean;
+  maxPerQuery: DiscoverLimit;
   running: boolean;
   logs: DiscoverLogLine[];
   results: DiscoverResultRow[];
@@ -57,6 +60,7 @@ type DiscoverSession = {
   setCities: (v: string[] | ((prev: string[]) => string[])) => void;
   setCustomQuery: (v: string) => void;
   setImportToCrm: (v: boolean) => void;
+  setMaxPerQuery: (v: DiscoverLimit) => void;
   toggleCity: (city: string) => void;
   startSearch: (placesReady: boolean) => Promise<void>;
   clearResults: () => void;
@@ -113,6 +117,7 @@ export function LeadRadarSessionProvider({ children }: { children: ReactNode }) 
   const [cities, setCities] = useState<string[]>(["Cluj-Napoca"]);
   const [customQuery, setCustomQuery] = useState("");
   const [importToCrm, setImportToCrm] = useState(true);
+  const [maxPerQuery, setMaxPerQuery] = useState<DiscoverLimit>(40);
   const [running, setRunning] = useState(false);
   const [logs, setLogs] = useState<DiscoverLogLine[]>([]);
   const [results, setResults] = useState<DiscoverResultRow[]>([]);
@@ -138,8 +143,15 @@ export function LeadRadarSessionProvider({ children }: { children: ReactNode }) 
     cities,
     customQuery,
     importToCrm,
+    maxPerQuery,
   });
-  filtersRef.current = { presetId, cities, customQuery, importToCrm };
+  filtersRef.current = {
+    presetId,
+    cities,
+    customQuery,
+    importToCrm,
+    maxPerQuery,
+  };
 
   const pushLog = useCallback((line: Omit<DiscoverLogLine, "id">) => {
     const entry: DiscoverLogLine = { ...line, id: `l-${++logSeq}` };
@@ -153,7 +165,7 @@ export function LeadRadarSessionProvider({ children }: { children: ReactNode }) 
         if (prev.length === 1) return prev;
         return prev.filter((c) => c !== city);
       }
-      if (prev.length >= 6) return prev;
+      if (prev.length >= 8) return prev;
       return [...prev, city];
     });
   }, []);
@@ -177,8 +189,13 @@ export function LeadRadarSessionProvider({ children }: { children: ReactNode }) 
       const ac = new AbortController();
       abortRef.current = ac;
 
-      const { presetId: p, cities: c, customQuery: q, importToCrm: imp } =
-        filtersRef.current;
+      const {
+        presetId: p,
+        cities: c,
+        customQuery: q,
+        importToCrm: imp,
+        maxPerQuery: limit,
+      } = filtersRef.current;
 
       setRunning(true);
       setLogs([]);
@@ -188,7 +205,7 @@ export function LeadRadarSessionProvider({ children }: { children: ReactNode }) 
       pushLog({
         kind: "status",
         stage: "boot",
-        text: "Conectez la Google Places…",
+        text: `Conectez la Google Places… (max ${limit} noi / interogare)`,
       });
 
       try {
@@ -201,7 +218,7 @@ export function LeadRadarSessionProvider({ children }: { children: ReactNode }) 
             cities: c,
             customQuery: q.trim() || undefined,
             importToCrm: imp,
-            maxPerQuery: 10,
+            maxPerQuery: limit,
           }),
         });
 
@@ -342,6 +359,7 @@ export function LeadRadarSessionProvider({ children }: { children: ReactNode }) 
         cities,
         customQuery,
         importToCrm,
+        maxPerQuery,
         running,
         logs,
         results,
@@ -351,6 +369,7 @@ export function LeadRadarSessionProvider({ children }: { children: ReactNode }) 
         setCities,
         setCustomQuery,
         setImportToCrm,
+        setMaxPerQuery,
         toggleCity,
         startSearch,
         clearResults,
@@ -385,6 +404,7 @@ export function LeadRadarSessionProvider({ children }: { children: ReactNode }) 
       cities,
       customQuery,
       importToCrm,
+      maxPerQuery,
       running,
       logs,
       results,
