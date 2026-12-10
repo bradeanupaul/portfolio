@@ -5,7 +5,7 @@
 :HL["/veltra/_next/static/media/8760c4774489e4ba-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/veltra/_next/static/media/f9e1dbe9676d9bb6-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/veltra/_next/static/css/d3639523f7b47166.css","style"]
-:HL["/veltra/_next/static/css/73a44405c80c1f49.css","style"]
+:HL["/veltra/_next/static/css/6f41f81f5c9e4ee0.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"rezervari","h":96,"c":"$Q2"}]]
-0:{"b":"JJxusPIT_NMo0tihpDPG5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"ItdpCzDatZ8SHBNJSiMbF","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

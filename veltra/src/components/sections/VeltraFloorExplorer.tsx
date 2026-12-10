@@ -52,6 +52,109 @@ function useIsMobile() {
 }
 
 /** Phone: static floor cards + prev/next — no scrub house, no scroll lock. */
+function factKind(fact: string): "area" | "guests" | "climate" | "view" | "bath" | "sound" | "terrace" | "hours" | "fire" | "default" {
+  const f = fact.toLowerCase();
+  if (f.includes("m²") || f.includes("m2")) return "area";
+  if (f.includes("oaspeți") || f.includes("locuri")) return "guests";
+  if (f.includes("aer") || f.includes("ac ") || f.includes("acîn") || f.startsWith("ac ")) return "climate";
+  if (f.includes("vedere") || f.includes("ferestre") || f.includes("grădin")) return "view";
+  if (f.includes("baie") || f.includes("en-suite")) return "bath";
+  if (f.includes("izolare") || f.includes("fonic")) return "sound";
+  if (f.includes("teras") || f.includes("balcon") || f.includes("acces")) return "terrace";
+  if (f.includes("deschis") || f.includes("zi")) return "hours";
+  if (f.includes("șemineu") || f.includes("semineu")) return "fire";
+  return "default";
+}
+
+function FactIcon({ kind }: { kind: ReturnType<typeof factKind> }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    className: "h-[1.05rem] w-[1.05rem]",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.5,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
+  };
+
+  switch (kind) {
+    case "area":
+      return (
+        <svg {...common}>
+          <path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" />
+          <path d="M8 8h8v8H8z" />
+        </svg>
+      );
+    case "guests":
+      return (
+        <svg {...common}>
+          <path d="M16 19v-1.5A2.5 2.5 0 0 0 13.5 15h-3A2.5 2.5 0 0 0 8 17.5V19" />
+          <circle cx="12" cy="9" r="2.5" />
+          <path d="M20 19v-1a2 2 0 0 0-1.5-1.94M4 19v-1a2 2 0 0 1 1.5-1.94" />
+          <path d="M15.5 7.5a2 2 0 1 1 0 4M8.5 7.5a2 2 0 1 0 0 4" />
+        </svg>
+      );
+    case "climate":
+      return (
+        <svg {...common}>
+          <path d="M12 3v10.5" />
+          <path d="M12 13.5a3 3 0 1 0 3 3" />
+          <path d="M9 6.5 12 3l3 3.5" />
+        </svg>
+      );
+    case "view":
+      return (
+        <svg {...common}>
+          <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg>
+      );
+    case "bath":
+      return (
+        <svg {...common}>
+          <path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3Z" />
+          <path d="M6 12V7a2 2 0 0 1 2-2h1" />
+        </svg>
+      );
+    case "sound":
+      return (
+        <svg {...common}>
+          <path d="M11 6 7 9H4v6h3l4 3V6Z" />
+          <path d="M16 9.5a3.5 3.5 0 0 1 0 5" />
+        </svg>
+      );
+    case "terrace":
+      return (
+        <svg {...common}>
+          <path d="M4 14h16" />
+          <path d="M6 14v5M18 14v5M4 19h16" />
+          <path d="M8 14V9l4-3 4 3v5" />
+        </svg>
+      );
+    case "hours":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 8v4.5L15 15" />
+        </svg>
+      );
+    case "fire":
+      return (
+        <svg {...common}>
+          <path d="M12 3c2 3 1 5-1 7 3 0 5 2 5 5a6 6 0 1 1-12 0c0-3 2-5 4-6-1 2 0 3 1 4 0-4 2-7 3-10Z" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 5v2M12 17v2M5 12h2M17 12h2" />
+        </svg>
+      );
+  }
+}
+
 function MobileFloorExplorer() {
   const [navIndex, setNavIndex] = useState(0);
   const stage = FLOOR_NAV_STAGES[navIndex] ?? FLOOR_NAV_STAGES[0]!;
@@ -64,7 +167,7 @@ function MobileFloorExplorer() {
   return (
     <section
       aria-labelledby="floor-explorer-heading"
-      className="floor-explorer-section relative isolate overflow-hidden py-10"
+      className="floor-explorer-section relative isolate overflow-hidden py-14"
       style={{ backgroundColor: FLOOR_EXPLORER_MANIFEST.background }}
       data-no-reveal
     >
@@ -75,20 +178,20 @@ function MobileFloorExplorer() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-y-0 -right-[18%] left-[28%]"
           aria-hidden
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={stage.poster}
             alt=""
-            className="h-full w-full object-cover opacity-[0.18] blur-[1px]"
+            className="h-full w-full object-cover object-center opacity-[0.48]"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, color-mix(in srgb, #013125 72%, transparent) 0%, color-mix(in srgb, #013125 88%, transparent) 45%, #013125 100%)",
+                "linear-gradient(90deg, #013125 0%, color-mix(in srgb, #013125 55%, transparent) 42%, color-mix(in srgb, #013125 28%, transparent) 100%), linear-gradient(180deg, color-mix(in srgb, #013125 35%, transparent) 0%, transparent 28%, color-mix(in srgb, #013125 55%, transparent) 78%, #013125 100%)",
             }}
           />
         </motion.div>
@@ -100,12 +203,12 @@ function MobileFloorExplorer() {
         </p>
         <h2
           id="floor-explorer-heading"
-          className="floor-explorer-title mt-2 font-serif text-[clamp(1.65rem,6.2vw,2.4rem)] leading-[1.05] text-balance"
+          className="floor-explorer-title mt-3 max-w-[16ch] font-serif text-[clamp(1.65rem,6.2vw,2.4rem)] leading-[1.05] text-balance"
         >
           Patru niveluri, de la mansardă la parter
         </h2>
 
-        <div className="mt-6 flex items-center justify-between gap-3">
+        <div className="mt-8 flex items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => go(-1)}
@@ -132,7 +235,7 @@ function MobileFloorExplorer() {
           </button>
         </div>
 
-        <ol className="mt-4 flex justify-center gap-2" aria-label="Niveluri lodje">
+        <ol className="mt-5 flex justify-center gap-2.5" aria-label="Niveluri lodje">
           {FLOOR_NAV_STAGES.map((s, i) => (
             <li key={s.id}>
               <button
@@ -149,51 +252,57 @@ function MobileFloorExplorer() {
           ))}
         </ol>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={stage.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
-            className="mt-7"
-          >
-            <h3 className="floor-explorer-title font-serif text-[clamp(1.45rem,5.4vw,2.1rem)] leading-[1.1] text-balance">
-              {stage.headline}
-            </h3>
-            <p className="floor-explorer-body mt-3 max-w-[40ch] text-[0.95rem] leading-[1.55]">
-              {stage.description}
-            </p>
-            <p className="mt-4 font-serif text-[1.15rem] leading-snug text-[#F4F1E9]/92">
-              {stage.highlight}
-            </p>
+        <div className="relative mt-9 min-h-[34.5rem]">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={stage.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="absolute inset-0 flex flex-col"
+            >
+              <h3 className="floor-explorer-title max-w-[18ch] font-serif text-[clamp(1.45rem,5.4vw,2.1rem)] leading-[1.1] text-balance">
+                {stage.headline}
+              </h3>
+              <p className="floor-explorer-body mt-4 max-w-[34ch] text-[0.95rem] leading-[1.6]">
+                {stage.description}
+              </p>
+              <p className="mt-5 max-w-[28ch] font-serif text-[1.12rem] leading-snug text-[#F4F1E9]/92">
+                {stage.highlight}
+              </p>
 
-            <ul className="mt-5 grid gap-y-3.5">
-              {stage.spaces.map((space) => (
-                <li key={space.name} className="flex gap-3">
-                  <span className="mt-0.5 text-[#C79D78]" aria-hidden>
-                    <DetailIcon name={space.icon} />
-                  </span>
-                  <span>
-                    <span className="block text-[1.02rem] font-medium text-[#F4F1E9]">{space.name}</span>
-                    <span className="floor-explorer-detail mt-0.5 block text-[0.92rem] leading-snug">
-                      {space.note}
+              <ul className="mt-7 grid gap-y-4">
+                {stage.spaces.map((space) => (
+                  <li key={space.name} className="flex gap-3">
+                    <span className="mt-0.5 text-[#C79D78]" aria-hidden>
+                      <DetailIcon name={space.icon} />
                     </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+                    <span>
+                      <span className="block text-[1.02rem] font-medium text-[#F4F1E9]">{space.name}</span>
+                      <span className="floor-explorer-detail mt-0.5 block text-[0.92rem] leading-snug">
+                        {space.note}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
 
-            <p className="floor-explorer-detail mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[0.88rem] tracking-wide">
-              {stage.facts.map((fact, i) => (
-                <span key={fact} className="inline-flex items-center gap-2.5">
-                  {i > 0 ? <span className="text-[#C79D78]/55" aria-hidden>·</span> : null}
-                  {fact}
-                </span>
-              ))}
-            </p>
-          </motion.div>
-        </AnimatePresence>
+              <ul className="mt-auto grid grid-cols-2 gap-x-3 gap-y-3.5 pt-8">
+                {stage.facts.map((fact) => (
+                  <li key={fact} className="flex items-start gap-2.5">
+                    <span className="mt-0.5 shrink-0 text-[#C79D78]" aria-hidden>
+                      <FactIcon kind={factKind(fact)} />
+                    </span>
+                    <span className="floor-explorer-detail text-[0.88rem] leading-snug tracking-wide text-[#F4F1E9]/88">
+                      {fact}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );
