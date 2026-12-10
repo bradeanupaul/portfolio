@@ -126,7 +126,7 @@ export function Hero() {
           </Reveal>
 
           <h1
-            className="hero-title mt-3 font-serif text-[clamp(2.45rem,7vw,4.85rem)] text-white md:mt-4 md:text-pine"
+            className="hero-title mt-3 font-serif text-[clamp(2.05rem,7.4vw,4.85rem)] text-white md:mt-4 md:text-pine"
             style={{ lineHeight: 0.95 }}
           >
             <RevealLine immediate active={ready} delay={0.12}>

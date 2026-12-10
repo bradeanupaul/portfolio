@@ -156,9 +156,10 @@ function measureOpaqueBounds(img: HTMLImageElement): Bounds {
     }
   }
   if (maxX <= minX || maxY <= minY) return full;
-  const padX = Math.round(w * 0.06);
-  const padTop = Math.round(h * 0.08);
-  const padBottom = Math.round(h * 0.1);
+  // Tight crop — strip the empty green plate around the lodge.
+  const padX = Math.max(2, Math.round(w * 0.006));
+  const padTop = Math.max(2, Math.round(h * 0.006));
+  const padBottom = Math.max(2, Math.round(h * 0.01));
   const x = Math.max(0, minX - padX);
   const y = Math.max(0, minY - padTop);
   return {
@@ -202,13 +203,15 @@ function drawFrame(
   ctx.fillRect(0, 0, cssW, cssH);
 
   const b = stableBounds;
-  // Mobile: fill the stage more. Desktop: keep breathing room.
+  // Mobile: cover the stage (crop empty plate). Desktop: contained with air.
   const compact = cssW < 1024;
-  const fit = Math.min(cssW / b.w, cssH / b.h) * (compact ? 1.12 : 0.88);
+  const contain = Math.min(cssW / b.w, cssH / b.h);
+  const cover = Math.max(cssW / b.w, cssH / b.h);
+  const fit = compact ? cover * 1.04 : contain * 0.9;
   const dw = b.w * fit;
   const dh = b.h * fit;
   const dx = (cssW - dw) / 2;
-  const dy = Math.max(0, (cssH - dh) * (compact ? 0.06 : 0.22));
+  const dy = compact ? (cssH - dh) / 2 : Math.max(0, (cssH - dh) * 0.18);
   ctx.drawImage(img, b.x, b.y, b.w, b.h, dx, dy, dw, dh);
 }
 
@@ -500,15 +503,15 @@ export function VeltraFloorExplorer() {
         </svg>
       </div>
 
-      <div className="hero-shell relative grid grid-cols-1 items-start gap-8 py-12 pt-[calc(var(--header-h)+1rem)] pb-16 md:min-h-[100svh] md:content-center md:items-center md:gap-6 md:py-10 lg:grid-cols-[minmax(16rem,0.38fr)_minmax(0,0.62fr)] lg:gap-8 xl:gap-10">
+      <div className="hero-shell relative grid grid-cols-1 items-start gap-5 py-8 pt-[calc(var(--header-h)+0.65rem)] pb-10 md:min-h-[100svh] md:content-center md:items-center md:gap-6 md:py-10 lg:grid-cols-[minmax(16rem,0.38fr)_minmax(0,0.62fr)] lg:gap-8 xl:gap-10">
         {/* Left: rail + stage copy — on mobile AFTER visual (order-2) */}
         <div className="order-2 flex min-h-0 flex-col justify-center lg:order-1">
-          <p className="floor-explorer-kicker text-[0.8rem] font-semibold tracking-[0.22em] uppercase">
+          <p className="floor-explorer-kicker text-[0.72rem] font-semibold tracking-[0.22em] uppercase md:text-[0.8rem]">
             Planul lodjei
           </p>
           <h2
             id="floor-explorer-heading"
-            className="floor-explorer-title mt-2.5 font-serif text-[clamp(2rem,3.2vw,2.85rem)] leading-[1.05] text-balance"
+            className="floor-explorer-title mt-2 font-serif text-[clamp(1.65rem,6.2vw,2.85rem)] leading-[1.05] text-balance"
           >
             Patru niveluri, de la mansardă la parter
           </h2>
@@ -582,19 +585,19 @@ export function VeltraFloorExplorer() {
                   <p className="floor-explorer-kicker text-[0.76rem] font-semibold tracking-[0.18em] uppercase">
                     {active.label}
                   </p>
-                  <h3 className="floor-explorer-title mt-2 font-serif text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.1] text-balance md:min-h-[2.6em]">
+                  <h3 className="floor-explorer-title mt-2 font-serif text-[clamp(1.45rem,5.4vw,2.5rem)] leading-[1.1] text-balance md:min-h-[2.6em]">
                     {active.headline}
                   </h3>
-                  <p className="floor-explorer-body mt-3.5 max-w-[38ch] text-[1.08rem] leading-[1.65] md:min-h-[4.8em]">
+                  <p className="floor-explorer-body mt-3 max-w-[38ch] text-[0.95rem] leading-[1.55] md:mt-3.5 md:min-h-[4.8em] md:text-[1.08rem] md:leading-[1.65]">
                     {active.description}
                   </p>
 
-                  <div className="mt-7">
+                  <div className="mt-5 md:mt-7">
                     <Button
                       href={active.ctaHref}
                       variant="sand"
                       arrow
-                      className="fac-cta min-h-12 rounded-none px-6 text-[1rem]"
+                      className="fac-cta min-h-11 rounded-none px-5 text-[0.95rem] md:min-h-12 md:px-6 md:text-[1rem]"
                     >
                       {active.ctaLabel}
                     </Button>
@@ -608,7 +611,7 @@ export function VeltraFloorExplorer() {
         {/* Right: lodge + rich floor brief */}
         <div className="order-1 flex w-full flex-col justify-center lg:order-2 lg:max-w-[44rem] lg:justify-self-end xl:max-w-[48rem]">
           <div
-            className="relative aspect-[6/5] w-full overflow-hidden sm:aspect-[5/4] lg:aspect-auto lg:h-[min(62svh,36rem)]"
+            className="relative aspect-[3/2] w-full overflow-hidden sm:aspect-[8/5] lg:aspect-auto lg:h-[min(62svh,36rem)]"
             style={{ backgroundColor: FLOOR_EXPLORER_MANIFEST.background }}
           >
             <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" width={1280} height={720} aria-hidden />
@@ -622,7 +625,7 @@ export function VeltraFloorExplorer() {
                   alt=""
                   width={1280}
                   height={720}
-                  className="h-full w-full object-contain opacity-90"
+                  className="h-full w-full object-cover opacity-90 lg:object-contain"
                   aria-hidden
                   priority
                 />

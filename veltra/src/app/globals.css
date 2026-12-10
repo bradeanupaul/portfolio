@@ -48,6 +48,17 @@ html {
   overflow-x: clip;
 }
 
+/* Mobile: shrink the rem scale so type, clamps, and spacing read smaller */
+@media (max-width: 767px) {
+  html {
+    font-size: 87.5%;
+  }
+
+  :root {
+    --header-h: 4.35rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -121,6 +132,25 @@ body {
   line-height: 1.65;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+}
+
+@media (max-width: 767px) {
+  body {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .section-pad {
+    padding-block: clamp(2.1rem, 7vw, 3.25rem);
+  }
+
+  .container-editorial {
+    width: min(100% - 1.5rem, var(--max-content));
+  }
+
+  .hero-shell {
+    width: min(100% - 1.25rem, 92rem);
+  }
 }
 
 ::selection {
