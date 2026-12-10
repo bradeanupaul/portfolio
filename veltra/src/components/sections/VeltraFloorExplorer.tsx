@@ -380,17 +380,17 @@ export function VeltraFloorExplorer() {
     ];
     const snapThreshold = 0.035;
 
-    // Mobile Safari (esp. private): pin freezes scrolling — scrub without pin.
-    const mobile = window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches;
+    const mobile = window.innerWidth < 768;
 
     const trigger = ScrollTrigger.create({
       trigger: section,
-      start: mobile ? "top 80%" : "top top+=40",
-      end: () => (mobile ? "bottom top" : "+=380%"),
-      pin: !mobile,
-      scrub: mobile ? 0.35 : 1.2,
-      anticipatePin: mobile ? 0 : 1,
+      start: "top top+=40",
+      end: () => (mobile ? "+=200%" : "+=380%"),
+      pin: true,
+      scrub: mobile ? 0.7 : 1.2,
+      anticipatePin: 1,
       invalidateOnRefresh: true,
+      // Snap on desktop only — mobile snap fights touch.
       ...(mobile
         ? {}
         : {
