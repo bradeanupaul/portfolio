@@ -7,21 +7,34 @@ export type ModelPricing = {
 };
 
 export const GEMINI_PRICING: Record<string, ModelPricing> = {
+  "gemini-3.5-flash-lite": {
+    model: "gemini-3.5-flash-lite",
+    label: "Gemini 3.5 Flash-Lite",
+    inputPer1M: 0.3,
+    outputPer1M: 2.5,
+  },
+  "gemini-3.8-flash": {
+    model: "gemini-3.8-flash",
+    label: "Gemini 3.8 Flash",
+    inputPer1M: 0.5,
+    outputPer1M: 3.0,
+  },
+  // Kept for historical Costuri AI rows.
   "gemini-2.5-flash": {
     model: "gemini-2.5-flash",
-    label: "Gemini 2.5 Flash",
+    label: "Gemini 2.5 Flash (legacy)",
     inputPer1M: 0.15,
     outputPer1M: 0.6,
   },
   "gemini-2.0-flash": {
     model: "gemini-2.0-flash",
-    label: "Gemini 2.0 Flash",
+    label: "Gemini 2.0 Flash (legacy)",
     inputPer1M: 0.1,
     outputPer1M: 0.4,
   },
   "gemini-2.5-pro": {
     model: "gemini-2.5-pro",
-    label: "Gemini 2.5 Pro",
+    label: "Gemini 2.5 Pro (legacy)",
     inputPer1M: 1.25,
     outputPer1M: 10,
   },
@@ -60,7 +73,7 @@ export function calcUsageCostUsd(
   outputTokens: number,
 ): string {
   const pricing =
-    GEMINI_PRICING[model] ?? GEMINI_PRICING["gemini-2.5-flash"]!;
+    GEMINI_PRICING[model] ?? GEMINI_PRICING["gemini-3.5-flash-lite"]!;
   const input = Number(inputTokens) || 0;
   const output = Number(outputTokens) || 0;
   // Work in nano-USD (1e-9) to avoid float noise, then format to 8 dp.

@@ -22,7 +22,9 @@ export function isGeminiConfigured(slot: GeminiSlot): boolean {
   return Boolean(geminiKeyFor(slot));
 }
 
-const DEFAULT_MODEL = "gemini-2.5-flash";
+/** 2.5 Flash is blocked for new API projects — use 3.5 Flash-Lite. */
+const DEFAULT_MODEL =
+  process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
 
 type GeminiResponse = {
   candidates?: Array<{
