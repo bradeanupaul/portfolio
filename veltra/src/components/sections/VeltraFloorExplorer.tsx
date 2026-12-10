@@ -156,9 +156,9 @@ function measureOpaqueBounds(img: HTMLImageElement): Bounds {
     }
   }
   if (maxX <= minX || maxY <= minY) return full;
-  const padX = Math.round(w * 0.02);
-  const padTop = Math.round(h * 0.02);
-  const padBottom = Math.round(h * 0.05);
+  const padX = Math.round(w * 0.06);
+  const padTop = Math.round(h * 0.08);
+  const padBottom = Math.round(h * 0.1);
   const x = Math.max(0, minX - padX);
   const y = Math.max(0, minY - padTop);
   return {
@@ -203,12 +203,12 @@ function drawFrame(
 
   const b = stableBounds;
   // Leave a small bottom margin so the ground strip is never clipped
-  // Fill the stage — frames-v4 already reframed larger; keep scale high.
-  const fit = Math.min(cssW / b.w, cssH / b.h) * 1.06;
+  // Leave breathing room — house should read smaller than the stage.
+  const fit = Math.min(cssW / b.w, cssH / b.h) * 0.88;
   const dw = b.w * fit;
   const dh = b.h * fit;
   const dx = (cssW - dw) / 2;
-  const dy = Math.max(0, (cssH - dh) * 0.08);
+  const dy = Math.max(0, (cssH - dh) * 0.22);
   ctx.drawImage(img, b.x, b.y, b.w, b.h, dx, dy, dw, dh);
 }
 
