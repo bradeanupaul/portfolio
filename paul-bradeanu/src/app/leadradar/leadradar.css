@@ -262,6 +262,24 @@
   color: #fff;
 }
 
+[data-lr-root] .lr-nav-live {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--lr-accent-hover);
+  box-shadow: 0 0 0 3px var(--lr-accent-soft);
+}
+
+[data-lr-root] .lr-nav-item[data-active="true"] .lr-nav-live {
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+[data-lr-root] .lr-nav-live.is-running {
+  animation: lr-dot-blink 1s ease-in-out infinite;
+}
+
 [data-lr-root] .lr-kicker {
   font-size: 0.7rem;
   font-weight: 650;

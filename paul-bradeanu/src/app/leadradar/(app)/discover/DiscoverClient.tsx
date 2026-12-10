@@ -17,57 +17,38 @@ import {
   Target,
   XCircle,
 } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Select } from "@/components/leadradar/ui/Select";
+import {
+  useDiscoverSession,
+  type DiscoverResultRow,
+} from "@/components/leadradar/session";
 import {
   DISCOVER_CITIES,
   DISCOVER_PRESETS,
-  type PlacesHit,
 } from "@/lib/leadradar/places";
 import { normalizeWebsiteUrl } from "@/lib/leadradar/phone";
 import { pagespeedReportUrl } from "@/lib/leadradar/scoring";
 
-type LogLine = {
-  id: string;
-  kind: "status" | "query" | "error" | "done" | "psi";
-  text: string;
-  stage?: string;
-};
-
-type PsiScores = {
-  performance: number | null;
-  accessibility: number | null;
-  bestPractices: number | null;
-  seo: number | null;
-};
-
-type ResultRow = {
-  hit: PlacesHit;
-  imported: boolean;
-  skipped: boolean;
-  ignored?: boolean;
-  reason?: string;
-  score?: number;
-  pagespeed?: { scores: PsiScores; url?: string } | null;
-};
-
-let logSeq = 0;
-
 export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
-  const [presetId, setPresetId] = useState(DISCOVER_PRESETS[0]!.id);
-  const [cities, setCities] = useState<string[]>(["Cluj-Napoca"]);
-  const [customQuery, setCustomQuery] = useState("");
-  const [importToCrm, setImportToCrm] = useState(true);
-  const [running, setRunning] = useState(false);
-  const [logs, setLogs] = useState<LogLine[]>([]);
-  const [results, setResults] = useState<ResultRow[]>([]);
-  const [liveStage, setLiveStage] = useState<string | null>(null);
-  const [summary, setSummary] = useState<{
-    found: number;
-    imported: number;
-    skipped: number;
-    ignored: number;
-  } | null>(null);
+  const discover = useDiscoverSession();
+  const {
+    presetId,
+    cities,
+    customQuery,
+    importToCrm,
+    running,
+    logs,
+    results,
+    liveStage,
+    summary,
+    setPresetId,
+    setCustomQuery,
+    setImportToCrm,
+    toggleCity,
+    startSearch,
+    clearResults,
+  } = discover;
   const logEndRef = useRef<HTMLDivElement>(null);
 
   const presetOptions = useMemo(
@@ -85,161 +66,12 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
     [results],
   );
 
-  function toggleCity(city: string) {
-    setCities((prev) => {
-      if (prev.includes(city)) {
-        if (prev.length === 1) return prev;
-        return prev.filter((c) => c !== city);
-      }
-      if (prev.length >= 6) return prev;
-      return [...prev, city];
-    });
-  }
-
-  function pushLog(line: Omit<LogLine, "id">) {
-    const entry: LogLine = { ...line, id: `l-${++logSeq}` };
-    setLogs((prev) => [...prev.slice(-60), entry]);
-    if (line.stage) setLiveStage(line.stage);
+  useEffect(() => {
+    if (!logs.length) return;
     requestAnimationFrame(() => {
       logEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
     });
-  }
-
-  async function startSearch() {
-    if (!placesReady || running) return;
-    setRunning(true);
-    setLogs([]);
-    setResults([]);
-    setSummary(null);
-    setLiveStage("boot");
-    pushLog({ kind: "status", stage: "boot", text: "Conectez la Google Places…" });
-
-    try {
-      const res = await fetch("/api/leadradar/discover/search", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          presetId,
-          cities,
-          customQuery: customQuery.trim() || undefined,
-          importToCrm,
-          maxPerQuery: 10,
-        }),
-      });
-
-      if (!res.ok || !res.body) {
-        const data = (await res.json().catch(() => null)) as {
-          message?: string;
-        } | null;
-        pushLog({
-          kind: "error",
-          text: data?.message ?? `Eroare HTTP ${res.status}`,
-        });
-        setRunning(false);
-        setLiveStage(null);
-        return;
-      }
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const chunks = buffer.split("\n\n");
-        buffer = chunks.pop() ?? "";
-        for (const chunk of chunks) {
-          const line = chunk
-            .split("\n")
-            .map((l) => l.trim())
-            .find((l) => l.startsWith("data:"));
-          if (!line) continue;
-          const raw = line.replace(/^data:\s*/, "");
-          try {
-            const event = JSON.parse(raw) as {
-              type: string;
-              message?: string;
-              stage?: string;
-              query?: string;
-              index?: number;
-              total?: number;
-              found?: number;
-              imported?: number | boolean;
-              skipped?: boolean | number;
-              ignored?: boolean | number;
-              reason?: string;
-              score?: number;
-              hit?: PlacesHit;
-              pagespeed?: { scores: PsiScores; url?: string } | null;
-            };
-
-            if (event.type === "status" && event.message) {
-              const isPsi =
-                event.stage === "pagespeed" ||
-                /măsor|audit|pagespeed/i.test(event.message);
-              pushLog({
-                kind: isPsi ? "psi" : "status",
-                stage: event.stage,
-                text: event.message,
-              });
-            } else if (event.type === "query_start") {
-              pushLog({
-                kind: "query",
-                stage: "places",
-                text: `(${event.index}/${event.total}) ${event.query}`,
-              });
-            } else if (event.type === "query_done") {
-              pushLog({
-                kind: "status",
-                stage: "places",
-                text: `Gata · ${event.found ?? 0} cu contact`,
-              });
-            } else if (event.type === "hit" && event.hit) {
-              setResults((prev) => [
-                {
-                  hit: event.hit!,
-                  imported: Boolean(event.imported),
-                  skipped: Boolean(event.skipped),
-                  ignored: Boolean(event.ignored),
-                  reason: event.reason,
-                  score: event.score,
-                  pagespeed: event.pagespeed ?? null,
-                },
-                ...prev,
-              ]);
-            } else if (event.type === "error" && event.message) {
-              pushLog({ kind: "error", text: event.message });
-            } else if (event.type === "done") {
-              setSummary({
-                found: event.found ?? 0,
-                imported:
-                  typeof event.imported === "number" ? event.imported : 0,
-                skipped:
-                  typeof event.skipped === "number" ? event.skipped : 0,
-                ignored:
-                  typeof event.ignored === "number" ? event.ignored : 0,
-              });
-              setLiveStage("done");
-              pushLog({
-                kind: "done",
-                stage: "done",
-                text: `Terminat · ${event.found ?? 0} utile · ${event.imported ?? 0} în CRM · ${event.skipped ?? 0} duplicate · ${event.ignored ?? 0} fără contact`,
-              });
-            }
-          } catch {
-            /* ignore bad chunk */
-          }
-        }
-      }
-    } catch {
-      pushLog({ kind: "error", text: "Conexiunea s-a întrerupt." });
-    } finally {
-      setRunning(false);
-      setLiveStage((s) => (s === "done" ? s : null));
-    }
-  }
+  }, [logs]);
 
   return (
     <div className="space-y-5">
@@ -332,7 +164,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
-          onClick={startSearch}
+          onClick={() => startSearch(placesReady)}
           disabled={!placesReady || running}
           className="lr-btn lr-btn-primary disabled:opacity-60"
         >
@@ -345,6 +177,15 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
           </span>
           {running ? "Caut…" : "Caută live acum"}
         </button>
+        {(logs.length > 0 || results.length > 0) && !running ? (
+          <button
+            type="button"
+            onClick={clearResults}
+            className="lr-btn lr-btn-ghost"
+          >
+            Resetează sesiunea
+          </button>
+        ) : null}
         {summary ? (
           <p className="text-sm text-[var(--lr-muted)]">
             {summary.found} utile · {summary.imported} importate ·{" "}
@@ -387,7 +228,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
                   <Search className="h-5 w-5 text-[var(--lr-accent)]" />
                   <p>
                     Alege filtrele și apasă „Caută live acum”. Fluxul apare aici
-                    în timp real.
+                    în timp real — rămâne activ chiar dacă schimbi pagina.
                   </p>
                 </div>
               ) : (
@@ -450,7 +291,7 @@ function stageLabel(stage: string | null, running: boolean): string {
   return "";
 }
 
-function ResultCard({ row }: { row: ResultRow }) {
+function ResultCard({ row }: { row: DiscoverResultRow }) {
   const site = normalizeWebsiteUrl(row.hit.website);
   const psi = row.pagespeed?.scores;
   const reportHref = site ? pagespeedReportUrl(site) : null;

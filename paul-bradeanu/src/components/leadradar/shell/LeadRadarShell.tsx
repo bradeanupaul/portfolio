@@ -16,6 +16,10 @@ import {
   Target,
 } from "lucide-react";
 import { GlobalSearch } from "@/components/leadradar/GlobalSearch";
+import {
+  LeadRadarSessionProvider,
+  useDiscoverSession,
+} from "@/components/leadradar/session";
 import { WorkerStatus } from "@/components/leadradar/WorkerStatus";
 import { PageMotion } from "@/components/leadradar/ui/PageMotion";
 import { useLeadRadarTheme } from "@/components/leadradar/theme";
@@ -61,8 +65,24 @@ export function LeadRadarShell({
   storeMode,
   children,
 }: LeadRadarShellProps) {
+  return (
+    <LeadRadarSessionProvider>
+      <LeadRadarShellInner email={email} storeMode={storeMode}>
+        {children}
+      </LeadRadarShellInner>
+    </LeadRadarSessionProvider>
+  );
+}
+
+function LeadRadarShellInner({
+  email,
+  storeMode,
+  children,
+}: LeadRadarShellProps) {
   const pathname = usePathname();
   const { theme, toggleTheme } = useLeadRadarTheme();
+  const { running: discoverRunning, results: discoverResults } =
+    useDiscoverSession();
 
   async function handleLogout() {
     await fetch("/api/leadradar/auth/logout", { method: "POST" });
@@ -79,6 +99,9 @@ export function LeadRadarShell({
           ? pathname === item.href
           : pathname.startsWith(item.href);
         const Icon = item.icon;
+        const showDiscoverLive =
+          item.href === "/leadradar/discover" &&
+          (discoverRunning || discoverResults.length > 0);
         return (
           <Link
             key={item.href}
@@ -91,7 +114,17 @@ export function LeadRadarShell({
               aria-hidden
               strokeWidth={2.1}
             />
-            {item.label}
+            <span className="min-w-0 flex-1 truncate">{item.label}</span>
+            {showDiscoverLive ? (
+              <span
+                className={`lr-nav-live ${discoverRunning ? "is-running" : ""}`}
+                title={
+                  discoverRunning
+                    ? "Căutare în curs"
+                    : "Ai rezultate din sesiunea curentă"
+                }
+              />
+            ) : null}
           </Link>
         );
       })}
@@ -157,6 +190,15 @@ export function LeadRadarShell({
           >
             <GlobalSearch />
             <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+              {discoverRunning ? (
+                <Link
+                  href="/leadradar/discover"
+                  className="lr-chip hidden items-center gap-1.5 sm:inline-flex"
+                >
+                  <span className="lr-nav-live is-running" />
+                  Căutare live
+                </Link>
+              ) : null}
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -183,7 +225,6 @@ export function LeadRadarShell({
         </div>
       </div>
 
-      {/* Mobile bottom nav — replaces hamburger */}
       <nav
         className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--lr-line-soft)] bg-[color-mix(in_srgb,var(--lr-bg-raised)_92%,transparent)] px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
         aria-label="Navigare mobil"
@@ -192,28 +233,37 @@ export function LeadRadarShell({
           {NAV.filter((n) =>
             [
               "/leadradar",
+              "/leadradar/discover",
               "/leadradar/leads",
               "/leadradar/pipeline",
               "/leadradar/costs",
-              "/leadradar/settings",
             ].includes(n.href),
           ).map((item) => {
             const active = item.exact
               ? pathname === item.href
               : pathname.startsWith(item.href);
             const Icon = item.icon;
+            const showLive =
+              item.href === "/leadradar/discover" && discoverRunning;
             return (
               <li key={item.href} className="min-w-0 flex-1">
                 <Link
                   href={item.href}
-                  className={`flex flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-medium ${
+                  className={`relative flex flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-medium ${
                     active
                       ? "text-[var(--lr-accent-hover)]"
                       : "text-[var(--lr-muted)]"
                   }`}
                 >
-                  <Icon className="h-[18px] w-[18px]" strokeWidth={2.1} aria-hidden />
+                  <Icon
+                    className="h-[18px] w-[18px]"
+                    strokeWidth={2.1}
+                    aria-hidden
+                  />
                   <span className="truncate">{item.label.split(" ")[0]}</span>
+                  {showLive ? (
+                    <span className="lr-nav-live is-running absolute right-2 top-1" />
+                  ) : null}
                 </Link>
               </li>
             );

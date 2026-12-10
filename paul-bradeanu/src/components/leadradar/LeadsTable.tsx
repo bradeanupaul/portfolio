@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Plus, Search } from "lucide-react";
 import {
   CRM_STATUSES,
@@ -10,6 +10,7 @@ import {
   type CrmStatus,
 } from "@/lib/leadradar/crm-status";
 import type { Business } from "@/lib/leadradar/types";
+import { useLeadsSession } from "@/components/leadradar/session";
 import { Select } from "@/components/leadradar/ui/Select";
 import { cn } from "@/lib/utils";
 
@@ -19,11 +20,14 @@ type LeadsTableProps = {
 
 export function LeadsTable({ initialItems }: LeadsTableProps) {
   const [items, setItems] = useState(initialItems);
-  const [query, setQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<CrmStatus | "all">("all");
+  const { query, setQuery, statusFilter, setStatusFilter } = useLeadsSession();
   const [creating, setCreating] = useState(false);
   const [rescoring, setRescoring] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setItems(initialItems);
+  }, [initialItems]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

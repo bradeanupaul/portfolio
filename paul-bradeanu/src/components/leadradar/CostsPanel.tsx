@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useCostsSession } from "@/components/leadradar/session";
 import { ArtStatCard } from "@/components/leadradar/ui/ArtStatCard";
 import { DateField } from "@/components/leadradar/ui/DateField";
 import { Select } from "@/components/leadradar/ui/Select";
@@ -27,10 +28,8 @@ const STAT_ART = {
 } as const;
 
 export function CostsPanel({ initialItems }: CostsPanelProps) {
-  const [action, setAction] = useState<string>("all");
-  const [model, setModel] = useState<string>("all");
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
+  const { action, setAction, model, setModel, from, setFrom, to, setTo } =
+    useCostsSession();
 
   const filtered = useMemo(() => {
     return initialItems.filter((row) => {
