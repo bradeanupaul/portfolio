@@ -22,7 +22,6 @@ export type PlacesHit = {
 export type DiscoverPreset = {
   id: string;
   label: string;
-  emoji: string;
   queries: string[]; // use {oras}
 };
 
@@ -30,7 +29,6 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
   {
     id: "restaurant",
     label: "Restaurante",
-    emoji: "🍽️",
     queries: [
       "restaurant {oras}",
       "pizzerie {oras}",
@@ -41,25 +39,21 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
   {
     id: "cafe",
     label: "Cafenele & coffee shop",
-    emoji: "☕",
     queries: ["cafenea {oras}", "coffee shop {oras}", "patiserie {oras}"],
   },
   {
     id: "hotel",
     label: "Hoteluri & pensiuni",
-    emoji: "🏨",
     queries: ["hotel {oras}", "pensiune {oras}", "apartament hotel {oras}"],
   },
   {
     id: "bar",
     label: "Baruri & pub-uri",
-    emoji: "🍸",
     queries: ["bar {oras}", "pub {oras}", "wine bar {oras}"],
   },
   {
     id: "salon",
     label: "Saloane & beauty",
-    emoji: "💇",
     queries: [
       "salon frizerie {oras}",
       "salon unghii {oras}",
@@ -69,7 +63,6 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
   {
     id: "dental",
     label: "Stomatologie",
-    emoji: "🦷",
     queries: [
       "cabinet stomatologic {oras}",
       "clinică dentară {oras}",
@@ -79,7 +72,6 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
   {
     id: "clinic",
     label: "Clinici & medical",
-    emoji: "🏥",
     queries: [
       "clinică medicală {oras}",
       "cabinet medical {oras}",
@@ -89,13 +81,11 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
   {
     id: "gym",
     label: "Fitness & sală",
-    emoji: "🏋️",
     queries: ["sală fitness {oras}", "gym {oras}", "sala de sport {oras}"],
   },
   {
     id: "auto",
     label: "Service auto",
-    emoji: "🚗",
     queries: [
       "service auto {oras}",
       "vulcanizare {oras}",
@@ -105,19 +95,16 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
   {
     id: "bakery",
     label: "Patiserii & brutării",
-    emoji: "🥐",
     queries: ["patiserie {oras}", "brutărie {oras}", "cofetărie {oras}"],
   },
   {
     id: "pharmacy",
     label: "Farmacii",
-    emoji: "💊",
     queries: ["farmacie {oras}"],
   },
   {
     id: "realestate",
     label: "Imobiliare",
-    emoji: "🏠",
     queries: [
       "agenție imobiliară {oras}",
       "imobiliare {oras}",
@@ -126,7 +113,6 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
   {
     id: "construction",
     label: "Construcții & renovări",
-    emoji: "🧱",
     queries: [
       "firmă construcții {oras}",
       "renovări {oras}",
@@ -136,19 +122,16 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
   {
     id: "legal",
     label: "Avocați & juridic",
-    emoji: "⚖️",
     queries: ["cabinet avocat {oras}", "birou notarial {oras}"],
   },
   {
     id: "accounting",
     label: "Contabilitate",
-    emoji: "📊",
     queries: ["cabinet contabilitate {oras}", "expert contabil {oras}"],
   },
   {
     id: "education",
     label: "Educație & cursuri",
-    emoji: "📚",
     queries: [
       "afterschool {oras}",
       "centru de cursuri {oras}",
@@ -158,13 +141,11 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
   {
     id: "retail",
     label: "Magazine & retail",
-    emoji: "🛍️",
     queries: ["magazin {oras}", "butic {oras}"],
   },
   {
     id: "custom",
     label: "Căutare liberă",
-    emoji: "🔎",
     queries: ["{query} {oras}"],
   },
 ];
@@ -407,6 +388,3 @@ export function buildQueries(input: {
   return out;
 }
 
-export function presetOptionLabel(preset: DiscoverPreset): string {
-  return `${preset.emoji} ${preset.label}`;
-}

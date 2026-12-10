@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 export type SelectOption<T extends string = string> = {
   value: T;
   label: string;
+  icon?: React.ReactNode;
 };
 
 type SelectProps<T extends string> = {
@@ -71,8 +72,18 @@ export function Select<T extends string>({
         onClick={() => setOpen((v) => !v)}
         className="lr-input flex items-center justify-between gap-2 text-left"
       >
-        <span className={cn(!selected && "text-[var(--lr-muted)]")}>
-          {selected?.label ?? placeholder}
+        <span
+          className={cn(
+            "flex min-w-0 items-center gap-2",
+            !selected && "text-[var(--lr-muted)]",
+          )}
+        >
+          {selected?.icon ? (
+            <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center text-[var(--lr-accent)] [&_svg]:h-4 [&_svg]:w-4">
+              {selected.icon}
+            </span>
+          ) : null}
+          <span className="truncate">{selected?.label ?? placeholder}</span>
         </span>
         <ChevronDown
           className={cn(
@@ -111,9 +122,23 @@ export function Select<T extends string>({
                       setOpen(false);
                     }}
                   >
-                    {opt.label}
+                    <span className="flex min-w-0 items-center gap-2">
+                      {opt.icon ? (
+                        <span
+                          className={cn(
+                            "inline-flex h-4 w-4 shrink-0 items-center justify-center [&_svg]:h-4 [&_svg]:w-4",
+                            active
+                              ? "text-[var(--lr-accent-hover)]"
+                              : "text-[var(--lr-muted)]",
+                          )}
+                        >
+                          {opt.icon}
+                        </span>
+                      ) : null}
+                      <span className="truncate">{opt.label}</span>
+                    </span>
                     {active ? (
-                      <Check className="h-4 w-4" strokeWidth={2.4} aria-hidden />
+                      <Check className="h-4 w-4 shrink-0" strokeWidth={2.4} aria-hidden />
                     ) : null}
                   </button>
                 </li>

@@ -26,10 +26,8 @@ import {
   type DiscoverLimit,
   type DiscoverResultRow,
 } from "@/components/leadradar/session";
-import {
-  DISCOVER_PRESETS,
-  presetOptionLabel,
-} from "@/lib/leadradar/places";
+import { DiscoverPresetIcon } from "@/lib/leadradar/discover-icons";
+import { DISCOVER_PRESETS } from "@/lib/leadradar/places";
 import { siteStatusLabel } from "@/lib/leadradar/labels";
 import { normalizeWebsiteUrl } from "@/lib/leadradar/phone";
 import { pagespeedReportUrl } from "@/lib/leadradar/scoring";
@@ -61,7 +59,8 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
     () =>
       DISCOVER_PRESETS.map((p) => ({
         value: p.id,
-        label: presetOptionLabel(p),
+        label: p.label,
+        icon: <DiscoverPresetIcon id={p.id} />,
       })),
     [],
   );
