@@ -205,6 +205,24 @@ export async function deleteBusiness(id: string): Promise<boolean> {
   return Boolean(row);
 }
 
+export async function deleteBusinesses(
+  ids: string[],
+): Promise<{ deleted: string[]; failed: string[] }> {
+  const unique = [...new Set(ids.filter(Boolean))];
+  const deleted: string[] = [];
+  const failed: string[] = [];
+  for (const id of unique) {
+    try {
+      const ok = await deleteBusiness(id);
+      if (ok) deleted.push(id);
+      else failed.push(id);
+    } catch {
+      failed.push(id);
+    }
+  }
+  return { deleted, failed };
+}
+
 export type NoteRow = {
   id: string;
   business_id: string;

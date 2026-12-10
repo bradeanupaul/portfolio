@@ -62,11 +62,27 @@ type DiscoverSession = {
   clearResults: () => void;
 };
 
+export type LeadsWebsiteFilter = "all" | "with" | "without";
+export type LeadsScoreFilter = "all" | "high" | "mid" | "low";
+export type LeadsSort =
+  | "score-desc"
+  | "score-asc"
+  | "name"
+  | "updated";
+
 type LeadsSession = {
   query: string;
   statusFilter: CrmStatus | "all";
+  cityFilter: string;
+  websiteFilter: LeadsWebsiteFilter;
+  scoreFilter: LeadsScoreFilter;
+  sort: LeadsSort;
   setQuery: (v: string) => void;
   setStatusFilter: (v: CrmStatus | "all") => void;
+  setCityFilter: (v: string) => void;
+  setWebsiteFilter: (v: LeadsWebsiteFilter) => void;
+  setScoreFilter: (v: LeadsScoreFilter) => void;
+  setSort: (v: LeadsSort) => void;
 };
 
 type CostsSession = {
@@ -105,6 +121,11 @@ export function LeadRadarSessionProvider({ children }: { children: ReactNode }) 
 
   const [leadsQuery, setLeadsQuery] = useState("");
   const [leadsStatus, setLeadsStatus] = useState<CrmStatus | "all">("all");
+  const [leadsCity, setLeadsCity] = useState("all");
+  const [leadsWebsite, setLeadsWebsite] =
+    useState<LeadsWebsiteFilter>("all");
+  const [leadsScore, setLeadsScore] = useState<LeadsScoreFilter>("all");
+  const [leadsSort, setLeadsSort] = useState<LeadsSort>("score-desc");
 
   const [costsAction, setCostsAction] = useState("all");
   const [costsModel, setCostsModel] = useState("all");
@@ -337,8 +358,16 @@ export function LeadRadarSessionProvider({ children }: { children: ReactNode }) 
       leads: {
         query: leadsQuery,
         statusFilter: leadsStatus,
+        cityFilter: leadsCity,
+        websiteFilter: leadsWebsite,
+        scoreFilter: leadsScore,
+        sort: leadsSort,
         setQuery: setLeadsQuery,
         setStatusFilter: setLeadsStatus,
+        setCityFilter: setLeadsCity,
+        setWebsiteFilter: setLeadsWebsite,
+        setScoreFilter: setLeadsScore,
+        setSort: setLeadsSort,
       },
       costs: {
         action: costsAction,
@@ -366,6 +395,10 @@ export function LeadRadarSessionProvider({ children }: { children: ReactNode }) 
       clearResults,
       leadsQuery,
       leadsStatus,
+      leadsCity,
+      leadsWebsite,
+      leadsScore,
+      leadsSort,
       costsAction,
       costsModel,
       costsFrom,
