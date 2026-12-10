@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  CheckCircle2,
+  Kanban,
   Loader2,
   MapPin,
   MessageCircle,
@@ -17,6 +19,7 @@ import type {
   MessageType,
   OutreachChannel,
 } from "@/lib/leadradar/outreach";
+import type { CrmStatus } from "@/lib/leadradar/crm-status";
 import { whatsAppUrl } from "@/lib/leadradar/phone";
 import type { Business } from "@/lib/leadradar/types";
 
@@ -66,7 +69,13 @@ export function LeadAiPanel({ lead, outreachReady }: LeadAiPanelProps) {
   const [history, setHistory] = useState<string[]>(
     cachedOutreach?.text ? [cachedOutreach.text] : [],
   );
+  const [crmStatus, setCrmStatus] = useState<CrmStatus>(lead.crmStatus);
+  const [markPending, setMarkPending] = useState(false);
   const copiedTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    setCrmStatus(lead.crmStatus);
+  }, [lead.crmStatus]);
 
   useEffect(() => {
     return () => {
@@ -149,6 +158,32 @@ export function LeadAiPanel({ lead, outreachReady }: LeadAiPanelProps) {
       /* ignore */
     }
   }
+
+  async function markContacted() {
+    if (crmStatus === "contactat" || markPending) return;
+    setMarkPending(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/leadradar/businesses/${lead.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ crmStatus: "contactat" }),
+      });
+      const data = (await res.json()) as { ok?: boolean; message?: string };
+      if (!res.ok || !data.ok) {
+        setError(data.message ?? "Nu am putut muta leadul la Contactat.");
+        return;
+      }
+      setCrmStatus("contactat");
+      router.refresh();
+    } catch {
+      setError("Rețeaua a eșuat la actualizarea statusului.");
+    } finally {
+      setMarkPending(false);
+    }
+  }
+
+  const alreadyContacted = crmStatus === "contactat";
 
   const mapsUrl = useMemo(() => {
     const raw = lead.metadata?.mapsUrl;
@@ -413,6 +448,26 @@ export function LeadAiPanel({ lead, outreachReady }: LeadAiPanelProps) {
                       mesajul.
                     </span>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => void markContacted()}
+                    disabled={alreadyContacted || markPending}
+                    className="lr-btn lr-btn-ghost disabled:opacity-70"
+                    title="Mută leadul în coloana Contactat din pipeline"
+                  >
+                    {markPending ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : alreadyContacted ? (
+                      <CheckCircle2 className="h-4 w-4" />
+                    ) : (
+                      <Kanban className="h-4 w-4" />
+                    )}
+                    {alreadyContacted
+                      ? "Deja în Contactat"
+                      : markPending
+                        ? "Mut…"
+                        : "Mută la Contactat"}
+                  </button>
                 </div>
               </div>
             ) : (
