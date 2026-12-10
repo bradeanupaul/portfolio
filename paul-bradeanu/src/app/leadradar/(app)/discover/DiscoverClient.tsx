@@ -74,7 +74,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
   }, [logs]);
 
   return (
-    <div className="space-y-5">
+    <div className="lr-page-scroll">
       {!placesReady ? (
         <div className="lr-panel border-[color-mix(in_srgb,var(--lr-accent)_35%,transparent)] px-4 py-3 text-sm text-[var(--lr-accent-deep)]">
           Pe Vercel lipsește <code>GOOGLE_PLACES_API_KEY</code>. Adaug-o în
@@ -205,9 +205,9 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
         ) : null}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
-        <section className="lr-panel flex min-h-[300px] flex-col overflow-hidden p-0">
-          <header className="flex items-center justify-between gap-3 border-b border-[var(--lr-line-soft)] px-4 py-3">
+      <div className="grid min-h-[22rem] flex-1 gap-4 lg:grid-cols-[0.95fr_1.05fr]">
+        <section className="lr-panel lr-scroll-card min-h-0 p-0">
+          <header className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--lr-line-soft)] px-4 py-3">
             <div className="flex items-center gap-2">
               <span className={`lr-live-pulse ${running ? "is-on" : ""}`}>
                 <Radar className="h-4 w-4" />
@@ -220,9 +220,9 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
               </span>
             ) : null}
           </header>
-          <div className="relative flex-1 overflow-hidden">
+          <div className="relative min-h-0 flex-1 overflow-hidden">
             {running ? <div className="lr-live-scan" aria-hidden /> : null}
-            <div className="lr-no-scroll relative z-[1] max-h-[440px] space-y-2 overflow-y-auto px-3 py-3">
+            <div className="lr-scroll-card-body relative z-[1] space-y-2 px-3 py-3">
               {logs.length === 0 ? (
                 <div className="lr-live-empty">
                   <Search className="h-5 w-5 text-[var(--lr-accent)]" />
@@ -247,8 +247,8 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
           </div>
         </section>
 
-        <section className="lr-panel overflow-hidden p-0">
-          <header className="border-b border-[var(--lr-line-soft)] px-4 py-3">
+        <section className="lr-panel lr-scroll-card min-h-0 p-0">
+          <header className="shrink-0 border-b border-[var(--lr-line-soft)] px-4 py-3">
             <div className="flex items-center justify-between gap-3">
               <h2 className="lr-section-title">Rezultate</h2>
               {rankedResults.length > 0 ? (
@@ -262,7 +262,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
               Scor mare = interes mare
             </p>
           </header>
-          <ul className="lr-no-scroll max-h-[440px] space-y-2.5 overflow-y-auto p-3">
+          <ul className="lr-scroll-card-body space-y-2.5 p-3">
             {rankedResults.length === 0 ? (
               <li className="rounded-2xl border border-dashed border-[var(--lr-line)] px-4 py-12 text-center text-sm text-[var(--lr-muted)]">
                 Încă nimic — pornește o căutare.

@@ -8,13 +8,15 @@ export default async function LeadRadarPipelinePage() {
   const businesses = await listBusinesses();
 
   return (
-    <div className="space-y-6">
+    <div className="lr-page">
       <PageHeader
         kicker="Vânzări"
         title="Pipeline"
         subtitle="Trage prospectele între coloane ca pe Trello. Poți reordona și coloanele."
       />
-      <PipelineBoard businesses={businesses} />
+      <div className="lr-scroll-card-body min-h-0 flex-1">
+        <PipelineBoard businesses={businesses} />
+      </div>
     </div>
   );
 }

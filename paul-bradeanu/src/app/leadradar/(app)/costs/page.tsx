@@ -8,7 +8,7 @@ export default async function LeadRadarCostsPage() {
   const items = await listAiUsage({ limit: 500 });
 
   return (
-    <div className="w-full space-y-6">
+    <div className="lr-page">
       <PageHeader
         kicker="Buget"
         title="Costuri AI"

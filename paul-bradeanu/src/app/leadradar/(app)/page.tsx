@@ -27,7 +27,7 @@ export default async function LeadRadarOverviewPage() {
   const maxStatus = Math.max(1, ...CRM_STATUSES.map((s) => byStatus[s]));
 
   return (
-    <div className="w-full space-y-8">
+    <div className="lr-page-scroll">
       <PageHeader
         kicker="Prezentare"
         title="Dashboard"

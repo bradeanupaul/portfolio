@@ -1,6 +1,13 @@
 "use client";
 
-import { useMemo } from "react";
+import {
+  ClipboardList,
+  Gauge,
+  MessageSquareText,
+  Sparkles,
+  Target,
+} from "lucide-react";
+import { useMemo, type ComponentType } from "react";
 import { useCostsSession } from "@/components/leadradar/session";
 import { ArtStatCard } from "@/components/leadradar/ui/ArtStatCard";
 import { DateField } from "@/components/leadradar/ui/DateField";
@@ -24,8 +31,19 @@ const STAT_ART = {
   calls: "/leadradar/lr-stat-calls.jpg",
   input: "/leadradar/lr-stat-input.jpg",
   output: "/leadradar/lr-stat-output.jpg",
-  cost: "/leadradar/lr-stat-cost.jpg?v=2",
+  cost: "/leadradar/lr-stat-cost.jpg",
 } as const;
+
+const ACTION_ICONS: Record<
+  AiAction,
+  ComponentType<{ className?: string; strokeWidth?: number }>
+> = {
+  outreach: MessageSquareText,
+  audit: Gauge,
+  score: Target,
+  summary: ClipboardList,
+  other: Sparkles,
+};
 
 export function CostsPanel({ initialItems }: CostsPanelProps) {
   const { action, setAction, model, setModel, from, setFrom, to, setTo } =
@@ -70,8 +88,8 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
   }, [initialItems]);
 
   return (
-    <div className="space-y-5">
-      <div className="lr-panel relative z-30 grid gap-3 overflow-visible p-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="lr-page-scroll">
+      <div className="lr-panel relative z-30 grid shrink-0 gap-3 overflow-visible p-4 sm:grid-cols-2 lg:grid-cols-4">
         <DateField label="De la" value={from} onChange={setFrom} />
         <DateField label="Până la" value={to} onChange={setTo} />
         <Select
@@ -96,7 +114,7 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
         />
       </div>
 
-      <section className="relative z-0 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="relative z-0 grid shrink-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <ArtStatCard
           image={STAT_ART.calls}
           label="Apeluri AI"
@@ -123,50 +141,75 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
         />
       </section>
 
-      <section className="lr-panel p-5">
-        <h2 className="lr-section-title">Unde s-au dus banii</h2>
-        <p className="lr-section-hint mb-4">
-          Cost pe tip de acțiune, după tarifele Gemini din listă
-        </p>
-        {totals.byAction.length === 0 ? (
-          <p className="text-sm text-[var(--lr-muted)]">
-            Nicio cheltuială pe filtrul ăsta.
+      <section className="lr-panel lr-scroll-card min-h-[14rem] shrink-0 p-0 sm:min-h-[16rem]">
+        <header className="shrink-0 border-b border-[var(--lr-line-soft)] px-5 py-4">
+          <h2 className="lr-section-title">Unde s-au dus banii</h2>
+          <p className="lr-section-hint">
+            Cost pe tip de acțiune, după tarifele Gemini din listă
           </p>
-        ) : (
-          <ul className="space-y-2.5">
-            {totals.byAction.map((row) => (
-              <li
-                key={row.key}
-                className="lr-soft-row flex flex-col gap-1 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold">
-                    {AI_ACTION_LABELS[row.key as AiAction]}
-                  </p>
-                  <p className="text-xs text-[var(--lr-muted)]">
-                    {AI_ACTION_HINTS[row.key as AiAction]} · {row.count} apeluri ·{" "}
-                    {(row.input + row.output).toLocaleString("ro-RO")} tokeni
-                  </p>
-                </div>
-                <p className="tabular-nums text-sm font-bold text-[var(--lr-accent-hover)]">
-                  {formatUsd(row.cost)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
+        </header>
+        <div className="lr-scroll-card-body p-4">
+          {totals.byAction.length === 0 ? (
+            <p className="px-1 py-6 text-sm text-[var(--lr-muted)]">
+              Nicio cheltuială pe filtrul ăsta.
+            </p>
+          ) : (
+            <div className="lr-spend-grid">
+              {totals.byAction.map((row) => {
+                const key = row.key as AiAction;
+                const Icon = ACTION_ICONS[key] ?? Sparkles;
+                return (
+                  <article key={row.key} className="lr-spend-card">
+                    <div className="lr-spend-card-top">
+                      <div className="flex min-w-0 items-start gap-3">
+                        <span className="lr-spend-icon">
+                          <Icon className="h-4 w-4" strokeWidth={2.2} />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold">
+                            {AI_ACTION_LABELS[key]}
+                          </p>
+                          <p className="mt-0.5 text-xs leading-relaxed text-[var(--lr-muted)]">
+                            {AI_ACTION_HINTS[key]}
+                          </p>
+                        </div>
+                      </div>
+                      <p className="lr-spend-cost shrink-0">
+                        {formatUsd(row.cost)}
+                      </p>
+                    </div>
+                    <div className="lr-spend-meta">
+                      <span>
+                        <em>Apeluri</em>
+                        <strong>{row.count}</strong>
+                      </span>
+                      <span>
+                        <em>Input</em>
+                        <strong>{row.input.toLocaleString("ro-RO")}</strong>
+                      </span>
+                      <span>
+                        <em>Output</em>
+                        <strong>{row.output.toLocaleString("ro-RO")}</strong>
+                      </span>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </section>
 
-      <section className="lr-panel overflow-hidden p-0">
-        <div className="border-b border-[var(--lr-line-soft)] px-4 py-3">
+      <section className="lr-panel lr-scroll-card min-h-[16rem] flex-1 p-0">
+        <header className="shrink-0 border-b border-[var(--lr-line-soft)] px-4 py-3">
           <h2 className="lr-section-title">Jurnal apeluri</h2>
           <p className="lr-section-hint">
             Fiecare linie = un apel facturat, cu tokeni și cost exact
           </p>
-        </div>
-        <div className="overflow-x-auto">
+        </header>
+        <div className="lr-scroll-card-body">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="text-[11px] uppercase tracking-[0.06em] text-[var(--lr-muted)]">
+            <thead className="sticky top-0 z-[1] bg-[var(--lr-bg-raised)] text-[11px] uppercase tracking-[0.06em] text-[var(--lr-muted)]">
               <tr>
                 <th className="px-4 py-2.5 font-semibold">Dată</th>
                 <th className="px-4 py-2.5 font-semibold">Acțiune</th>
@@ -201,7 +244,9 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
                         {AI_ACTION_LABELS[row.action as AiAction] ?? row.action}
                       </p>
                       {row.note ? (
-                        <p className="text-xs text-[var(--lr-muted)]">{row.note}</p>
+                        <p className="text-xs text-[var(--lr-muted)]">
+                          {row.note}
+                        </p>
                       ) : null}
                     </td>
                     <td className="px-4 py-2.5 text-xs">
@@ -227,7 +272,7 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
         </div>
       </section>
 
-      <section className="lr-panel p-5">
+      <section className="lr-panel shrink-0 p-5">
         <h2 className="lr-section-title">Cum calculăm</h2>
         <ul className="mt-3 space-y-2 text-sm text-[var(--lr-muted)]">
           {Object.values(GEMINI_PRICING).map((p) => (
@@ -249,4 +294,3 @@ export function CostsPanel({ initialItems }: CostsPanelProps) {
     </div>
   );
 }
-

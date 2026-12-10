@@ -102,8 +102,8 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden">
+      <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative max-w-md flex-1">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--lr-muted)]"
@@ -159,10 +159,10 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
           {error}
         </p>
       ) : null}
-      <div className="lr-panel-flush">
-        <div className="overflow-x-auto">
+      <div className="lr-panel-flush lr-scroll-card min-h-0 flex-1">
+        <div className="lr-scroll-card-body overflow-x-auto">
           <table className="min-w-full text-left text-sm">
-            <thead className="bg-[var(--lr-bg-soft)]/70 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]">
+            <thead className="sticky top-0 z-[1] bg-[var(--lr-bg-raised)] text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]">
               <tr>
                 <th className="px-4 py-3.5">Firmă</th>
                 <th className="px-4 py-3.5">Oraș</th>

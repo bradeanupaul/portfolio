@@ -8,7 +8,7 @@ export default function LeadRadarDiscoverPage() {
   const placesReady = isPlacesConfigured();
 
   return (
-    <div className="w-full space-y-6">
+    <div className="lr-page">
       <PageHeader
         kicker="Discovery"
         title="Căutare firme"

@@ -12,14 +12,14 @@ export default async function LeadRadarTasksPage() {
       const next = b.metadata?.nextFollowUp;
       return typeof next === "string" && next.length > 0;
     })
-    .slice(0, 20);
+    .slice(0, 40);
 
   const needsContact = businesses
     .filter((b) => b.crmStatus === "nou" || b.crmStatus === "contactat")
-    .slice(0, 12);
+    .slice(0, 40);
 
   return (
-    <div className="w-full space-y-6">
+    <div className="lr-page">
       <PageHeader
         kicker="Acțiuni"
         title="Follow-up"
@@ -40,7 +40,7 @@ export default async function LeadRadarTasksPage() {
           </p>
         </div>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-2">
           <TaskList
             title="De contactat"
             hint="Status Nou sau Contactat"
@@ -79,12 +79,12 @@ function TaskList({
   items: { id: string; title: string; meta: string }[];
 }) {
   return (
-    <section className="lr-panel overflow-hidden p-0">
-      <header className="px-4 py-3.5">
+    <section className="lr-panel lr-scroll-card min-h-0 p-0">
+      <header className="shrink-0 border-b border-[var(--lr-line-soft)] px-4 py-3.5">
         <h2 className="lr-section-title">{title}</h2>
         <p className="lr-section-hint">{hint}</p>
       </header>
-      <ul className="space-y-1 px-2 pb-3">
+      <ul className="lr-scroll-card-body space-y-1 px-2 py-2">
         {items.length === 0 ? (
           <li className="px-2 py-8 text-center text-sm text-[var(--lr-muted)]">
             {empty}

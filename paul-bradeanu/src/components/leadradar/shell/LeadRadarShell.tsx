@@ -90,7 +90,7 @@ function LeadRadarShellInner({
   }
 
   const nav = (
-    <nav className="flex flex-1 flex-col gap-1" aria-label="LeadRadar">
+    <nav className="flex flex-col gap-1" aria-label="LeadRadar">
       <p className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--lr-muted)]">
         Navigare
       </p>
@@ -132,97 +132,97 @@ function LeadRadarShellInner({
   );
 
   return (
-    <div className="min-h-screen antialiased">
-      <div className="flex min-h-screen w-full">
-        <aside className="relative z-10 hidden w-[220px] shrink-0 flex-col px-2 py-4 xl:w-[248px] xl:px-3 xl:py-5 lg:flex">
-          <div className="mb-6 flex items-center gap-3 px-2">
-            <span
-              className="flex h-10 w-10 items-center justify-center rounded-2xl text-white shadow-[0_10px_28px_rgba(37,140,255,0.4)]"
-              style={{
-                background:
-                  "linear-gradient(145deg, #3ea0ff 0%, #258cff 50%, #1476ef 100%)",
-              }}
-            >
-              <Radar className="h-5 w-5" aria-hidden strokeWidth={2.25} />
-            </span>
-            <div className="min-w-0">
-              <p className="truncate font-[family-name:var(--lr-display)] text-[15px] font-bold tracking-tight">
-                LeadRadar
-              </p>
-              <p className="truncate text-[11px] text-[var(--lr-muted)]">
-                CRM · prospectare
-              </p>
-            </div>
-          </div>
-
-          <div className="lr-panel flex min-h-0 flex-1 flex-col p-2.5">
-            {nav}
-            <div className="mt-auto space-y-2 pt-3">
-              <WorkerStatus />
-              <p className="truncate px-3 text-[11px] font-medium text-[var(--lr-fg)]">
-                {email}
-              </p>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="lr-nav-item w-full"
-              >
-                <LogOut
-                  className="h-[18px] w-[18px]"
-                  aria-hidden
-                  strokeWidth={2.1}
-                />
-                Ieșire
-              </button>
-            </div>
-          </div>
-        </aside>
-
-        <div className="flex min-w-0 flex-1 flex-col pb-20 lg:pb-0">
-          <header
-            className="sticky top-0 z-20 mx-2 mt-2 flex h-12 items-center gap-2 rounded-full px-3 backdrop-blur-xl sm:mx-3 sm:mt-3 sm:h-14 sm:gap-3 sm:px-4 lg:mx-4"
+    <div className="flex h-dvh w-full overflow-hidden antialiased">
+      <aside className="relative z-10 hidden h-dvh w-[220px] shrink-0 flex-col px-2 py-3 xl:w-[248px] xl:px-3 xl:py-4 lg:flex">
+        <div className="mb-4 flex shrink-0 items-center gap-3 px-2">
+          <span
+            className="flex h-10 w-10 items-center justify-center rounded-2xl text-white shadow-[0_10px_28px_rgba(37,140,255,0.4)]"
             style={{
               background:
-                "color-mix(in srgb, var(--lr-bg-raised) 78%, transparent)",
-              border: "1px solid var(--lr-line-soft)",
-              boxShadow: "var(--lr-shadow)",
+                "linear-gradient(145deg, #3ea0ff 0%, #258cff 50%, #1476ef 100%)",
             }}
           >
-            <GlobalSearch />
-            <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-              {discoverRunning ? (
-                <Link
-                  href="/leadradar/discover"
-                  className="lr-chip hidden items-center gap-1.5 sm:inline-flex"
-                >
-                  <span className="lr-nav-live is-running" />
-                  Căutare live
-                </Link>
-              ) : null}
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="lr-icon-btn"
-                aria-label={
-                  theme === "dark" ? "Trece pe light" : "Trece pe dark"
-                }
-              >
-                {theme === "dark" ? (
-                  <Sun className="h-4 w-4" strokeWidth={2.1} />
-                ) : (
-                  <Moon className="h-4 w-4" strokeWidth={2.1} />
-                )}
-              </button>
-              <span className="lr-chip hidden sm:inline-flex">
-                {storeMode === "supabase" ? "Cloud" : "Local"}
-              </span>
-            </div>
-          </header>
-
-          <main className="w-full flex-1 overflow-x-clip px-2 py-4 sm:px-3 sm:py-5 md:px-4 lg:px-5 lg:py-6">
-            <PageMotion>{children}</PageMotion>
-          </main>
+            <Radar className="h-5 w-5" aria-hidden strokeWidth={2.25} />
+          </span>
+          <div className="min-w-0">
+            <p className="truncate font-[family-name:var(--lr-display)] text-[15px] font-bold tracking-tight">
+              LeadRadar
+            </p>
+            <p className="truncate text-[11px] text-[var(--lr-muted)]">
+              CRM · prospectare
+            </p>
+          </div>
         </div>
+
+        <div className="lr-panel flex min-h-0 flex-1 flex-col overflow-hidden p-2.5">
+          <div className="lr-no-scroll min-h-0 flex-1 overflow-y-auto pr-0.5">
+            {nav}
+          </div>
+          <div className="mt-2 shrink-0 space-y-2 border-t border-[var(--lr-line-soft)] pt-3">
+            <WorkerStatus />
+            <p className="truncate px-3 text-[11px] font-medium text-[var(--lr-fg)]">
+              {email}
+            </p>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="lr-nav-item w-full"
+            >
+              <LogOut
+                className="h-[18px] w-[18px]"
+                aria-hidden
+                strokeWidth={2.1}
+              />
+              Ieșire
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col pb-[4.25rem] lg:pb-0">
+        <header
+          className="mx-2 mt-2 flex h-12 shrink-0 items-center gap-2 rounded-full px-3 backdrop-blur-xl sm:mx-3 sm:mt-3 sm:h-14 sm:gap-3 sm:px-4 lg:mx-4"
+          style={{
+            background:
+              "color-mix(in srgb, var(--lr-bg-raised) 78%, transparent)",
+            border: "1px solid var(--lr-line-soft)",
+            boxShadow: "var(--lr-shadow)",
+          }}
+        >
+          <GlobalSearch />
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+            {discoverRunning ? (
+              <Link
+                href="/leadradar/discover"
+                className="lr-chip hidden items-center gap-1.5 sm:inline-flex"
+              >
+                <span className="lr-nav-live is-running" />
+                Căutare live
+              </Link>
+            ) : null}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="lr-icon-btn"
+              aria-label={
+                theme === "dark" ? "Trece pe light" : "Trece pe dark"
+              }
+            >
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4" strokeWidth={2.1} />
+              ) : (
+                <Moon className="h-4 w-4" strokeWidth={2.1} />
+              )}
+            </button>
+            <span className="lr-chip hidden sm:inline-flex">
+              {storeMode === "supabase" ? "Cloud" : "Local"}
+            </span>
+          </div>
+        </header>
+
+        <main className="lr-no-scroll min-h-0 w-full flex-1 overflow-hidden px-2 py-3 sm:px-3 sm:py-4 md:px-4 lg:px-5">
+          <PageMotion>{children}</PageMotion>
+        </main>
       </div>
 
       <nav

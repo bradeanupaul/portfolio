@@ -56,7 +56,7 @@ export function LeadRadarThemeProvider({
       <div
         data-lr-root
         data-lr-theme={theme}
-        className={ready ? undefined : "lr-theme-pending"}
+        className={`h-dvh overflow-hidden ${ready ? "" : "lr-theme-pending"}`.trim()}
       >
         {children}
       </div>

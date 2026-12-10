@@ -7,7 +7,7 @@ type PageHeaderProps = {
 
 export function PageHeader({ kicker, title, subtitle, action }: PageHeaderProps) {
   return (
-    <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <header className="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         {kicker ? <p className="lr-kicker">{kicker}</p> : null}
         <h1 className="lr-title mt-1">{title}</h1>

@@ -9,7 +9,7 @@ export default function LeadRadarSettingsPage() {
   const authConfigured = isLeadRadarAuthConfigured();
 
   return (
-    <div className="w-full max-w-4xl space-y-6">
+    <div className="lr-page-scroll max-w-4xl">
       <PageHeader
         kicker="Sistem"
         title="Setări"

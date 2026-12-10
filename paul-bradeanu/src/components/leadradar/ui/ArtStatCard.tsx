@@ -27,7 +27,7 @@ export function ArtStatCard({ image, label, value, hint }: ArtStatCardProps) {
           alt=""
           fill
           sizes="(max-width: 640px) 90px, (max-width: 1280px) 140px, 180px"
-          className="object-cover object-[55%_42%]"
+          className="object-cover object-center"
           priority={false}
         />
         <span className="lr-art-stat-glow" />
