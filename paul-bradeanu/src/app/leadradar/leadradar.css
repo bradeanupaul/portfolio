@@ -1904,3 +1904,78 @@
   gap: 0.55rem;
   margin-top: 1.35rem;
 }
+
+/* Discover — city search */
+[data-lr-root] .lr-city-results {
+  display: flex;
+  max-height: 11rem;
+  flex-direction: column;
+  gap: 0.2rem;
+  overflow: auto;
+  padding: 0.35rem;
+  border-radius: 1rem;
+  border: 1px solid var(--lr-line-soft);
+  background: color-mix(in srgb, var(--lr-bg-soft) 80%, transparent);
+}
+
+[data-lr-root] .lr-city-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: none;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--lr-fg);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+[data-lr-root] .lr-city-result span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--lr-muted);
+}
+
+[data-lr-root] .lr-city-result:hover:not(:disabled) {
+  background: var(--lr-accent-soft);
+}
+
+[data-lr-root] .lr-city-result.is-on {
+  background: var(--lr-accent-soft);
+  color: var(--lr-accent-hover);
+}
+
+[data-lr-root] .lr-city-result:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Outreach generator */
+[data-lr-root] .lr-outreach-toggles {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 1rem;
+  border: 1px solid var(--lr-line-soft);
+  background: color-mix(in srgb, var(--lr-bg-soft) 75%, transparent);
+}
+
+[data-lr-root] .lr-outreach-editor {
+  width: 100%;
+  min-height: 16rem;
+  resize: vertical;
+  border: none;
+  background: transparent;
+  color: var(--lr-fg);
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  outline: none;
+  white-space: pre-wrap;
+}

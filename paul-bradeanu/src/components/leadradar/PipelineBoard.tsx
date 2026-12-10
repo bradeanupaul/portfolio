@@ -11,6 +11,7 @@ import {
 } from "@/lib/leadradar/crm-status";
 import type { Business } from "@/lib/leadradar/types";
 import { CardMotion } from "@/components/leadradar/ui/rise";
+import { formatIndustrySiteLine } from "@/lib/leadradar/labels";
 
 const ORDER_KEY = "leadradar.pipeline.columnOrder";
 
@@ -282,8 +283,11 @@ export function PipelineBoard({ businesses }: PipelineBoardProps) {
                                       .join(", ") || "Fără locație"}
                                   </p>
                                   <div className="mt-2 flex items-center justify-between gap-2">
-                                    <span className="truncate text-[10px] uppercase tracking-[0.06em] text-[var(--lr-muted)]">
-                                      {b.industry ?? b.source ?? "—"}
+                                    <span className="truncate text-[10px] tracking-[0.02em] text-[var(--lr-muted)]">
+                                      {formatIndustrySiteLine(
+                                        b.industry,
+                                        b.website,
+                                      )}
                                     </span>
                                     <span className="tabular-nums text-[11px] font-semibold text-[var(--lr-accent-hover)]">
                                       {b.score ?? 0}

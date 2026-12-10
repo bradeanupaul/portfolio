@@ -11,6 +11,7 @@ import {
   CRM_STATUS_COLORS,
   CRM_STATUS_LABELS,
 } from "@/lib/leadradar/crm-status";
+import { formatTagLabel } from "@/lib/leadradar/labels";
 import { isGeminiConfigured } from "@/lib/leadradar/gemini";
 import { isPageSpeedConfigured } from "@/lib/leadradar/pagespeed";
 import { normalizeWebsiteUrl, whatsAppUrl } from "@/lib/leadradar/phone";
@@ -180,7 +181,7 @@ export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
                 <dd className="flex flex-wrap gap-1.5">
                   {lead.tags.map((tag) => (
                     <span key={tag} className="lr-chip">
-                      {tag}
+                      {formatTagLabel(tag)}
                     </span>
                   ))}
                 </dd>

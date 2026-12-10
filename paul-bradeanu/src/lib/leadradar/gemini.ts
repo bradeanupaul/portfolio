@@ -59,8 +59,8 @@ export async function generateGeminiText(input: {
     body: JSON.stringify({
       contents: [{ role: "user", parts: [{ text: input.prompt }] }],
       generationConfig: {
-        temperature: 0.7,
-        maxOutputTokens: 1024,
+        temperature: 0.65,
+        maxOutputTokens: 1536,
       },
     }),
   });

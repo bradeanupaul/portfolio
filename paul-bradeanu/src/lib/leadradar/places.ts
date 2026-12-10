@@ -1,3 +1,8 @@
+import {
+  POPULAR_CITIES,
+  ROMANIA_CITIES,
+} from "@/lib/leadradar/romania-cities";
+
 export type PlacesHit = {
   placeId: string;
   name: string;
@@ -17,6 +22,7 @@ export type PlacesHit = {
 export type DiscoverPreset = {
   id: string;
   label: string;
+  emoji: string;
   queries: string[]; // use {oras}
 };
 
@@ -24,6 +30,7 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
   {
     id: "restaurant",
     label: "Restaurante",
+    emoji: "🍽️",
     queries: [
       "restaurant {oras}",
       "pizzerie {oras}",
@@ -34,21 +41,25 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
   {
     id: "cafe",
     label: "Cafenele & coffee shop",
+    emoji: "☕",
     queries: ["cafenea {oras}", "coffee shop {oras}", "patiserie {oras}"],
   },
   {
     id: "hotel",
     label: "Hoteluri & pensiuni",
+    emoji: "🏨",
     queries: ["hotel {oras}", "pensiune {oras}", "apartament hotel {oras}"],
   },
   {
     id: "bar",
     label: "Baruri & pub-uri",
+    emoji: "🍸",
     queries: ["bar {oras}", "pub {oras}", "wine bar {oras}"],
   },
   {
     id: "salon",
     label: "Saloane & beauty",
+    emoji: "💇",
     queries: [
       "salon frizerie {oras}",
       "salon unghii {oras}",
@@ -56,29 +67,112 @@ export const DISCOVER_PRESETS: DiscoverPreset[] = [
     ],
   },
   {
+    id: "dental",
+    label: "Stomatologie",
+    emoji: "🦷",
+    queries: [
+      "cabinet stomatologic {oras}",
+      "clinică dentară {oras}",
+      "dentist {oras}",
+    ],
+  },
+  {
+    id: "clinic",
+    label: "Clinici & medical",
+    emoji: "🏥",
+    queries: [
+      "clinică medicală {oras}",
+      "cabinet medical {oras}",
+      "policlinică {oras}",
+    ],
+  },
+  {
+    id: "gym",
+    label: "Fitness & sală",
+    emoji: "🏋️",
+    queries: ["sală fitness {oras}", "gym {oras}", "sala de sport {oras}"],
+  },
+  {
+    id: "auto",
+    label: "Service auto",
+    emoji: "🚗",
+    queries: [
+      "service auto {oras}",
+      "vulcanizare {oras}",
+      "spălătorie auto {oras}",
+    ],
+  },
+  {
+    id: "bakery",
+    label: "Patiserii & brutării",
+    emoji: "🥐",
+    queries: ["patiserie {oras}", "brutărie {oras}", "cofetărie {oras}"],
+  },
+  {
+    id: "pharmacy",
+    label: "Farmacii",
+    emoji: "💊",
+    queries: ["farmacie {oras}"],
+  },
+  {
+    id: "realestate",
+    label: "Imobiliare",
+    emoji: "🏠",
+    queries: [
+      "agenție imobiliară {oras}",
+      "imobiliare {oras}",
+    ],
+  },
+  {
+    id: "construction",
+    label: "Construcții & renovări",
+    emoji: "🧱",
+    queries: [
+      "firmă construcții {oras}",
+      "renovări {oras}",
+      "amenajări interioare {oras}",
+    ],
+  },
+  {
+    id: "legal",
+    label: "Avocați & juridic",
+    emoji: "⚖️",
+    queries: ["cabinet avocat {oras}", "birou notarial {oras}"],
+  },
+  {
+    id: "accounting",
+    label: "Contabilitate",
+    emoji: "📊",
+    queries: ["cabinet contabilitate {oras}", "expert contabil {oras}"],
+  },
+  {
+    id: "education",
+    label: "Educație & cursuri",
+    emoji: "📚",
+    queries: [
+      "afterschool {oras}",
+      "centru de cursuri {oras}",
+      "școală particulară {oras}",
+    ],
+  },
+  {
+    id: "retail",
+    label: "Magazine & retail",
+    emoji: "🛍️",
+    queries: ["magazin {oras}", "butic {oras}"],
+  },
+  {
     id: "custom",
     label: "Căutare liberă",
+    emoji: "🔎",
     queries: ["{query} {oras}"],
   },
 ];
 
-export const DISCOVER_CITIES = [
-  "Cluj-Napoca",
-  "București",
-  "Timișoara",
-  "Iași",
-  "Brașov",
-  "Constanța",
-  "Sibiu",
-  "Oradea",
-  "Craiova",
-  "Arad",
-  "Ploiești",
-  "Târgu Mureș",
-  "Baia Mare",
-  "Suceava",
-  "Galați",
-] as const;
+/** @deprecated use ROMANIA_CITIES — kept as alias for popular chips */
+export const DISCOVER_CITIES = POPULAR_CITIES;
+
+export { ROMANIA_CITIES, POPULAR_CITIES };
 
 function placesKey(): string {
   return process.env.GOOGLE_PLACES_API_KEY?.trim() ?? "";
@@ -138,8 +232,10 @@ function mapPlace(place: GooglePlace, fallbackCity: string): PlacesHit | null {
     city,
     county,
     phone:
-      place.nationalPhoneNumber ?? place.internationalPhoneNumber ?? null,
-    website: place.websiteUri ?? null,
+      place.nationalPhoneNumber?.trim() ||
+      place.internationalPhoneNumber?.trim() ||
+      null,
+    website: place.websiteUri?.trim() || null,
     mapsUrl: place.googleMapsUri ?? null,
     types: place.types ?? [],
     rating: typeof place.rating === "number" ? place.rating : null,
@@ -158,9 +254,7 @@ export async function resolvePlacePhotoUrl(
   const key = placesKey();
   if (!key || !photoName) return null;
   try {
-    const url = new URL(
-      `https://places.googleapis.com/v1/${photoName}/media`,
-    );
+    const url = new URL(`https://places.googleapis.com/v1/${photoName}/media`);
     url.searchParams.set("maxHeightPx", String(size));
     url.searchParams.set("maxWidthPx", String(size));
     url.searchParams.set("skipHttpRedirect", "true");
@@ -199,7 +293,7 @@ export async function searchPlacesText(
   }
 
   const cityGuess =
-    DISCOVER_CITIES.find((c) =>
+    ROMANIA_CITIES.find((c) =>
       textQuery.toLowerCase().includes(c.toLowerCase()),
     ) ?? "";
 
@@ -281,7 +375,6 @@ export async function searchPlacesPaged(
 
     if (!result.nextPageToken) break;
     pageToken = result.nextPageToken;
-    // Google asks for a short pause before using nextPageToken.
     await new Promise((r) => setTimeout(r, 350));
   }
 
@@ -312,4 +405,8 @@ export function buildQueries(input: {
     }
   }
   return out;
+}
+
+export function presetOptionLabel(preset: DiscoverPreset): string {
+  return `${preset.emoji} ${preset.label}`;
 }

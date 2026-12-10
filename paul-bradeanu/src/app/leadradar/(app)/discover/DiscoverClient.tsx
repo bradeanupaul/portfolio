@@ -18,6 +18,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useEffect, useMemo, useRef } from "react";
+import { CityPicker } from "@/components/leadradar/ui/CityPicker";
 import { Select } from "@/components/leadradar/ui/Select";
 import { CardMotion, Rise } from "@/components/leadradar/ui/rise";
 import {
@@ -26,9 +27,10 @@ import {
   type DiscoverResultRow,
 } from "@/components/leadradar/session";
 import {
-  DISCOVER_CITIES,
   DISCOVER_PRESETS,
+  presetOptionLabel,
 } from "@/lib/leadradar/places";
+import { siteStatusLabel } from "@/lib/leadradar/labels";
 import { normalizeWebsiteUrl } from "@/lib/leadradar/phone";
 import { pagespeedReportUrl } from "@/lib/leadradar/scoring";
 
@@ -56,7 +58,11 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
   const logEndRef = useRef<HTMLDivElement>(null);
 
   const presetOptions = useMemo(
-    () => DISCOVER_PRESETS.map((p) => ({ value: p.id, label: p.label })),
+    () =>
+      DISCOVER_PRESETS.map((p) => ({
+        value: p.id,
+        label: presetOptionLabel(p),
+      })),
     [],
   );
 
@@ -155,30 +161,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
           </ul>
         </div>
 
-        <div>
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)]">
-            Orașe (max 8) — mai multe orașe = mai multe rezultate
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {DISCOVER_CITIES.map((city) => {
-              const on = cities.includes(city);
-              return (
-                <button
-                  key={city}
-                  type="button"
-                  onClick={() => toggleCity(city)}
-                  className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                    on
-                      ? "bg-[linear-gradient(145deg,#3ea0ff,#1476ef)] text-white shadow-[0_6px_16px_rgba(37,140,255,0.35)]"
-                      : "bg-[var(--lr-chip-bg)] text-[var(--lr-muted)] hover:text-[var(--lr-fg)]"
-                  }`}
-                >
-                  {city}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <CityPicker value={cities} onToggle={toggleCity} max={8} />
       </CardMotion>
 
       <Rise delay={0.08} className="flex shrink-0 flex-wrap items-center gap-3">
@@ -399,10 +382,12 @@ function ResultCard({
           ) : null}
           {row.hit.website ? (
             <a href={row.hit.website} target="_blank" rel="noreferrer">
-              <Globe2 className="h-3 w-3" /> Site
+              <Globe2 className="h-3 w-3" /> {siteStatusLabel(true).text}
             </a>
           ) : (
-            <span className="is-accent">Fără site</span>
+            <span className="is-accent">
+              {siteStatusLabel(false).emoji} {siteStatusLabel(false).text}
+            </span>
           )}
           {row.hit.mapsUrl ? (
             <a href={row.hit.mapsUrl} target="_blank" rel="noreferrer">
