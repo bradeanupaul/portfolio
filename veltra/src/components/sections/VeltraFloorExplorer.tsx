@@ -362,35 +362,38 @@ export function VeltraFloorExplorer() {
     ];
     const snapThreshold = 0.035;
 
-    // Mobile uses a shorter pin runway; layout is flow-based (no absolute overlap).
+    // Mobile: keep pin for frame scrub, but never snap — snap freezes touch scroll.
     const mobile = window.innerWidth < 768;
 
     const trigger = ScrollTrigger.create({
       trigger: section,
       start: "top top+=40",
-      end: () => (mobile ? "+=220%" : "+=380%"),
+      end: () => (mobile ? "+=180%" : "+=380%"),
       pin: true,
-      // Higher scrub lag = smoother frame steps, less teleport feel
-      scrub: mobile ? 1.05 : 1.2,
+      scrub: mobile ? 0.55 : 1.2,
       anticipatePin: 1,
       invalidateOnRefresh: true,
-      snap: {
-        snapTo: (value) => {
-          let nearest = value;
-          let best = snapThreshold;
-          for (const point of snapPoints) {
-            const d = Math.abs(value - point);
-            if (d < best) {
-              best = d;
-              nearest = point;
-            }
-          }
-          return nearest;
-        },
-        duration: { min: 0.18, max: 0.4 },
-        delay: 0.05,
-        ease: "power1.out",
-      },
+      ...(mobile
+        ? {}
+        : {
+            snap: {
+              snapTo: (value: number) => {
+                let nearest = value;
+                let best = snapThreshold;
+                for (const point of snapPoints) {
+                  const d = Math.abs(value - point);
+                  if (d < best) {
+                    best = d;
+                    nearest = point;
+                  }
+                }
+                return nearest;
+              },
+              duration: { min: 0.18, max: 0.4 },
+              delay: 0.05,
+              ease: "power1.out",
+            },
+          }),
       onUpdate: (self) => {
         const frame = Math.round(self.progress * maxFrame);
         // Always paint — resolveImage bridges unloaded gaps without jumping ahead.

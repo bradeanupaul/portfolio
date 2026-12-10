@@ -20,6 +20,26 @@ function usePrefersReducedMotion() {
   );
 }
 
+/** Lenis + syncTouch routinely breaks phone scrolling; keep native there. */
+function usePreferNativeScroll() {
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      const coarse = window.matchMedia("(pointer: coarse)");
+      const narrow = window.matchMedia("(max-width: 1023px)");
+      coarse.addEventListener("change", onStoreChange);
+      narrow.addEventListener("change", onStoreChange);
+      return () => {
+        coarse.removeEventListener("change", onStoreChange);
+        narrow.removeEventListener("change", onStoreChange);
+      };
+    },
+    () =>
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(max-width: 1023px)").matches,
+    () => true,
+  );
+}
+
 function LenisScrollTriggerBridge() {
   const lenis = useLenis();
 
@@ -38,7 +58,6 @@ function LenisScrollTriggerBridge() {
       return () => window.removeEventListener("scroll", onWinScroll);
     }
 
-    // Expose for video capture / tooling
     w.__lenis = lenis;
 
     const onScroll = () => ScrollTrigger.update();
@@ -61,11 +80,29 @@ function LenisScrollTriggerBridge() {
   return null;
 }
 
+function NativeScrollBridge({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const onWinScroll = () => ScrollTrigger.update();
+    window.addEventListener("scroll", onWinScroll, { passive: true });
+    ScrollTrigger.refresh();
+    return () => window.removeEventListener("scroll", onWinScroll);
+  }, []);
+
+  return (
+    <>
+      <RouteScrollReset />
+      {children}
+    </>
+  );
+}
+
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const reduced = usePrefersReducedMotion();
+  const native = usePreferNativeScroll();
 
-  if (reduced) {
-    return <>{children}</>;
+  if (reduced || native) {
+    return <NativeScrollBridge>{children}</NativeScrollBridge>;
   }
 
   return (
@@ -75,12 +112,9 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
         autoRaf: false,
         lerp: 0.12,
         wheelMultiplier: 0.95,
-        // Snappier touch so mobile reveals aren't fighting a heavy scroll lag.
-        touchMultiplier: 1.2,
-        syncTouch: true,
-        syncTouchLerp: 0.14,
+        touchMultiplier: 1,
+        syncTouch: false,
         anchors: false,
-        // Never swallow clicks on links / form controls
         prevent: (node) => {
           if (!(node instanceof HTMLElement)) return false;
           return Boolean(node.closest("[data-lenis-prevent]"));

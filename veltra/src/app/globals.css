@@ -51,11 +51,11 @@ html {
 /* Mobile: shrink the rem scale so type, clamps, and spacing read smaller */
 @media (max-width: 767px) {
   html {
-    font-size: 87.5%;
+    font-size: 81.25%; /* ~13px root */
   }
 
   :root {
-    --header-h: 4.35rem;
+    --header-h: 4rem;
   }
 }
 
@@ -136,20 +136,31 @@ body {
 
 @media (max-width: 767px) {
   body {
-    font-size: 1rem;
-    line-height: 1.55;
+    font-size: 0.95rem;
+    line-height: 1.5;
   }
 
   .section-pad {
-    padding-block: clamp(2.1rem, 7vw, 3.25rem);
+    padding-block: clamp(1.75rem, 6vw, 2.75rem);
   }
 
   .container-editorial {
-    width: min(100% - 1.5rem, var(--max-content));
+    width: min(100% - 1.35rem, var(--max-content));
   }
 
   .hero-shell {
-    width: min(100% - 1.25rem, 92rem);
+    width: min(100% - 1.1rem, 92rem);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.08;
+  }
+
+  .hero-title {
+    letter-spacing: -0.015em;
   }
 }
 
