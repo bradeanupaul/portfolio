@@ -12,7 +12,7 @@ export default async function LeadRadarLeadsPage() {
       <PageHeader
         kicker="CRM"
         title="Prospecte"
-        subtitle="Listează, filtrează pe status și adaugă firme noi în CRM"
+        subtitle="Sortate după oportunitate: scor mare = fără site sau site slab"
       />
       <LeadsTable initialItems={items} />
     </div>

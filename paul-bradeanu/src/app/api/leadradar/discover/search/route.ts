@@ -1,28 +1,47 @@
 import { getSession } from "@/lib/leadradar/auth";
 import {
+  isPageSpeedConfigured,
+  runPageSpeed,
+  type PageSpeedResult,
+} from "@/lib/leadradar/pagespeed";
+import {
   buildQueries,
   isPlacesConfigured,
   searchPlacesText,
   type PlacesHit,
 } from "@/lib/leadradar/places";
+import { normalizeWebsiteUrl } from "@/lib/leadradar/phone";
+import {
+  computeOpportunityScore,
+  hasUsableContact,
+} from "@/lib/leadradar/scoring";
 import { createBusiness, listBusinesses } from "@/lib/leadradar/store";
 import { z } from "zod";
 
 export const instant = false;
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 const bodySchema = z.object({
   presetId: z.string().min(1).max(40),
   cities: z.array(z.string().min(1).max(80)).min(1).max(8),
   customQuery: z.string().max(120).optional(),
   importToCrm: z.boolean().optional().default(true),
-  maxPerQuery: z.number().int().min(5).max(20).optional().default(12),
+  maxPerQuery: z.number().int().min(5).max(20).optional().default(10),
 });
 
 type SseEvent =
   | { type: "status"; message: string }
   | { type: "query_start"; query: string; index: number; total: number }
-  | { type: "hit"; hit: PlacesHit; imported: boolean; skipped: boolean }
+  | {
+      type: "hit";
+      hit: PlacesHit;
+      imported: boolean;
+      skipped: boolean;
+      ignored?: boolean;
+      reason?: string;
+      score?: number;
+      pagespeed?: PageSpeedResult | null;
+    }
   | { type: "query_done"; query: string; found: number }
   | { type: "error"; message: string }
   | {
@@ -30,6 +49,7 @@ type SseEvent =
       found: number;
       imported: number;
       skipped: number;
+      ignored: number;
       queries: number;
     };
 
@@ -85,6 +105,8 @@ export async function POST(request: Request) {
     );
   }
 
+  const psiReady = isPageSpeedConfigured();
+
   const stream = new ReadableStream({
     async start(controller) {
       const send = (event: SseEvent) => {
@@ -94,12 +116,15 @@ export async function POST(request: Request) {
       let found = 0;
       let imported = 0;
       let skipped = 0;
+      let ignored = 0;
       const seen = new Set<string>();
 
       try {
         send({
           type: "status",
-          message: `Căutare live pe Google Places · ${queries.length} interogări`,
+          message: psiReady
+            ? `Căutare live · scor oportunitate · PageSpeed pe site-uri · ${queries.length} interogări`
+            : `Căutare live · scor oportunitate · PageSpeed indisponibil · ${queries.length} interogări`,
         });
 
         const existing = await listBusinesses();
@@ -136,7 +161,26 @@ export async function POST(request: Request) {
             const nameKey = `name:${hit.name.toLowerCase()}|${(hit.city ?? "").toLowerCase()}`;
             if (seen.has(idKey) || seen.has(nameKey)) {
               skipped += 1;
-              send({ type: "hit", hit, imported: false, skipped: true });
+              send({
+                type: "hit",
+                hit,
+                imported: false,
+                skipped: true,
+                reason: "duplicat",
+              });
+              continue;
+            }
+
+            if (!hasUsableContact(hit)) {
+              ignored += 1;
+              send({
+                type: "hit",
+                hit,
+                imported: false,
+                skipped: false,
+                ignored: true,
+                reason: "fără contact",
+              });
               continue;
             }
 
@@ -145,18 +189,33 @@ export async function POST(request: Request) {
             found += 1;
             queryFound += 1;
 
+            const site = normalizeWebsiteUrl(hit.website);
+            let pagespeed: PageSpeedResult | null = null;
+
+            if (site && psiReady) {
+              send({
+                type: "status",
+                message: `PageSpeed · ${hit.name}`,
+              });
+              pagespeed = await runPageSpeed(site, "mobile");
+              if (pagespeed.rawError) {
+                send({
+                  type: "error",
+                  message: `PageSpeed „${hit.name}”: ${pagespeed.rawError}`,
+                });
+              }
+            }
+
+            const score = computeOpportunityScore({
+              hasWebsite: Boolean(site),
+              rating: hit.rating,
+              reviewCount: hit.userRatingCount,
+              pagespeed: pagespeed && !pagespeed.rawError ? pagespeed.scores : null,
+            });
+
             let didImport = false;
             if (importToCrm) {
               try {
-                const score = Math.min(
-                  100,
-                  Math.round(
-                    (hit.rating ?? 3.5) * 12 +
-                      Math.min(hit.userRatingCount ?? 0, 80) * 0.2 +
-                      (hit.website ? 12 : 0) +
-                      (hit.phone ? 8 : 0),
-                  ),
-                );
                 await createBusiness({
                   name: hit.name,
                   industry: presetId === "custom" ? "general" : presetId,
@@ -166,7 +225,12 @@ export async function POST(request: Request) {
                   website: hit.website ?? undefined,
                   crmStatus: "nou",
                   source: "google-places",
-                  tags: [presetId, "places"],
+                  tags: [
+                    presetId,
+                    "places",
+                    site ? "has-site" : "no-site",
+                    `opp-${score}`,
+                  ],
                   score,
                   metadata: {
                     googlePlaceId: hit.placeId,
@@ -177,6 +241,19 @@ export async function POST(request: Request) {
                     types: hit.types,
                     photoName: hit.photoName,
                     photoUrl: hit.photoUrl,
+                    opportunity: {
+                      noWebsite: !site,
+                      scoredAt: new Date().toISOString(),
+                    },
+                    ...(pagespeed && !pagespeed.rawError
+                      ? {
+                          pagespeed: {
+                            ...pagespeed,
+                            checkedAt: new Date().toISOString(),
+                            checkedBy: "discover",
+                          },
+                        }
+                      : {}),
                   },
                 });
                 didImport = true;
@@ -194,6 +271,9 @@ export async function POST(request: Request) {
               hit,
               imported: didImport,
               skipped: false,
+              score,
+              pagespeed:
+                pagespeed && !pagespeed.rawError ? pagespeed : null,
             });
           }
 
@@ -205,6 +285,7 @@ export async function POST(request: Request) {
           found,
           imported,
           skipped,
+          ignored,
           queries: queries.length,
         });
       } catch (err) {
@@ -218,6 +299,7 @@ export async function POST(request: Request) {
           found,
           imported,
           skipped,
+          ignored,
           queries: queries.length,
         });
       } finally {

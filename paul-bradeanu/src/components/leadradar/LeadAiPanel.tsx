@@ -1,9 +1,11 @@
 "use client";
 
-import { Gauge, Loader2, Sparkles } from "lucide-react";
+import { ExternalLink, Gauge, Loader2, Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Select } from "@/components/leadradar/ui/Select";
+import { normalizeWebsiteUrl } from "@/lib/leadradar/phone";
+import { pagespeedReportUrl } from "@/lib/leadradar/scoring";
 import type { Business } from "@/lib/leadradar/types";
 
 type LeadAiPanelProps = {
@@ -219,7 +221,8 @@ export function LeadAiPanel({
           <div className="lr-result">
             {!hasWebsite ? (
               <p className="text-sm leading-relaxed text-[var(--lr-muted)]">
-                Fără website — nu pot rula auditul.
+                Fără website — oportunitate maximă. Nu există audit PageSpeed de
+                rulat.
               </p>
             ) : psi?.scores ? (
               <>
@@ -237,6 +240,17 @@ export function LeadAiPanel({
                     </div>
                   ))}
                 </div>
+                {normalizeWebsiteUrl(lead.website) ? (
+                  <a
+                    href={pagespeedReportUrl(normalizeWebsiteUrl(lead.website)!)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--lr-accent-hover)] hover:underline"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Raport PageSpeed complet
+                  </a>
+                ) : null}
               </>
             ) : (
               <p className="text-sm leading-relaxed text-[var(--lr-muted)]">

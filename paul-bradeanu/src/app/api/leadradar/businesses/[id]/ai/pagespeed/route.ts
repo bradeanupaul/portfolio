@@ -6,10 +6,11 @@ import {
   isPageSpeedConfigured,
   runPageSpeed,
 } from "@/lib/leadradar/pagespeed";
+import { computeOpportunityScore } from "@/lib/leadradar/scoring";
 import { addActivity, getBusinessById, updateBusiness } from "@/lib/leadradar/store";
 
 export const instant = false;
-export const maxDuration = 60;
+export const maxDuration = 90;
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -81,7 +82,21 @@ Text clar, fără markdown greu.`,
     }
   }
 
+  const rating =
+    typeof lead.metadata?.rating === "number" ? lead.metadata.rating : null;
+  const reviewCount =
+    typeof lead.metadata?.userRatingCount === "number"
+      ? lead.metadata.userRatingCount
+      : null;
+  const score = computeOpportunityScore({
+    hasWebsite: true,
+    rating,
+    reviewCount,
+    pagespeed: psi.scores,
+  });
+
   await updateBusiness(id, {
+    score,
     metadata: {
       pagespeed: {
         ...psi,
@@ -97,7 +112,7 @@ Text clar, fără markdown greu.`,
     await addActivity(
       id,
       "pagespeed",
-      `PageSpeed ${strategy}: Perf ${psi.scores.performance ?? "—"} / SEO ${psi.scores.seo ?? "—"}`,
+      `PageSpeed ${strategy}: Perf ${psi.scores.performance ?? "—"} / SEO ${psi.scores.seo ?? "—"} · oport. ${score}`,
       session.email,
     );
   } catch {
@@ -109,5 +124,6 @@ Text clar, fără markdown greu.`,
     pagespeed: psi,
     aiSummary,
     aiMeta,
+    score,
   });
 }

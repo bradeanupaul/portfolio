@@ -22,19 +22,23 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<CrmStatus | "all">("all");
   const [creating, setCreating] = useState(false);
+  const [rescoring, setRescoring] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return items.filter((item) => {
-      if (statusFilter !== "all" && item.crmStatus !== statusFilter) return false;
-      if (!q) return true;
-      return (
-        item.name.toLowerCase().includes(q) ||
-        (item.city?.toLowerCase().includes(q) ?? false) ||
-        (item.email?.toLowerCase().includes(q) ?? false)
-      );
-    });
+    return items
+      .filter((item) => {
+        if (statusFilter !== "all" && item.crmStatus !== statusFilter)
+          return false;
+        if (!q) return true;
+        return (
+          item.name.toLowerCase().includes(q) ||
+          (item.city?.toLowerCase().includes(q) ?? false) ||
+          (item.email?.toLowerCase().includes(q) ?? false)
+        );
+      })
+      .sort((a, b) => b.score - a.score);
   }, [items, query, statusFilter]);
 
   async function createQuickLead() {
@@ -64,6 +68,32 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
       setError("Rețeaua a eșuat.");
     } finally {
       setCreating(false);
+    }
+  }
+
+  async function rescoreAll() {
+    setError(null);
+    setRescoring(true);
+    try {
+      const res = await fetch("/api/leadradar/businesses/rescore", {
+        method: "POST",
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        updated?: number;
+        message?: string;
+      };
+      if (!res.ok || !data.ok) {
+        setError(data.message ?? "Recalcularea a eșuat.");
+        return;
+      }
+      const list = await fetch("/api/leadradar/businesses");
+      const body = (await list.json()) as { ok?: boolean; items?: Business[] };
+      if (body.ok && body.items) setItems(body.items);
+    } catch {
+      setError("Rețeaua a eșuat la recalculare.");
+    } finally {
+      setRescoring(false);
     }
   }
 
@@ -99,6 +129,15 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
           />
           <button
             type="button"
+            onClick={rescoreAll}
+            disabled={rescoring}
+            className="lr-btn w-full disabled:opacity-60 sm:w-auto"
+            title="Recalculează scorul: fără site / site slab = scor mare"
+          >
+            {rescoring ? "Recalculez…" : "Recalculează oport."}
+          </button>
+          <button
+            type="button"
             onClick={createQuickLead}
             disabled={creating}
             className="lr-btn lr-btn-primary w-full disabled:opacity-60 sm:w-auto"
@@ -124,7 +163,9 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
                 <th className="px-4 py-3.5">Firmă</th>
                 <th className="px-4 py-3.5">Oraș</th>
                 <th className="px-4 py-3.5">Status</th>
-                <th className="px-4 py-3.5">Scor</th>
+                <th className="px-4 py-3.5" title="Mai mare = mai interesant (site slab / lipsă)">
+                  Oport.
+                </th>
                 <th className="px-4 py-3.5">Modificat</th>
               </tr>
             </thead>

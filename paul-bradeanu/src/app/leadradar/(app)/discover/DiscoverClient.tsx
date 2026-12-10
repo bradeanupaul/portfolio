@@ -4,12 +4,14 @@ import Link from "next/link";
 import {
   CheckCircle2,
   ExternalLink,
+  Gauge,
   Globe2,
   Loader2,
   Phone,
   Play,
   Radar,
   SkipForward,
+  XCircle,
 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { Select } from "@/components/leadradar/ui/Select";
@@ -18,6 +20,8 @@ import {
   DISCOVER_PRESETS,
   type PlacesHit,
 } from "@/lib/leadradar/places";
+import { pagespeedReportUrl } from "@/lib/leadradar/scoring";
+import { normalizeWebsiteUrl } from "@/lib/leadradar/phone";
 
 type LogLine =
   | { kind: "status"; text: string }
@@ -25,10 +29,21 @@ type LogLine =
   | { kind: "error"; text: string }
   | { kind: "done"; text: string };
 
+type PsiScores = {
+  performance: number | null;
+  accessibility: number | null;
+  bestPractices: number | null;
+  seo: number | null;
+};
+
 type ResultRow = {
   hit: PlacesHit;
   imported: boolean;
   skipped: boolean;
+  ignored?: boolean;
+  reason?: string;
+  score?: number;
+  pagespeed?: { scores: PsiScores; url?: string } | null;
 };
 
 export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
@@ -43,12 +58,23 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
     found: number;
     imported: number;
     skipped: number;
+    ignored: number;
   } | null>(null);
   const logEndRef = useRef<HTMLDivElement>(null);
 
   const presetOptions = useMemo(
     () => DISCOVER_PRESETS.map((p) => ({ value: p.id, label: p.label })),
     [],
+  );
+
+  const rankedResults = useMemo(
+    () =>
+      [...results].sort((a, b) => {
+        if (a.ignored || a.skipped) return 1;
+        if (b.ignored || b.skipped) return -1;
+        return (b.score ?? 0) - (a.score ?? 0);
+      }),
+    [results],
   );
 
   function toggleCity(city: string) {
@@ -86,7 +112,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
           cities,
           customQuery: customQuery.trim() || undefined,
           importToCrm,
-          maxPerQuery: 12,
+          maxPerQuery: 10,
         }),
       });
 
@@ -127,9 +153,13 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
               index?: number;
               total?: number;
               found?: number;
-              imported?: number;
+              imported?: number | boolean;
               skipped?: boolean | number;
+              ignored?: boolean | number;
+              reason?: string;
+              score?: number;
               hit?: PlacesHit;
+              pagespeed?: { scores: PsiScores; url?: string } | null;
               queries?: number;
             };
 
@@ -143,7 +173,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
             } else if (event.type === "query_done") {
               pushLog({
                 kind: "status",
-                text: `Gata „${event.query}” · ${event.found ?? 0} rezultate noi`,
+                text: `Gata „${event.query}” · ${event.found ?? 0} cu contact`,
               });
             } else if (event.type === "hit" && event.hit) {
               setResults((prev) => [
@@ -151,6 +181,10 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
                   hit: event.hit!,
                   imported: Boolean(event.imported),
                   skipped: Boolean(event.skipped),
+                  ignored: Boolean(event.ignored),
+                  reason: event.reason,
+                  score: event.score,
+                  pagespeed: event.pagespeed ?? null,
                 },
                 ...prev,
               ]);
@@ -159,13 +193,16 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
             } else if (event.type === "done") {
               setSummary({
                 found: event.found ?? 0,
-                imported: typeof event.imported === "number" ? event.imported : 0,
+                imported:
+                  typeof event.imported === "number" ? event.imported : 0,
                 skipped:
                   typeof event.skipped === "number" ? event.skipped : 0,
+                ignored:
+                  typeof event.ignored === "number" ? event.ignored : 0,
               });
               pushLog({
                 kind: "done",
-                text: `Terminat · ${event.found ?? 0} găsite · ${event.imported ?? 0} în CRM · ${event.skipped ?? 0} sărite`,
+                text: `Terminat · ${event.found ?? 0} utile · ${event.imported ?? 0} în CRM · ${event.skipped ?? 0} duplicate · ${event.ignored ?? 0} fără contact`,
               });
             }
           } catch {
@@ -219,6 +256,10 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
             />
             Salvează automat în Prospecte (status Nou)
           </label>
+          <p className="px-1 text-xs leading-relaxed text-[var(--lr-muted)]">
+            Scor mare = firmă slab digital (fără site sau site aiurea). Fără
+            telefon/email → ignorate. Site-urile trec prin PageSpeed la căutare.
+          </p>
         </div>
 
         <div>
@@ -259,12 +300,12 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
           ) : (
             <Play className="h-4 w-4" aria-hidden strokeWidth={2.2} />
           )}
-          {running ? "Caut acum…" : "Caută live acum"}
+          {running ? "Caut + PageSpeed…" : "Caută live acum"}
         </button>
         {summary ? (
           <p className="text-sm text-[var(--lr-muted)]">
-            {summary.found} găsite · {summary.imported} importate ·{" "}
-            {summary.skipped} duplicate
+            {summary.found} utile · {summary.imported} importate ·{" "}
+            {summary.skipped} duplicate · {summary.ignored} fără contact
             {summary.imported > 0 ? (
               <>
                 {" · "}
@@ -290,7 +331,7 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
             {logs.length === 0 ? (
               <p className="px-1 text-[var(--lr-muted)]">
                 Alege filtrele și apasă „Caută live acum”. Vezi aici fiecare
-                interogare în timp real.
+                interogare și audit PageSpeed în timp real.
               </p>
             ) : (
               logs.map((line, i) => (
@@ -318,105 +359,181 @@ export function DiscoverClient({ placesReady }: { placesReady: boolean }) {
           <header className="border-b border-[var(--lr-line-soft)] px-4 py-3">
             <h2 className="lr-section-title">Rezultate</h2>
             <p className="lr-section-hint">
-              Apar pe măsură ce Places răspunde
+              Sortate pe măsură ce vin — scor mare = interes mare
             </p>
           </header>
           <ul className="lr-no-scroll max-h-[420px] space-y-2 overflow-y-auto p-3">
-            {results.length === 0 ? (
+            {rankedResults.length === 0 ? (
               <li className="rounded-2xl border border-dashed border-[var(--lr-line)] px-4 py-10 text-center text-sm text-[var(--lr-muted)]">
                 Încă nimic — pornește o căutare.
               </li>
             ) : (
-              results.map((row) => (
-                <li
-                  key={`${row.hit.placeId}-${row.skipped ? "s" : "n"}`}
-                  className="lr-soft-row overflow-hidden p-0"
-                >
-                  <div className="flex items-stretch gap-0">
-                    {row.hit.photoUrl ? (
-                      <div className="relative w-[88px] shrink-0 self-stretch overflow-hidden bg-[var(--lr-chip-bg)] sm:w-[104px]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={row.hit.photoUrl}
-                          alt=""
-                          className="h-full w-full object-cover"
-                          loading="lazy"
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex w-[72px] shrink-0 items-center justify-center bg-[var(--lr-chip-bg)] text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)] sm:w-[88px]">
-                        Fără foto
-                      </div>
-                    )}
-                    <div className="min-w-0 flex-1 px-3.5 py-3">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold">
-                            {row.hit.name}
-                          </p>
-                          <p className="mt-0.5 truncate text-xs text-[var(--lr-muted)]">
-                            {row.hit.address ??
-                              [row.hit.city, row.hit.county]
-                                .filter(Boolean)
-                                .join(", ") ??
-                              "—"}
-                          </p>
-                          <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-[var(--lr-muted)]">
-                            {row.hit.phone ? (
-                              <span className="inline-flex items-center gap-1">
-                                <Phone className="h-3 w-3" /> {row.hit.phone}
-                              </span>
-                            ) : null}
-                            {row.hit.website ? (
-                              <a
-                                href={row.hit.website}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-[var(--lr-accent-hover)] hover:underline"
-                              >
-                                <Globe2 className="h-3 w-3" /> Site
-                              </a>
-                            ) : null}
-                            {row.hit.mapsUrl ? (
-                              <a
-                                href={row.hit.mapsUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 hover:underline"
-                              >
-                                <ExternalLink className="h-3 w-3" /> Maps
-                              </a>
-                            ) : null}
-                            {row.hit.rating != null ? (
-                              <span>
-                                ★ {row.hit.rating.toFixed(1)}
-                                {row.hit.userRatingCount != null
-                                  ? ` (${row.hit.userRatingCount})`
-                                  : ""}
-                              </span>
-                            ) : null}
-                          </div>
-                        </div>
-                        <span className="shrink-0">
-                          {row.skipped ? (
-                            <span title="Duplicat / deja în CRM">
-                              <SkipForward className="h-4 w-4 text-[var(--lr-muted)]" />
-                            </span>
-                          ) : row.imported ? (
-                            <span title="Salvat în CRM">
-                              <CheckCircle2 className="h-4 w-4 text-[var(--lr-ok)]" />
-                            </span>
-                          ) : null}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </li>
+              rankedResults.map((row) => (
+                <ResultCard
+                  key={`${row.hit.placeId}-${row.reason ?? "ok"}`}
+                  row={row}
+                />
               ))
             )}
           </ul>
         </section>
       </div>
     </div>
+  );
+}
+
+function ResultCard({ row }: { row: ResultRow }) {
+  const site = normalizeWebsiteUrl(row.hit.website);
+  const psi = row.pagespeed?.scores;
+  const reportHref = site ? pagespeedReportUrl(site) : null;
+
+  return (
+    <li className="lr-soft-row overflow-hidden p-0">
+      <div className="flex items-stretch gap-0">
+        {row.hit.photoUrl ? (
+          <div className="relative w-[88px] shrink-0 self-stretch overflow-hidden bg-[var(--lr-chip-bg)] sm:w-[104px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={row.hit.photoUrl}
+              alt=""
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        ) : (
+          <div className="flex w-[72px] shrink-0 items-center justify-center bg-[var(--lr-chip-bg)] text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--lr-muted)] sm:w-[88px]">
+            Fără foto
+          </div>
+        )}
+        <div className="min-w-0 flex-1 px-3.5 py-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold">{row.hit.name}</p>
+              <p className="mt-0.5 truncate text-xs text-[var(--lr-muted)]">
+                {row.hit.address ??
+                  [row.hit.city, row.hit.county].filter(Boolean).join(", ") ??
+                  "—"}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-[var(--lr-muted)]">
+                {row.hit.phone ? (
+                  <span className="inline-flex items-center gap-1">
+                    <Phone className="h-3 w-3" /> {row.hit.phone}
+                  </span>
+                ) : null}
+                {row.hit.website ? (
+                  <a
+                    href={row.hit.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-[var(--lr-accent-hover)] hover:underline"
+                  >
+                    <Globe2 className="h-3 w-3" /> Site
+                  </a>
+                ) : (
+                  <span className="font-semibold text-[var(--lr-accent-hover)]">
+                    Fără site
+                  </span>
+                )}
+                {row.hit.mapsUrl ? (
+                  <a
+                    href={row.hit.mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 hover:underline"
+                  >
+                    <ExternalLink className="h-3 w-3" /> Maps
+                  </a>
+                ) : null}
+                {row.hit.rating != null ? (
+                  <span>
+                    ★ {row.hit.rating.toFixed(1)}
+                    {row.hit.userRatingCount != null
+                      ? ` (${row.hit.userRatingCount})`
+                      : ""}
+                  </span>
+                ) : null}
+              </div>
+              {psi ? (
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--lr-muted)]">
+                    <Gauge className="h-3 w-3" /> PSI
+                  </span>
+                  <PsiChip label="Perf" value={psi.performance} />
+                  <PsiChip label="SEO" value={psi.seo} />
+                  <PsiChip label="A11y" value={psi.accessibility} />
+                  <PsiChip label="BP" value={psi.bestPractices} />
+                  {reportHref ? (
+                    <a
+                      href={reportHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[11px] font-semibold text-[var(--lr-accent-hover)] hover:underline"
+                    >
+                      Raport complet
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-2">
+              {typeof row.score === "number" ? (
+                <span
+                  className="lr-chip tabular-nums"
+                  title="Scor oportunitate — mai mare = mai interesant"
+                >
+                  {row.score}
+                </span>
+              ) : null}
+              {row.ignored ? (
+                <span title={row.reason ?? "Ignorat"}>
+                  <XCircle className="h-4 w-4 text-[var(--lr-danger)]" />
+                </span>
+              ) : row.skipped ? (
+                <span title="Duplicat / deja în CRM">
+                  <SkipForward className="h-4 w-4 text-[var(--lr-muted)]" />
+                </span>
+              ) : row.imported ? (
+                <span title="Salvat în CRM">
+                  <CheckCircle2 className="h-4 w-4 text-[var(--lr-ok)]" />
+                </span>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function PsiChip({
+  label,
+  value,
+}: {
+  label: string;
+  value: number | null | undefined;
+}) {
+  const tone =
+    value == null
+      ? undefined
+      : value >= 90
+        ? "ok"
+        : value >= 50
+          ? "mid"
+          : "bad";
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-full bg-[var(--lr-chip-bg)] px-2 py-0.5 text-[11px] tabular-nums"
+      data-tone={tone}
+      style={
+        tone === "bad"
+          ? { color: "var(--lr-danger)" }
+          : tone === "ok"
+            ? { color: "var(--lr-ok)" }
+            : undefined
+      }
+    >
+      <span className="text-[var(--lr-muted)]">{label}</span>
+      <strong>{value ?? "—"}</strong>
+    </span>
   );
 }

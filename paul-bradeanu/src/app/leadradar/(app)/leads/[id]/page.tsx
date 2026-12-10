@@ -73,9 +73,12 @@ export default async function LeadRadarLeadDetailPage({ params }: PageProps) {
             <span className={`lr-status ${CRM_STATUS_COLORS[lead.crmStatus]}`}>
               {CRM_STATUS_LABELS[lead.crmStatus]}
             </span>
-            <span className="lr-score">
+            <span
+              className="lr-score"
+              title="Scor oportunitate — mai mare = firmă mai slab digital"
+            >
               <strong>{lead.score}</strong>
-              scor
+              oport.
             </span>
           </div>
           <div className="min-w-0">
