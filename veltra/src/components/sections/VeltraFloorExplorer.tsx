@@ -127,6 +127,11 @@ function measureOpaqueBounds(img: HTMLImageElement): Bounds {
   if (!ctx) return full;
   ctx.drawImage(img, 0, 0);
   const data = ctx.getImageData(0, 0, w, h).data;
+  // Frames are flattened onto section green; treat near-green + transparent as empty.
+  const bg = FLOOR_EXPLORER_MANIFEST.background;
+  const br = Number.parseInt(bg.slice(1, 3), 16);
+  const bgG = Number.parseInt(bg.slice(3, 5), 16);
+  const bb = Number.parseInt(bg.slice(5, 7), 16);
   let minX = w;
   let minY = h;
   let maxX = 0;
@@ -134,13 +139,20 @@ function measureOpaqueBounds(img: HTMLImageElement): Bounds {
   const step = 2;
   for (let y = 0; y < h; y += step) {
     for (let x = 0; x < w; x += step) {
-      const a = data[(y * w + x) * 4 + 3] ?? 0;
-      if (a > 24) {
-        if (x < minX) minX = x;
-        if (y < minY) minY = y;
-        if (x > maxX) maxX = x;
-        if (y > maxY) maxY = y;
-      }
+      const i = (y * w + x) * 4;
+      const r = data[i] ?? 0;
+      const g = data[i + 1] ?? 0;
+      const b = data[i + 2] ?? 0;
+      const a = data[i + 3] ?? 0;
+      if (a < 24) continue;
+      const dr = Math.abs(r - br);
+      const dg = Math.abs(g - bgG);
+      const db = Math.abs(b - bb);
+      if (dr + dg + db < 48) continue;
+      if (x < minX) minX = x;
+      if (y < minY) minY = y;
+      if (x > maxX) maxX = x;
+      if (y > maxY) maxY = y;
     }
   }
   if (maxX <= minX || maxY <= minY) return full;
@@ -185,7 +197,9 @@ function drawFrame(
   }
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, cssW, cssH);
+  // Match section green so any residual frame plate never flashes white.
+  ctx.fillStyle = FLOOR_EXPLORER_MANIFEST.background;
+  ctx.fillRect(0, 0, cssW, cssH);
 
   const b = stableBounds;
   // Leave a small bottom margin so the ground strip is never clipped
