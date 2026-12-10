@@ -91,7 +91,7 @@ export function GlobalSearch() {
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
-          className="lr-input !h-9 !pl-9 !pr-9 text-sm"
+          className="lr-input lr-input-icon !h-9 !pr-9 text-sm"
           placeholder="Caută firmă, oraș, email…"
           autoComplete="off"
         />

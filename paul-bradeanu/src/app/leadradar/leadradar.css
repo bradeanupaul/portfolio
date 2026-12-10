@@ -112,6 +112,10 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
+[data-lr-root] .lr-input.lr-input-icon {
+  padding-left: 2.6rem;
+}
+
 [data-lr-root][data-lr-theme="light"] .lr-input {
   background: #ffffff;
   border-color: rgba(15, 40, 80, 0.12);

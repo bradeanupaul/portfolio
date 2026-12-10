@@ -81,7 +81,7 @@ export function LeadsTable({ initialItems }: LeadsTableProps) {
             placeholder="Nume, oraș sau email"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="lr-input pl-10"
+            className="lr-input lr-input-icon"
           />
         </div>
         <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
