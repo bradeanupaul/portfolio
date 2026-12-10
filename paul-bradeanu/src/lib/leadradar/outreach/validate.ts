@@ -62,6 +62,48 @@ export function validateOutreachMessage(
     }
   }
 
+  const your = ctx.settings.addressing === "informal" ? "voastră" : "dumneavoastră";
+  const informal = ctx.settings.addressing === "informal";
+  const masc: Record<string, [string, string]> = {
+    restaurantul: ["restaurantul vostru", "restaurantul dumneavoastră"],
+    hotelul: ["hotelul vostru", "hotelul dumneavoastră"],
+    salonul: ["salonul vostru", "salonul dumneavoastră"],
+    cabinetul: ["cabinetul vostru", "cabinetul dumneavoastră"],
+    magazinul: ["magazinul vostru", "magazinul dumneavoastră"],
+    barul: ["barul vostru", "barul dumneavoastră"],
+  };
+  const beforeAddress = text;
+  text = text.replace(
+    /(activitatea|afacerea|locația|restaurantul|hotelul|salonul|cabinetul|firma|magazinul|barul)\s+celor\s+de\s+la\s+[^,.\n]+/gi,
+    (_m, noun: string) => {
+      const n = String(noun).toLowerCase();
+      const pair = masc[n];
+      if (pair) return informal ? pair[0] : pair[1];
+      return `${n} ${your}`;
+    },
+  );
+  if (text !== beforeAddress) {
+    warnings.push("Adresare la persoana a III-a („celor de la…”) — corectată.");
+  }
+  if (/celor\s+de\s+la\s+/i.test(text)) {
+    warnings.push("Formulare „celor de la…” eliminată.");
+    text = text
+      .replace(/\s*celor\s+de\s+la\s+[^.!\n,]+/gi, "")
+      .replace(/\s{2,}/g, " ")
+      .replace(/\s+([,.])/g, "$1");
+  }
+  // „Am descoperit Compact House din Cluj” → direct address
+  const nameEsc = ctx.businessName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const discoveredName = new RegExp(
+    `Am\\s+descoperit\\s+${nameEsc}(\\s+din\\s+[^,.\\n]+)?`,
+    "gi",
+  );
+  const beforeName = text;
+  text = text.replace(discoveredName, `Am descoperit activitatea ${your}`);
+  if (text !== beforeName) {
+    warnings.push("Numele firmei la descoperire — înlocuit cu adresare directă.");
+  }
+
   if (/student|masterand|facultate/i.test(text)) {
     warnings.push("Referință educațională detectată — trebuie eliminată.");
     text = text

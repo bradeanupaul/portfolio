@@ -68,20 +68,20 @@ function contextParagraph(ctx: OutreachContext, seed: number): string {
   if (ctx.websiteStatus === "WEBSITE_NOT_FOUND") {
     return pick(
       [
-        `Am descoperit ${subject} ${your} și am observat că nu am reușit să găsesc un website propriu de prezentare. M-am gândit că un astfel de site v-ar putea ajuta să puneți mai bine în valoare ceea ce oferiți.`,
-        `Am descoperit ${subject} ${your} și, din informațiile pe care le-am găsit online, nu am reușit să identific un website dedicat. Cred că o prezentare proprie ar completa foarte bine imaginea afacerii.`,
+        `Am descoperit activitatea ${your} și am observat că nu am reușit să găsesc un website propriu de prezentare. M-am gândit că un astfel de site v-ar putea ajuta să puneți mai bine în valoare ceea ce oferiți.`,
+        `Am descoperit ${subject} ${your} online și, din informațiile pe care le-am găsit, nu am reușit să identific un website dedicat. Cred că o prezentare proprie ar completa foarte bine imaginea afacerii.`,
       ],
       seed,
     );
   }
 
   if (ctx.websiteStatus === "WEBSITE_PERF_ISSUES") {
-    return `Am descoperit ${subject} ${your} și am analizat puțin website-ul actual. ${obs ?? "Am observat câteva aspecte care ar putea fi îmbunătățite, în special experiența pe telefon."} Cred că există potențial pentru o prezentare online mai plăcută și mai clară.`;
+    return `Am descoperit activitatea ${your} și am analizat puțin website-ul actual. ${obs ?? "Am observat câteva aspecte care ar putea fi îmbunătățite, în special experiența pe telefon."} Cred că există potențial pentru o prezentare online mai plăcută și mai clară.`;
   }
 
   return pick(
     [
-      `Am descoperit ${subject} ${your} și am aruncat o privire asupra website-ului actual. Cred că există potențial pentru o prezentare online mai modernă, care să pună mai bine în valoare serviciile pe care le oferiți.`,
+      `Am descoperit activitatea ${your} și am aruncat o privire asupra website-ului actual. Cred că există potențial pentru o prezentare online mai modernă, care să pună mai bine în valoare serviciile pe care le oferiți.`,
       `Am descoperit ${subject} ${your} și m-am gândit că o modernizare a website-ului ar putea oferi vizitatorilor o experiență mai clară, mai ales pe telefon.`,
     ],
     seed + 1,

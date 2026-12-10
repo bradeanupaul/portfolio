@@ -1,6 +1,14 @@
 "use client";
 
-import { ExternalLink, Gauge, Loader2, Sparkles, Wand2 } from "lucide-react";
+import {
+  ExternalLink,
+  Gauge,
+  Loader2,
+  MapPin,
+  MessageCircle,
+  Sparkles,
+  Wand2,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Select } from "@/components/leadradar/ui/Select";
@@ -11,7 +19,7 @@ import type {
   MessageType,
   OutreachChannel,
 } from "@/lib/leadradar/outreach";
-import { normalizeWebsiteUrl } from "@/lib/leadradar/phone";
+import { normalizeWebsiteUrl, whatsAppUrl } from "@/lib/leadradar/phone";
 import { pagespeedReportUrl } from "@/lib/leadradar/scoring";
 import type { Business } from "@/lib/leadradar/types";
 
@@ -221,6 +229,17 @@ export function LeadAiPanel({
       /* ignore */
     }
   }
+
+  const mapsUrl = useMemo(() => {
+    const raw = lead.metadata?.mapsUrl;
+    return typeof raw === "string" && /^https?:\/\//i.test(raw) ? raw : null;
+  }, [lead.metadata]);
+
+  const waUrl = useMemo(() => {
+    if (!message.trim()) return whatsAppUrl(lead.phone);
+    const forChat = message.replace(/^Subiect:\s*.+\n+/i, "").trim();
+    return whatsAppUrl(lead.phone, forChat);
+  }, [lead.phone, message]);
 
   const strategyLabel =
     psi?.strategy === "desktop"
@@ -537,6 +556,34 @@ export function LeadAiPanel({
                   rows={14}
                   className="lr-outreach-editor"
                 />
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {mapsUrl ? (
+                    <a
+                      href={mapsUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="lr-btn lr-btn-ghost"
+                    >
+                      <MapPin className="h-4 w-4" />
+                      Deschide pe Google Maps
+                    </a>
+                  ) : null}
+                  {waUrl ? (
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="lr-btn lr-btn-primary"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Deschide în WhatsApp
+                    </a>
+                  ) : lead.phone?.trim() ? null : (
+                    <span className="text-xs text-[var(--lr-muted)]">
+                      Adaugă un telefon pe lead ca să deschizi WhatsApp cu mesajul.
+                    </span>
+                  )}
+                </div>
               </div>
             ) : (
               <p className="text-sm leading-relaxed text-[var(--lr-muted)]">
