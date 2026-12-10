@@ -94,8 +94,8 @@ export function Header() {
       )}
       data-nav={solid ? "solid" : onDark || (isHome && !solid) ? "dark" : "light"}
     >
-      <div className="hero-shell flex h-[var(--header-h)] items-center gap-6 lg:gap-8">
-        <Link href="/" className="relative z-10 flex shrink-0 items-center" aria-label="VELTRA, pagina principală">
+      <div className="hero-shell flex h-[var(--header-h)] max-w-full items-center gap-2 overflow-visible md:gap-6 lg:gap-8">
+        <Link href="/" className="relative z-10 flex min-w-0 shrink items-center" aria-label="VELTRA, pagina principală">
           <Image
             src={
               solid
@@ -107,7 +107,7 @@ export function Header() {
             alt="VELTRA Alpine Hideaway & Spa"
             width={168}
             height={56}
-            className="!h-10 w-auto object-contain md:!h-11"
+            className="!h-9 w-auto max-w-[42vw] object-contain object-left md:!h-11 md:max-w-none"
             loading="eager"
             fetchPriority="low"
             unoptimized
@@ -148,24 +148,25 @@ export function Header() {
           })}
         </nav>
 
-        <div className="relative z-[60] ml-auto flex shrink-0 items-center gap-2 md:gap-3 lg:ml-2">
+        <div className="relative z-[80] ml-auto flex shrink-0 items-center gap-1.5 md:gap-3 lg:ml-2">
           <Button
             href="/rezervari"
             variant={onDarkRoute ? "sand" : "copper"}
             arrow
-            className={cn(
-              "inline-flex !min-h-10 !px-3.5 !text-[0.82rem] md:!min-h-11 md:!px-5 md:!text-[0.95rem]",
-              // Keep a booking CTA on phones; full copper/sand styles still apply.
-            )}
+            className="!hidden !min-h-10 !px-3.5 !text-[0.82rem] sm:!inline-flex md:!min-h-11 md:!px-5 md:!text-[0.95rem]"
           >
             Rezervă acum
           </Button>
+          <Button
+            href="/rezervari"
+            variant={onDarkRoute ? "sand" : "copper"}
+            className="!inline-flex !min-h-10 !px-3 !text-[0.8rem] sm:!hidden"
+          >
+            Rezervă
+          </Button>
           <button
             type="button"
-            className={cn(
-              // Always high-contrast on phones so it never disappears over light or dark heroes.
-              "relative z-[60] inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-pine/30 bg-[color-mix(in_srgb,var(--hero-beige)_94%,white)] text-pine shadow-[0_1px_2px_rgba(27,42,37,0.12)] md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay",
-            )}
+            className="relative z-[80] inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#1B2A25] bg-[#F4F1E9] text-[#1B2A25] shadow-[0_2px_8px_rgba(0,0,0,0.18)] md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Închide meniul" : "Deschide meniul"}
@@ -174,19 +175,19 @@ export function Header() {
             <span className="flex w-5 flex-col gap-1.5" aria-hidden>
               <span
                 className={cn(
-                  "h-0.5 w-full rounded-full bg-pine transition",
+                  "h-0.5 w-full rounded-full bg-[#1B2A25] transition",
                   open && "translate-y-[3.5px] rotate-45",
                 )}
               />
               <span
                 className={cn(
-                  "h-0.5 w-full rounded-full bg-pine transition",
+                  "h-0.5 w-full rounded-full bg-[#1B2A25] transition",
                   open && "opacity-0",
                 )}
               />
               <span
                 className={cn(
-                  "h-0.5 w-full rounded-full bg-pine transition",
+                  "h-0.5 w-full rounded-full bg-[#1B2A25] transition",
                   open && "-translate-y-[3.5px] -rotate-45",
                 )}
               />

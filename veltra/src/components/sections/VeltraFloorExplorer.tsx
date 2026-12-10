@@ -64,11 +64,37 @@ function MobileFloorExplorer() {
   return (
     <section
       aria-labelledby="floor-explorer-heading"
-      className="floor-explorer-section relative py-10"
+      className="floor-explorer-section relative isolate overflow-hidden py-10"
       style={{ backgroundColor: FLOOR_EXPLORER_MANIFEST.background }}
       data-no-reveal
     >
-      <div className="hero-shell">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={stage.id}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          className="pointer-events-none absolute inset-0"
+          aria-hidden
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={stage.poster}
+            alt=""
+            className="h-full w-full object-cover opacity-[0.18] blur-[1px]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, color-mix(in srgb, #013125 72%, transparent) 0%, color-mix(in srgb, #013125 88%, transparent) 45%, #013125 100%)",
+            }}
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      <div className="hero-shell relative z-10">
         <p className="floor-explorer-kicker text-[0.72rem] font-semibold tracking-[0.22em] uppercase">
           Planul lodjei
         </p>
@@ -106,22 +132,19 @@ function MobileFloorExplorer() {
           </button>
         </div>
 
-        <ol className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Niveluri lodje">
+        <ol className="mt-4 flex justify-center gap-2" aria-label="Niveluri lodje">
           {FLOOR_NAV_STAGES.map((s, i) => (
             <li key={s.id}>
               <button
                 type="button"
+                aria-label={s.label}
                 aria-current={i === navIndex ? "step" : undefined}
                 onClick={() => setNavIndex(i)}
                 className={cn(
-                  "min-h-10 border px-3 text-[0.88rem]",
-                  i === navIndex
-                    ? "border-[#C79D78] text-[#F4F1E9]"
-                    : "border-[#F4F1E9]/2 text-[#F4F1E9]/55",
+                  "h-2.5 w-2.5 rounded-full transition",
+                  i === navIndex ? "bg-[#C79D78]" : "bg-[#F4F1E9]/28",
                 )}
-              >
-                {s.label}
-              </button>
+              />
             </li>
           ))}
         </ol>
@@ -135,15 +158,7 @@ function MobileFloorExplorer() {
             transition={{ duration: 0.22, ease: "easeOut" }}
             className="mt-7"
           >
-            <Image
-              src={stage.poster}
-              alt=""
-              width={960}
-              height={720}
-              className="mx-auto h-auto w-full max-w-md object-contain"
-            />
-
-            <h3 className="floor-explorer-title mt-6 font-serif text-[clamp(1.45rem,5.4vw,2.1rem)] leading-[1.1] text-balance">
+            <h3 className="floor-explorer-title font-serif text-[clamp(1.45rem,5.4vw,2.1rem)] leading-[1.1] text-balance">
               {stage.headline}
             </h3>
             <p className="floor-explorer-body mt-3 max-w-[40ch] text-[0.95rem] leading-[1.55]">
@@ -177,36 +192,6 @@ function MobileFloorExplorer() {
                 </span>
               ))}
             </p>
-
-            <div className="mt-6 flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => go(-1)}
-                disabled={navIndex === 0}
-                className="inline-flex min-h-11 flex-1 items-center justify-center border border-[#F4F1E9]/28 text-[0.92rem] text-[#F4F1E9] disabled:opacity-30"
-              >
-                ← Înapoi
-              </button>
-              <button
-                type="button"
-                onClick={() => go(1)}
-                disabled={navIndex === last}
-                className="inline-flex min-h-11 flex-1 items-center justify-center border border-[#F4F1E9]/28 text-[0.92rem] text-[#F4F1E9] disabled:opacity-30"
-              >
-                Înainte →
-              </button>
-            </div>
-
-            <div className="mt-5">
-              <Button
-                href={stage.ctaHref}
-                variant="sand"
-                arrow
-                className="fac-cta min-h-11 rounded-none px-5 text-[0.95rem]"
-              >
-                {stage.ctaLabel}
-              </Button>
-            </div>
           </motion.div>
         </AnimatePresence>
       </div>
