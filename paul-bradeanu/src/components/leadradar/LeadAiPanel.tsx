@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Ban,
   CheckCircle2,
   Kanban,
   Loader2,
@@ -19,7 +20,7 @@ import type {
   MessageType,
   OutreachChannel,
 } from "@/lib/leadradar/outreach";
-import type { CrmStatus } from "@/lib/leadradar/crm-status";
+import { CRM_STATUS_LABELS, type CrmStatus } from "@/lib/leadradar/crm-status";
 import { whatsAppUrl } from "@/lib/leadradar/phone";
 import type { Business } from "@/lib/leadradar/types";
 
@@ -70,7 +71,9 @@ export function LeadAiPanel({ lead, outreachReady }: LeadAiPanelProps) {
     cachedOutreach?.text ? [cachedOutreach.text] : [],
   );
   const [crmStatus, setCrmStatus] = useState<CrmStatus>(lead.crmStatus);
-  const [markPending, setMarkPending] = useState(false);
+  const [markPending, setMarkPending] = useState<
+    Extract<CrmStatus, "contactat" | "indisponibil"> | null
+  >(null);
   const copiedTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -159,31 +162,36 @@ export function LeadAiPanel({ lead, outreachReady }: LeadAiPanelProps) {
     }
   }
 
-  async function markContacted() {
-    if (crmStatus === "contactat" || markPending) return;
-    setMarkPending(true);
+  async function markStatus(next: Extract<CrmStatus, "contactat" | "indisponibil">) {
+    if (crmStatus === next || markPending) return;
+    setMarkPending(next);
     setError(null);
     try {
       const res = await fetch(`/api/leadradar/businesses/${lead.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ crmStatus: "contactat" }),
+        body: JSON.stringify({ crmStatus: next }),
       });
       const data = (await res.json()) as { ok?: boolean; message?: string };
       if (!res.ok || !data.ok) {
-        setError(data.message ?? "Nu am putut muta leadul la Contactat.");
+        setError(
+          data.message ??
+            `Nu am putut muta leadul la ${CRM_STATUS_LABELS[next]}.`,
+        );
         return;
       }
-      setCrmStatus("contactat");
+      setCrmStatus(next);
       router.refresh();
     } catch {
       setError("Rețeaua a eșuat la actualizarea statusului.");
     } finally {
-      setMarkPending(false);
+      setMarkPending(null);
     }
   }
 
   const alreadyContacted = crmStatus === "contactat";
+  const alreadyUnavailable = crmStatus === "indisponibil";
+  const statusBusy = markPending != null;
 
   const mapsUrl = useMemo(() => {
     const raw = lead.metadata?.mapsUrl;
@@ -450,12 +458,12 @@ export function LeadAiPanel({ lead, outreachReady }: LeadAiPanelProps) {
                   )}
                   <button
                     type="button"
-                    onClick={() => void markContacted()}
-                    disabled={alreadyContacted || markPending}
+                    onClick={() => void markStatus("contactat")}
+                    disabled={alreadyContacted || statusBusy}
                     className="lr-btn lr-btn-ghost disabled:opacity-70"
                     title="Mută leadul în coloana Contactat din pipeline"
                   >
-                    {markPending ? (
+                    {markPending === "contactat" ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : alreadyContacted ? (
                       <CheckCircle2 className="h-4 w-4" />
@@ -464,9 +472,29 @@ export function LeadAiPanel({ lead, outreachReady }: LeadAiPanelProps) {
                     )}
                     {alreadyContacted
                       ? "Deja în Contactat"
-                      : markPending
+                      : markPending === "contactat"
                         ? "Mut…"
                         : "Mută la Contactat"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void markStatus("indisponibil")}
+                    disabled={alreadyUnavailable || statusBusy}
+                    className="lr-btn lr-btn-ghost disabled:opacity-70"
+                    title="Mută leadul în coloana Indisponibil din pipeline"
+                  >
+                    {markPending === "indisponibil" ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : alreadyUnavailable ? (
+                      <CheckCircle2 className="h-4 w-4" />
+                    ) : (
+                      <Ban className="h-4 w-4" />
+                    )}
+                    {alreadyUnavailable
+                      ? "Deja Indisponibil"
+                      : markPending === "indisponibil"
+                        ? "Mut…"
+                        : "Mută la Indisponibil"}
                   </button>
                 </div>
               </div>
