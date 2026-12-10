@@ -203,11 +203,12 @@ function drawFrame(
 
   const b = stableBounds;
   // Leave a small bottom margin so the ground strip is never clipped
-  const fit = Math.min(cssW / b.w, (cssH * 0.94) / b.h) * 0.88;
+  // Fill the stage — frames-v4 already reframed larger; keep scale high.
+  const fit = Math.min(cssW / b.w, cssH / b.h) * 1.06;
   const dw = b.w * fit;
   const dh = b.h * fit;
   const dx = (cssW - dw) / 2;
-  const dy = Math.max(4, (cssH - dh) * 0.22);
+  const dy = Math.max(0, (cssH - dh) * 0.08);
   ctx.drawImage(img, b.x, b.y, b.w, b.h, dx, dy, dw, dh);
 }
 
@@ -607,7 +608,7 @@ export function VeltraFloorExplorer() {
         {/* Right: lodge + rich floor brief */}
         <div className="order-1 flex w-full flex-col justify-center lg:order-2 lg:max-w-[44rem] lg:justify-self-end xl:max-w-[48rem]">
           <div
-            className="relative aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-auto lg:h-[min(48svh,28rem)]"
+            className="relative aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-auto lg:h-[min(62svh,36rem)]"
             style={{ backgroundColor: FLOOR_EXPLORER_MANIFEST.background }}
           >
             <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" width={1280} height={720} aria-hidden />
