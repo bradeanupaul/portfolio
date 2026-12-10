@@ -215,14 +215,34 @@ export function VeltraFloorExplorer() {
   const active = FLOOR_STAGES[activeIndex] ?? FLOOR_STAGES[0]!;
   const maxFrame = FLOOR_EXPLORER_MANIFEST.frameCount - 1;
 
-  const showFrame = useCallback((frame: number) => {
-    const canvas = canvasRef.current;
-    const img = imagesRef.current[frame];
-    const bounds = stableBoundsRef.current;
-    if (!canvas || !img?.complete || !img.naturalWidth || !bounds) return;
-    frameRef.current = frame;
-    drawFrame(canvas, img, bounds, canvasSizeRef.current);
+  const resolveImage = useCallback((frame: number) => {
+    const images = imagesRef.current;
+    const exact = images[frame];
+    if (exact?.complete && exact.naturalWidth) return { img: exact, frame };
+    // Hold nearest loaded frame so scrub never blanks or teleports over gaps.
+    for (let d = 1; d < images.length; d += 1) {
+      const lo = frame - d;
+      const hi = frame + d;
+      const a = lo >= 0 ? images[lo] : null;
+      if (a?.complete && a.naturalWidth) return { img: a, frame: lo };
+      const b = hi < images.length ? images[hi] : null;
+      if (b?.complete && b.naturalWidth) return { img: b, frame: hi };
+    }
+    return null;
   }, []);
+
+  const showFrame = useCallback(
+    (frame: number) => {
+      const canvas = canvasRef.current;
+      const bounds = stableBoundsRef.current;
+      if (!canvas || !bounds) return;
+      const resolved = resolveImage(frame);
+      if (!resolved) return;
+      frameRef.current = frame;
+      drawFrame(canvas, resolved.img, bounds, canvasSizeRef.current);
+    },
+    [resolveImage],
+  );
 
   useEffect(() => {
     if (reduced) return;
@@ -317,11 +337,12 @@ export function VeltraFloorExplorer() {
     const section = sectionRef.current;
     if (!section) return;
 
-    // Snap to completed stage starts (and final end) so scroll never rests mid-cutaway
+    // Soft settle near stage starts only — hard snap teleports mid-scrub.
     const snapPoints = [
       ...FLOOR_STAGES.map((stage) => Math.max(0, stage.frameStart) / maxFrame),
       1,
     ];
+    const snapThreshold = 0.035;
 
     // Mobile uses a shorter pin runway; layout is flow-based (no absolute overlap).
     const mobile = window.innerWidth < 768;
@@ -331,14 +352,14 @@ export function VeltraFloorExplorer() {
       start: "top top+=40",
       end: () => (mobile ? "+=220%" : "+=380%"),
       pin: true,
-      // Softer scrub so leaving the pin feels less abrupt
-      scrub: mobile ? 0.7 : 0.85,
+      // Higher scrub lag = smoother frame steps, less teleport feel
+      scrub: mobile ? 1.05 : 1.2,
       anticipatePin: 1,
       invalidateOnRefresh: true,
       snap: {
         snapTo: (value) => {
-          let nearest = snapPoints[0] ?? 0;
-          let best = Math.abs(value - nearest);
+          let nearest = value;
+          let best = snapThreshold;
           for (const point of snapPoints) {
             const d = Math.abs(value - point);
             if (d < best) {
@@ -348,13 +369,14 @@ export function VeltraFloorExplorer() {
           }
           return nearest;
         },
-        duration: { min: 0.35, max: 0.7 },
-        delay: 0.08,
-        ease: "power2.inOut",
+        duration: { min: 0.18, max: 0.4 },
+        delay: 0.05,
+        ease: "power1.out",
       },
       onUpdate: (self) => {
         const frame = Math.round(self.progress * maxFrame);
-        if (frame !== frameRef.current) showFrame(frame);
+        // Always paint — resolveImage bridges unloaded gaps without jumping ahead.
+        showFrame(frame);
         const next = stageIndexForFrame(frame);
         if (manualStage !== null) {
           if (next === manualStage) setManualStage(null);
@@ -570,10 +592,16 @@ export function VeltraFloorExplorer() {
 
         {/* Right: lodge + rich floor brief */}
         <div className="order-1 flex w-full flex-col justify-center lg:order-2 lg:max-w-[44rem] lg:justify-self-end xl:max-w-[48rem]">
-          <div className="relative aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-auto lg:h-[min(48svh,28rem)]">
+          <div
+            className="relative aspect-[5/4] w-full overflow-hidden sm:aspect-[4/3] lg:aspect-auto lg:h-[min(48svh,28rem)]"
+            style={{ backgroundColor: FLOOR_EXPLORER_MANIFEST.background }}
+          >
             <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" width={1280} height={720} aria-hidden />
             {!ready ? (
-              <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-[#1a2e28]">
+              <div
+                className="absolute inset-0 flex items-center justify-center overflow-hidden"
+                style={{ backgroundColor: FLOOR_EXPLORER_MANIFEST.background }}
+              >
                 <Image
                   src="/media/veltra-floor-explorer/posters/intro.webp"
                   alt=""
